@@ -368,7 +368,7 @@ fun BrowserScreen(
                 activeTabIsDesktop,
                 activeTabIsPrivate
             ) {
-                val map = linkedMapOf<String, BrowserTab>()
+                val map = linkedMapOf<Str, BrowserTab>()
                 currentTabs.forEach { tab ->
                     if (tab.id == activeTabId && activeTabUrl != null) {
                         map[tab.id] = tab.copy(
@@ -416,7 +416,7 @@ fun BrowserScreen(
 
             Box(
                 Mod
-                    .fillMaxSize()
+                    .maxS()
                     .padding(top = effectiveTopPadding, bottom = effectiveBottomPadding)
                     .background(MaterialTheme.colorScheme.background)
             ) {
@@ -426,11 +426,11 @@ fun BrowserScreen(
                     val isActive = (tab.id == activeTabId && !isHome)
                     key(tab.id) {
                         Box(
-                            modifier = Modifier
-                                .fillMaxSize()
+                            Mod
+                                .maxS()
                                 .zIndex(if (isActive) 1f else 0f)
                                 .then(
-                                    if (!isActive) Modifier.pointerInput(Unit) {} else Modifier
+                                    if (!isActive) Mod.pointerInput(Unit) {} else Modifier
                                 )
                         ) {
                                 WebViewContainer(
@@ -467,8 +467,8 @@ fun BrowserScreen(
 
                 if (isHome) {
                     Box(
-                        modifier = Modifier
-                            .fillMaxSize()
+                        Mod
+                            .maxS()
                             .zIndex(10f)
                             .background(MaterialTheme.colorScheme.background)
                     ) {

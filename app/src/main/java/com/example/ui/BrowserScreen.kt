@@ -175,7 +175,7 @@ fun BrowserScreen(
             } else {
                 // An empty/new-tab browser should still obey Android back
                 // instead of consuming the gesture with no visible effect.
-                (context as? android.app.Activity)?.finish()
+                (ctx as? android.app.Activity)?.finish()
             }
         }
 
@@ -602,7 +602,7 @@ fun BrowserScreen(
                 },
                 onImportBookmarks = { content ->
                     viewModel.importBookmarks(content) { count ->
-                        Toast.makeText(context, "Imported $count bookmarks successfully", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(ctx, "Imported $count bookmarks successfully", Toast.LENGTH_SHORT).show()
                     }
                 },
                 onDismiss = { viewModel.dismissSheet() },
@@ -708,21 +708,21 @@ fun BrowserScreen(
             },
             onOpenInBackground = { url ->
                 viewModel.openLinkInNewTab(url = url, openInBackground = true)
-                android.widget.Toast.makeText(context, "Opened in background tab", android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(ctx, "Opened in background tab", android.widget.Toast.LENGTH_SHORT).show()
             },
             onOpenInPrivateTab = { url ->
                 viewModel.openLinkInNewTab(url = url, openInBackground = false, isPrivate = true)
             },
             onCopyLinkAddress = { url ->
                 val cleanUrl = com.example.privacy.UrlSanitizer.sanitize(url, stripTrackingParams)
-                val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                val clipboard = ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
                 clipboard.setPrimaryClip(android.content.ClipData.newPlainText("URL", cleanUrl))
-                android.widget.Toast.makeText(context, "Link address copied", android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(ctx, "Link address copied", android.widget.Toast.LENGTH_SHORT).show()
             },
             onCopyLinkText = { text ->
-                val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                val clipboard = ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
                 clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Link Text", text))
-                android.widget.Toast.makeText(context, "Link text copied", android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(ctx, "Link text copied", android.widget.Toast.LENGTH_SHORT).show()
             },
             onShareLink = { url ->
                 val cleanUrl = com.example.privacy.UrlSanitizer.sanitize(url, stripTrackingParams)
@@ -730,7 +730,7 @@ fun BrowserScreen(
                     type = "text/plain"
                     putExtra(android.content.Intent.EXTRA_TEXT, cleanUrl)
                 }
-                context.startActivity(android.content.Intent.createChooser(shareIntent, "Share link"))
+                ctx.startActivity(android.content.Intent.createChooser(shareIntent, "Share link"))
             },
             onShowQrCode = { url, title ->
                 val cleanUrl = com.example.privacy.UrlSanitizer.sanitize(url, stripTrackingParams)
@@ -749,16 +749,16 @@ fun BrowserScreen(
                 )
             },
             onCopyImageAddress = { imageUrl ->
-                val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                val clipboard = ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
                 clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Image URL", imageUrl))
-                android.widget.Toast.makeText(context, "Image address copied", android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(ctx, "Image address copied", android.widget.Toast.LENGTH_SHORT).show()
             },
             onShareImage = { imageUrl ->
                 val shareIntent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
                     type = "text/plain"
                     putExtra(android.content.Intent.EXTRA_TEXT, imageUrl)
                 }
-                context.startActivity(android.content.Intent.createChooser(shareIntent, "Share image"))
+                ctx.startActivity(android.content.Intent.createChooser(shareIntent, "Share image"))
             },
             onDismiss = { viewModel.dismissContextMenu() }
         )
@@ -799,8 +799,8 @@ fun BrowserScreen(
             onOpenClearData = { showClearDataDialog = true },
             onOpenSettings = { viewModel.openSheet(ActiveSheet.SETTINGS) },
             onExitBrowser = {
-                MediaSessionManager.stopPlayback(context)
-                val activity = context as? android.app.Activity
+                MediaSessionManager.stopPlayback(ctx)
+                val activity = ctx as? android.app.Activity
                 activity?.finishAndRemoveTask()
             },
             onDismiss = { showMenuSheet = false }

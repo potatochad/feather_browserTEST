@@ -80,9 +80,9 @@ fun BrowserScreen(
     val pendingUnlockProfile by viewModel.pendingUnlockProfile.collectAsStateWithLifecycle()
     val activeMediaTabId by MediaSessionManager.activeMediaTabId.collectAsStateWithLifecycle()
 
-    var showMenuSheet by remember { mutableStateOf(false) }
-    var showClearDataDialog by remember { mutableStateOf(false) }
-    var qrCodePayload by remember { mutableStateOf<Pair<String, String>?>(null) }
+    var showMenuSheet by r(no)
+    var showClearDataDialog by r(no)
+    var qrCodePayload by r { mutableStateOf<Pair<String, String>?>(null) }
 
     val authContext = LocalContext.current
     val pendingProfileRef by rememberUpdatedState(pendingUnlockProfile)

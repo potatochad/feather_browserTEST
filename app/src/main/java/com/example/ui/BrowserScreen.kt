@@ -158,7 +158,7 @@ fun BrowserScreen(
 
     val systemInDark = isSystemInDarkTheme()
     val isDarkTheme = when (themeMode) {
-        AppThemeMode.LIGHT -> false
+        AppThemeMode.LIGHT -> no
         AppThemeMode.DARK, AppThemeMode.AMOLED -> true
         AppThemeMode.SYSTEM -> systemInDark
     }
@@ -184,14 +184,14 @@ fun BrowserScreen(
         Scaffold(
             topBar = {
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
+                    Mod
+                        .maxW()
                         .background(MaterialTheme.colorScheme.surface)
                 ) {
                     // Persistent Status Bar protection area: Keeps phone status bar visible at all times
                     Spacer(
-                        modifier = Modifier
-                            .fillMaxWidth()
+                        modifier = Mod
+                            .maxW()
                             .windowInsetsTopHeight(WindowInsets.statusBars)
                     )
 
@@ -211,7 +211,7 @@ fun BrowserScreen(
                                 color = MaterialTheme.colorScheme.surface,
                                 tonalElevation = 2.dp,
                                 shadowElevation = 3.dp,
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Mod.maxW()
                             ) {
                                 if (isFindInPageActive) {
                                     FindInPageBar(
@@ -232,11 +232,11 @@ fun BrowserScreen(
                                         isBookmarked = isBookmarked,
                                         searchEngine = searchEngine,
                                         isEditingExternally = isAddressBarEditing,
-                                        isBottomPosition = false,
+                                        isBottomPosition = no,
                                         onOpenReaderMode = { viewModel.openReaderMode() },
                                         onEditingChanged = { isAddressBarEditing = it },
                                         onNavigate = {
-                                            focusManager.clearFocus(force = true)
+                                            focusManager.clearFocus(force = yes)
                                             viewModel.navigateTo(it)
                                         },
                                         onReload = { viewModel.reload() },
@@ -272,7 +272,7 @@ fun BrowserScreen(
                                 color = MaterialTheme.colorScheme.surface,
                                 tonalElevation = 2.dp,
                                 shadowElevation = 3.dp,
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Mod.maxW()
                             ) {
                                 FindInPageBar(
                                     query = findQuery,
@@ -415,7 +415,7 @@ fun BrowserScreen(
             }
 
             Box(
-                modifier = Modifier
+                Mod
                     .fillMaxSize()
                     .padding(top = effectiveTopPadding, bottom = effectiveBottomPadding)
                     .background(MaterialTheme.colorScheme.background)

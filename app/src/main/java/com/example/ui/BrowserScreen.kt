@@ -29,6 +29,9 @@ import com.example.data.model.*
 import com.example.media.MediaSessionManager
 import com.example.ui.components.*
 import kotlinx.coroutines.delay
+import com.lazy.kotlin.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
 
 @Composable
 fun BrowserScreen(

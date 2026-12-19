@@ -32,6 +32,8 @@ import kotlinx.coroutines.delay
 import com.lazy.kotlin.*
 import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+
 
 @Composable
 fun BrowserScreen(
@@ -717,12 +719,12 @@ fun BrowserScreen(
                 val cleanUrl = com.example.privacy.UrlSanitizer.sanitize(url, stripTrackingParams)
                 val clipboard = ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
                 clipboard.setPrimaryClip(android.content.ClipData.newPlainText("URL", cleanUrl))
-                android.widget.Toast.makeText(ctx, "Link address copied", android.widget.Toast.LENGTH_SHORT).show()
+                Vlog("Link address copied")
             },
             onCopyLinkText = { text ->
                 val clipboard = ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
                 clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Link Text", text))
-                android.widget.Toast.makeText(ctx, "Link text copied", android.widget.Toast.LENGTH_SHORT).show()
+                Vlog("Link text copied")
             },
             onShareLink = { url ->
                 val cleanUrl = com.example.privacy.UrlSanitizer.sanitize(url, stripTrackingParams)

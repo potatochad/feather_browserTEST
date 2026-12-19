@@ -11,7 +11,7 @@ android {
 
   defaultConfig {
     applicationId = "apps.feather.browser"
-    minSdk = 24
+    minSdk = 28
     targetSdk = 36
     versionCode = 110
     versionName = "1.0.110"

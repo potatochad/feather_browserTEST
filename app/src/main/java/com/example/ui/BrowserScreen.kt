@@ -87,7 +87,7 @@ fun BrowserScreen(
     var showClearDataDialog by r(no)
     var qrCodePayload by r { mutableStateOf<Pair<String, String>?>(null) }
 
-    val context = LocalContext.current
+    val ctx = LocalContext.current
     val pendingProfileRef by rememberUpdatedState(pendingUnlockProfile)
     val deviceAuthLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
@@ -98,7 +98,7 @@ fun BrowserScreen(
 
     LaunchedEffect(pendingUnlockProfile?.id) {
         val target = pendingUnlockProfile ?: return@LaunchedEffect
-        val keyguard = authContext.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+        val keyguard = ctx.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
         if (keyguard == null || !keyguard.isDeviceSecure) {
             // If user removed their Android screen lock after locking a profile, unlock gracefully
             viewModel.onProfileUnlockResult(target.id, true)

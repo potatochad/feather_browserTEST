@@ -32,8 +32,6 @@ var AppLazyH by mutableStateOf(0.dp)
 
 
 class MainActivity : ComponentActivity() {
-	LazyKotlin.InitActivity(this)
-
     private val viewModel: BrowserViewModel by viewModels()
     private var notificationPermissionRequested = false
 
@@ -45,6 +43,9 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+		
+		LazyKotlin.InitActivity(this)
+		
         enableEdgeToEdge()
         enableHighRefreshRate()
 

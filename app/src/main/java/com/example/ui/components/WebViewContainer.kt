@@ -57,17 +57,21 @@ private const val DESKTOP_USER_AGENT =
 
 private fun isMediaSite(url: Str?): Bool {
     if (url.isNullOrBlank()) return no
-    val host = try { Uri.parse(url).host?.lowercase() ?: "" } catch (e: Exception) { "" }
-    return host.contains("youtube.com") || host.contains("youtube-nocookie.com") ||
-           host.contains("youtu.be") ||
-           host.contains("soundcloud.com") || host.contains("spotify.com") ||
-           host.contains("twitch.tv") || host.contains("vimeo.com") ||
-           host.contains("bandcamp.com") || host.contains("dailymotion.com") ||
-           host.contains("mixcloud.com") || host.contains("audiomack.com") ||
-           host.contains("deezer.com")
+
+    val host = try { Uri.parse(url).host?.lowercase() ?: "" }
+        catch (e: Exception) { "" }
+
+    return host.hasAny(
+        "youtube.com", "youtube-nocookie.com",
+        "youtu.be", "soundcloud.com", "spotify.com",
+        "twitch.tv", "vimeo.com", "bandcamp.com",
+        "dailymotion.com", "mixcloud.com",
+        "audiomack.com", "deezer.com"
+    )
 }
 
-private val MEDIA_SCRIPT_ORIGINS: Set<String> = setOf(
+
+private val MEDIA_SCRIPT_ORIGINS: Set<Str> = setOf(
     "https://*.youtube.com", "https://youtube.com", "https://*.youtu.be", "https://youtu.be",
     "https://*.youtube-nocookie.com", "https://youtube-nocookie.com",
     "https://*.soundcloud.com", "https://soundcloud.com",

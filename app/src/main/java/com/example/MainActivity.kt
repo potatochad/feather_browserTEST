@@ -38,31 +38,8 @@ class TheApp : Application() {
 }
 
 
-class AppUI : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-		WindowCompat.enableEdgeToEdge(window)
-
-		LazyKotlin.InitActivity(this)
-
-        
-        setContent { 
-			LazyKotlin.InitOnSetContent()
-
-			AppLazyH = AppH - Device.bottomBarHeight()
-
-			BottomAppBarPadding{
-				AppContent()
-			}
-
-        }
-    }
-}
-
-
-
 class MainActivity : ComponentActivity() {
+	LazyKotlin.InitActivity(this)
 
     private val viewModel: BrowserViewModel by viewModels()
     private var notificationPermissionRequested = false
@@ -81,6 +58,9 @@ class MainActivity : ComponentActivity() {
         handleIntent(intent)
 
         setContent {
+			LazyKotlin.InitOnSetContent()
+			AppLazyH = AppH - Device.bottomBarHeight()
+			
             val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
             val useMaterialYou by viewModel.useMaterialYou.collectAsStateWithLifecycle()
             val isPrivateMode by viewModel.isPrivateMode.collectAsStateWithLifecycle()

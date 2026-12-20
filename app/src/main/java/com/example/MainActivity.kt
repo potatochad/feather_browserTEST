@@ -28,7 +28,7 @@ import com.lazy.kotlin.utils.log.*
 import androidx.compose.ui.unit.dp
 
 
-var AppLazyH by mState(0.dp)
+var AppLazyH by MutableState(0.dp)
 
 
 class MainActivity : ComponentActivity() {

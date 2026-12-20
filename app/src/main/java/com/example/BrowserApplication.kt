@@ -6,6 +6,10 @@ import com.example.browser.DeviceUtils
 import com.example.media.MediaPlaybackService
 import com.example.privacy.WebViewProfileManager
 import java.io.File
+import com.lazy.kotlin.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
 
 class BrowserApplication : Application() {
 
@@ -20,6 +24,8 @@ class BrowserApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        LazyKotlin.Init(this)
+        
         configureGraphicsEnvironment()
 
         // Create the media notification channel at process start so it always exists

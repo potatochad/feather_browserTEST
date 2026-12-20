@@ -64,52 +64,49 @@ import com.example.data.model.HistoryItem
 import com.example.ui.theme.PrivateModePurple
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
+import com.lazy.kotlin.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
 
-/**
- * Ergonomic Unified Bottom Command Bar for mobile browsing.
- *
- * Consolidates navigation (Back, Forward), Address/Search Pill, Tabs Switcher,
- * and Menu into a single ultra-compact, floating dock (56dp height).
- *
- * Features prominent ambient drop shadow and crisp outline borders for pristine
- * Light Mode separation and elevation over bright web pages.
- */
+
+
 @Composable
 fun UnifiedBottomCommandBar(
     activeTab: ActiveTabState?,
     currentProfile: BrowserProfile?,
-    isPrivateMode: Boolean,
+    isPrivateMode: Bool,
     tabCount: Int,
-    canGoBack: Boolean,
-    canGoForward: Boolean,
-    isBookmarked: Boolean,
+    canGoBack: Bool,
+    canGoForward: Bool,
+    isBookmarked: Bool,
     searchEngine: SearchEngine = SearchEngine.GOOGLE,
-    isEditingExternally: Boolean? = null,
-    onGoBack: () -> Unit,
-    onGoForward: () -> Unit,
-    onGoHome: () -> Unit,
-    onOpenTabs: () -> Unit,
-    onOpenMenu: () -> Unit,
-    onOpenPrivacyShield: () -> Unit,
-    onOpenProfiles: () -> Unit,
-    onNavigate: (String) -> Unit,
-    onReload: () -> Unit,
-    onStop: () -> Unit,
-    onToggleBookmark: () -> Unit,
-    modifier: Modifier = Modifier,
-    onEditingChanged: ((Boolean) -> Unit)? = null,
+    isEditingExternally: Bool? = null,
+    onGoBack: Do,
+    onGoForward: Do,
+    onGoHome: Do,
+    onOpenTabs: Do,
+    onOpenMenu: Do,
+    onOpenPrivacyShield: Do,
+    onOpenProfiles: Do,
+    onNavigate: (Str) -> Unit,
+    onReload: Do,
+    onStop: Do,
+    onToggleBookmark: Do,
+    modifier: Mod = Mod,
+    onEditingChanged: ((Bool) -> Unit)? = null,
     onOpenReaderMode: (() -> Unit)? = null,
     onSwipeTab: ((Boolean) -> Unit)? = null,
-    stripTrackingParams: Boolean = true,
+    stripTrackingParams: Bool = yes,
     localBookmarks: List<Bookmark> = emptyList(),
     localHistory: List<HistoryItem> = emptyList()
 ) {
     val context = LocalContext.current
-    var isEditing by remember { mutableStateOf(false) }
+    var isEditing by r(no)
     var inputText by remember(activeTab?.url) { mutableStateOf(TextFieldValue(activeTab?.url ?: "")) }
-    var suggestions by remember { mutableStateOf<List<String>>(emptyList()) }
-    var isLoadingSuggestions by remember { mutableStateOf(false) }
-    var clipboardCandidate by remember { mutableStateOf<String?>(null) }
+    var suggestions by r<List<Str>>(emptyList())
+    var isLoadingSuggestions by r(no)
+    var clipboardCandidate by r<Str?>(null)
 
     LaunchedEffect(isEditing) {
         if (isEditing) {
@@ -134,11 +131,11 @@ fun UnifiedBottomCommandBar(
     val haptic = LocalHapticFeedback.current
 
     LaunchedEffect(isEditingExternally) {
-        if (isEditingExternally == false && isEditing) {
-            isEditing = false
+        if (isEditingExternally == no && isEditing) {
+            isEditing = no
             suggestions = emptyList()
             keyboardController?.hide()
-            focusManager.clearFocus(force = true)
+            focusManager.clearFocus(force = yes)
             inputText = TextFieldValue(activeTab?.url ?: "")
         }
     }
@@ -155,10 +152,10 @@ fun UnifiedBottomCommandBar(
 
     // Intercept back button while editing search/address
     BackHandler(enabled = isEditing) {
-        isEditing = false
-        onEditingChanged?.invoke(false)
+        isEditing = no
+        onEditingChanged?.invoke(no)
         keyboardController?.hide()
-        focusManager.clearFocus(force = true)
+        focusManager.clearFocus(force = yes)
     }
 
     // Real-time search suggestions: Fetch query predictions from the selected search engine
@@ -167,11 +164,11 @@ fun UnifiedBottomCommandBar(
         val currentUrl = activeTab?.url?.trim() ?: ""
         if (!isEditing || isPrivateMode || trimmed.isBlank() || trimmed == currentUrl) {
             suggestions = emptyList()
-            isLoadingSuggestions = false
+            isLoadingSuggestions = no
             return@LaunchedEffect
         }
 
-        isLoadingSuggestions = true
+        isLoadingSuggestions = yes
         delay(150)
         val results = try {
             SearchSuggestionService.getSuggestions(trimmed, searchEngine, maxResults = 8, isPrivateMode = isPrivateMode)
@@ -181,17 +178,17 @@ fun UnifiedBottomCommandBar(
             emptyList()
         }
         suggestions = results
-        isLoadingSuggestions = false
+        isLoadingSuggestions = no
     }
 
-    fun submitNavigation(query: String) {
+    fun submitNavigation(query: Str) {
         val textToSubmit = query.trim()
         if (textToSubmit.isNotBlank()) {
-            isEditing = false
-            onEditingChanged?.invoke(false)
+            isEditing = no
+            onEditingChanged?.invoke(no)
             suggestions = emptyList()
             keyboardController?.hide()
-            focusManager.clearFocus(force = true)
+            focusManager.clearFocus(force = yes)
             try {
                 val imm = currentView.context.getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as? android.view.inputmethod.InputMethodManager
                 imm?.hideSoftInputFromWindow(currentView.windowToken, 0)
@@ -231,11 +228,11 @@ fun UnifiedBottomCommandBar(
         color = MaterialTheme.colorScheme.surface,
         tonalElevation = 3.dp,
         border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
-        modifier = modifier.fillMaxWidth()
+        modifier = modifier.maxW()
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
+            Mod
+                .maxW()
                 .padding(bottom = effectiveBottomInset)
                 .padding(horizontal = 10.dp, vertical = 6.dp)
         ) {
@@ -269,16 +266,16 @@ fun UnifiedBottomCommandBar(
                 tonalElevation = 6.dp,
                 shadowElevation = 8.dp,
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.8f)),
-                modifier = Modifier
-                    .fillMaxWidth()
+                modifier = Mod
+                    .maxW()
                     .padding(bottom = 8.dp)
                     .heightIn(max = suggestionsMaxHeight)
             ) {
-                Column(modifier = Modifier.fillMaxWidth()) {
+                Column(Mod.maxW()) {
                     // Header for suggestions from the selected search provider
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
+                        Mod
+                            .maxW()
                             .padding(horizontal = 14.dp, vertical = 7.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
@@ -288,9 +285,9 @@ fun UnifiedBottomCommandBar(
                                 imageVector = Icons.Default.Search,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(14.dp)
+                                modifier = Mod.s(14)
                             )
-                            Spacer(modifier = Modifier.width(6.dp))
+                            move(6)
                             Text(
                                 text = "${searchEngine.displayName} Suggestions",
                                 fontSize = 11.5.sp,
@@ -300,7 +297,7 @@ fun UnifiedBottomCommandBar(
                         }
                         if (isLoadingSuggestions) {
                             CircularProgressIndicator(
-                                modifier = Modifier.size(12.dp),
+                                modifier = Mod.s(12),
                                 strokeWidth = 1.5.dp,
                                 color = MaterialTheme.colorScheme.primary
                             )
@@ -319,8 +316,8 @@ fun UnifiedBottomCommandBar(
                     }
 
                     LazyColumn(
-                        modifier = Modifier
-                            .fillMaxWidth()
+                        Mod
+                            .maxW()
                             .heightIn(max = suggestionsMaxHeight - 34.dp)
                     ) {
                         // Clipboard Paste & Go / Paste & Search action
@@ -330,8 +327,8 @@ fun UnifiedBottomCommandBar(
                                 (!effectiveClip.contains(" ") && effectiveClip.contains("."))
                             item(key = "dock_clipboard_paste_item") {
                                 Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
+                                    Mod
+                                        .maxW()
                                         .clickable {
                                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                             submitNavigation(effectiveClip)
@@ -344,9 +341,9 @@ fun UnifiedBottomCommandBar(
                                         imageVector = Icons.Outlined.ContentPasteGo,
                                         contentDescription = "Paste & Go",
                                         tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(16.dp)
+                                        modifier = Mod.s(16)
                                     )
-                                    Spacer(modifier = Modifier.width(10.dp))
+                                    move(10)
                                     Text(
                                         text = buildAnnotatedString {
                                             pushStyle(SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary))
@@ -358,13 +355,13 @@ fun UnifiedBottomCommandBar(
                                         color = MaterialTheme.colorScheme.onSurface,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.weight(1f)
+                                        modifier = Mod.weight(1f)
                                     )
                                     Icon(
                                         imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(16.dp)
+                                        modifier = Mod.s(16)
                                     )
                                 }
                                 HorizontalDivider(
@@ -378,8 +375,8 @@ fun UnifiedBottomCommandBar(
                         if (bangMatch != null) {
                             item(key = "dock_bang_shortcut_item") {
                                 Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
+                                    Mod
+                                        .maxW()
                                         .clickable {
                                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                             submitNavigation(trimmedQuery)
@@ -392,9 +389,9 @@ fun UnifiedBottomCommandBar(
                                         imageVector = Icons.Default.FlashOn,
                                         contentDescription = "Bang Shortcut",
                                         tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(16.dp)
+                                        modifier = Mod.s(16)
                                     )
-                                    Spacer(modifier = Modifier.width(10.dp))
+                                    move(10)
                                     Text(
                                         text = buildAnnotatedString {
                                             pushStyle(SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary))
@@ -410,7 +407,7 @@ fun UnifiedBottomCommandBar(
                                         color = MaterialTheme.colorScheme.onSurface,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.weight(1f)
+                                        modifier = Mod.weight(1f)
                                     )
                                     Icon(
                                         imageVector = Icons.AutoMirrored.Filled.ArrowForward,

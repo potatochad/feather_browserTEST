@@ -26,13 +26,17 @@ import androidx.compose.ui.unit.sp
 import com.example.ui.theme.*
 import com.example.weather.*
 import kotlin.math.roundToInt
+import com.lazy.kotlin.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
 
 @Composable
 fun WeatherCard(
     state: WeatherUiState,
-    isFahrenheit: Boolean,
-    onRefresh: () -> Unit,
-    modifier: Modifier = Modifier
+    isFahrenheit: Bool,
+    onRefresh: Do,
+    modifier: Mod = Mod
 ) {
     Surface(
         shape = FeatherShapes.LargeCard,
@@ -43,10 +47,10 @@ fun WeatherCard(
         ),
         tonalElevation = 0.dp,
         modifier = modifier
-            .fillMaxWidth()
+            .maxW()
             .testTag("weather_card")
     ) {
-        Box(modifier = Modifier.padding(FeatherDimensions.SpacingMedium)) {
+        Box(Mod.padding(FeatherDimensions.SpacingMedium)) {
             when (state) {
                 is WeatherUiState.Loading -> {
                     WeatherLoadingView()
@@ -55,7 +59,7 @@ fun WeatherCard(
                     WeatherSuccessView(
                         weather = state.weather,
                         isFahrenheit = isFahrenheit,
-                        isOffline = false,
+                        isOffline = no,
                         onRefresh = onRefresh
                     )
                 }
@@ -64,7 +68,7 @@ fun WeatherCard(
                         WeatherSuccessView(
                             weather = state.weather,
                             isFahrenheit = isFahrenheit,
-                            isOffline = true,
+                            isOffline = yes,
                             onRefresh = onRefresh
                         )
                     } else {
@@ -88,13 +92,13 @@ fun WeatherCard(
 @Composable
 private fun WeatherLoadingView() {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
+        Mod
+            .maxW()
             .padding(vertical = FeatherDimensions.SpacingSmall),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
-            modifier = Modifier
+            Mod
                 .size(42.dp)
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.surfaceVariant),
@@ -106,7 +110,7 @@ private fun WeatherLoadingView() {
                 color = MaterialTheme.colorScheme.primary
             )
         }
-        Spacer(modifier = Modifier.width(FeatherDimensions.SpacingMedium))
+        Spacer(modifier = Mod.width(FeatherDimensions.SpacingMedium))
         Column {
             Text(
                 text = "Locating your area...",
@@ -126,9 +130,9 @@ private fun WeatherLoadingView() {
 @Composable
 private fun WeatherSuccessView(
     weather: WeatherData,
-    isFahrenheit: Boolean,
-    isOffline: Boolean,
-    onRefresh: () -> Unit
+    isFahrenheit: Bool,
+    isOffline: Bool,
+    onRefresh: Do
 ) {
     val tempDisplay = if (isFahrenheit) {
         val f = (weather.temperatureCelsius * 9 / 5) + 32
@@ -148,10 +152,9 @@ private fun WeatherSuccessView(
 
     val (iconVector, iconTint) = getWeatherIconAndTint(weather.weatherIcon)
 
-    Column(modifier = Modifier.fillMaxWidth()) {
-        // Location & Refresh row
+    Column(Mod.maxW()) {
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            Mod.maxW(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {

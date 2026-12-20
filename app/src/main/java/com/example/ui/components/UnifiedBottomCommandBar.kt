@@ -68,6 +68,7 @@ import com.lazy.kotlin.*
 import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.ui.*
 import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.ui.*
 
 
 
@@ -282,10 +283,9 @@ fun UnifiedBottomCommandBar(
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
-                                imageVector = Icons.Default.Search,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Mod.s(14)
+                                icon = Icons.Default.Search,
+                                color = MaterialTheme.colorScheme.primary,
+                                size = 14
                             )
                             move(6)
                             Text(

@@ -141,8 +141,8 @@ fun NewTabPage(
 
         // Bento Quick Action Capsules
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
+            Mod
+                .maxW()
                 .padding(top = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
@@ -182,10 +182,10 @@ fun NewTabPage(
             }
         }
 
-        Spacer(modifier = Modifier.height(22.dp))
+        move(22)
 
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Mod.maxW(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
@@ -204,9 +204,9 @@ fun NewTabPage(
                     imageVector = Icons.Default.Add,
                     contentDescription = "Add Shortcut",
                     tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(16.dp)
+                    modifier = Mod.size(16.dp)
                 )
-                Spacer(modifier = Modifier.width(4.dp))
+                move(4)
                 Text(
                     text = "Add",
                     fontSize = 12.sp,
@@ -216,17 +216,17 @@ fun NewTabPage(
             }
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        move(8)
 
         // Display shortcuts + Add Shortcut Card
         val itemsList = shortcuts.take(11)
         val chunkedShortcuts = itemsList.chunked(4)
 
-        Column(modifier = Modifier.fillMaxWidth()) {
+        Column(Mod.maxW()) {
             chunkedShortcuts.forEach { rowItems ->
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
+                    Mod
+                        .maxW()
                         .padding(vertical = 5.dp),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
@@ -241,7 +241,7 @@ fun NewTabPage(
 
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier
+                            modifier = Mod
                                 .weight(1f)
                                 .clip(RoundedCornerShape(14.dp))
                                 .combinedClickable(
@@ -258,7 +258,7 @@ fun NewTabPage(
                                     1.dp,
                                     if (faviconBitmap != null) MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f) else shortcutColor.copy(alpha = 0.3f)
                                 ),
-                                modifier = Modifier.size(48.dp)
+                                modifier = Mod.s(48)
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     val bitmap = faviconBitmap
@@ -266,8 +266,8 @@ fun NewTabPage(
                                         androidx.compose.foundation.Image(
                                             bitmap = bitmap,
                                             contentDescription = shortcut.title,
-                                            modifier = Modifier
-                                                .size(28.dp)
+                                            modifier = Mod
+                                                .s(28)
                                                 .clip(CircleShape)
                                         )
                                     } else {
@@ -280,7 +280,7 @@ fun NewTabPage(
                                     }
                                 }
                             }
-                            Spacer(modifier = Modifier.height(6.dp))
+                            move(6)
                             Text(
                                 text = shortcut.title,
                                 fontSize = 11.5.sp,
@@ -298,7 +298,7 @@ fun NewTabPage(
                             // Render Add shortcut button inside slot
                             Column(
                                 horizontalAlignment = Alignment.CenterHorizontally,
-                                modifier = Modifier
+                                modifier = Mod
                                     .weight(1f)
                                     .clip(RoundedCornerShape(14.dp))
                                     .clickable { showAddDialog = true }
@@ -308,18 +308,18 @@ fun NewTabPage(
                                     shape = CircleShape,
                                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
                                     border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)),
-                                    modifier = Modifier.size(48.dp)
+                                    modifier = Mod.s(48)
                                 ) {
                                     Box(contentAlignment = Alignment.Center) {
                                         Icon(
                                             imageVector = Icons.Default.Add,
                                             contentDescription = "Add",
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            modifier = Modifier.size(20.dp)
+                                            modifier = Mod.s(20)
                                         )
                                     }
                                 }
-                                Spacer(modifier = Modifier.height(6.dp))
+                                move(6)
                                 Text(
                                     text = "Add",
                                     fontSize = 11.5.sp,
@@ -337,7 +337,7 @@ fun NewTabPage(
 
         // Recent Bookmarks if any
         if (bookmarks.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(24.dp))
+            move(24)
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth()
@@ -346,9 +346,9 @@ fun NewTabPage(
                     imageVector = Icons.Default.Bookmark,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(16.dp)
+                    modifier = Mod.s(16)
                 )
-                Spacer(modifier = Modifier.width(6.dp))
+                move(6)
                 Text(
                     text = "SAVED BOOKMARKS",
                     fontSize = 11.sp,
@@ -358,11 +358,10 @@ fun NewTabPage(
                 )
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
-
+            move(10)
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Mod.maxW()
             ) {
                 items(bookmarks.take(6)) { bm ->
                     Surface(
@@ -371,16 +370,16 @@ fun NewTabPage(
                         modifier = Modifier.clickable { onNavigate(bm.url) }
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                            modifier = Mod.padding(horizontal = 12.dp, vertical = 8.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Public,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(14.dp)
+                                modifier = Mod.s(14)
                             )
-                            Spacer(modifier = Modifier.width(6.dp))
+                            move(6)
                             Text(
                                 text = bm.title,
                                 fontSize = 12.sp,
@@ -395,7 +394,7 @@ fun NewTabPage(
             }
         }
 
-        Spacer(modifier = Modifier.height(36.dp))
+        move(h=36)
     }
 
     // Add Shortcut Dialog
@@ -405,7 +404,7 @@ fun NewTabPage(
             initialUrl = "",
             onConfirm = { title, url ->
                 onAddShortcut(title, url)
-                showAddDialog = false
+                showAddDialog = no
             },
             onDismiss = { showAddDialog = false }
         )
@@ -416,7 +415,7 @@ fun NewTabPage(
         AddEditShortcutDialog(
             initialTitle = item.title,
             initialUrl = item.url,
-            isEditing = true,
+            isEditing = yes,
             onConfirm = { title, url ->
                 onEditShortcut(item.id, title, url)
                 shortcutToEdit = null
@@ -432,15 +431,15 @@ fun NewTabPage(
 
 @Composable
 fun AddEditShortcutDialog(
-    initialTitle: String,
-    initialUrl: String,
-    isEditing: Boolean = false,
-    onConfirm: (String, String) -> Unit,
+    initialTitle: Str,
+    initialUrl: Str,
+    isEditing: Bool = no,
+    onConfirm: (Str, Str) -> Unit,
     onDelete: (() -> Unit)? = null,
-    onDismiss: () -> Unit
+    onDismiss: Do
 ) {
-    var title by remember { mutableStateOf(initialTitle) }
-    var url by remember { mutableStateOf(initialUrl) }
+    var title by r(initialTitle)
+    var url by r(initialUrl)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -523,8 +522,8 @@ private fun getShortcutInitial(title: String, url: String): String {
 @Composable
 fun FeatureCheckItem(
     icon: ImageVector,
-    text: String,
-    modifier: Modifier = Modifier
+    text: Str,
+    modifier: Mod = Mod
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -534,9 +533,9 @@ fun FeatureCheckItem(
             imageVector = icon,
             contentDescription = null,
             tint = Color(0xFF10B981),
-            modifier = Modifier.size(14.dp)
+            modifier = Mod.s(14)
         )
-        Spacer(modifier = Modifier.width(4.dp))
+        move(4)
         Text(
             text = text,
             fontSize = 11.5.sp,
@@ -550,10 +549,10 @@ fun FeatureCheckItem(
 @Composable
 private fun BentoQuickActionItem(
     icon: ImageVector,
-    label: String,
+    label: Str,
     accentColor: Color,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    onClick: Do,
+    modifier: Mod = Mod
 ) {
     val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
     Surface(
@@ -567,12 +566,12 @@ private fun BentoQuickActionItem(
             }
     ) {
         Column(
-            modifier = Modifier.padding(vertical = 10.dp, horizontal = 4.dp),
+            modifier = Mod.padding(vertical = 10.dp, horizontal = 4.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Box(
-                modifier = Modifier
-                    .size(32.dp)
+                modifier = Mod
+                    .s(32)
                     .clip(CircleShape)
                     .background(accentColor.copy(alpha = 0.15f)),
                 contentAlignment = Alignment.Center
@@ -581,10 +580,10 @@ private fun BentoQuickActionItem(
                     imageVector = icon,
                     contentDescription = label,
                     tint = accentColor,
-                    modifier = Modifier.size(16.dp)
+                    modifier = Mod.s(16)
                 )
             }
-            Spacer(modifier = Modifier.height(6.dp))
+            move(6)
             Text(
                 text = label,
                 fontSize = 11.sp,

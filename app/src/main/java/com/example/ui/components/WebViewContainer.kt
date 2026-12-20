@@ -50,6 +50,7 @@ import com.lazy.kotlin.*
 import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.ui.*
 import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.string.*
 
 
 private const val DESKTOP_USER_AGENT =

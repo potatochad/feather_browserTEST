@@ -28,10 +28,13 @@
             android:theme="@style/Theme.MyApplication"
             android:windowSoftInputMode="adjustResize"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden">
+            
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
+            <!--
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -39,11 +42,15 @@
                 <data android:scheme="http" />
                 <data android:scheme="https" />
             </intent-filter>
+            -->
+            
         </activity>
+        
         <service
             android:name="com.example.media.MediaPlaybackService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
+        
     </application>
 
 </manifest>

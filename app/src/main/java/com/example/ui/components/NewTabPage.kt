@@ -43,37 +43,42 @@ import com.example.data.model.BrowserProfile
 import com.example.privacy.ContentBlocker
 import com.example.weather.WeatherUiState
 import kotlin.math.abs
+import com.lazy.kotlin.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun NewTabPage(
     currentProfile: BrowserProfile?,
-    isPrivateMode: Boolean,
+    isPrivateMode: Bool,
     searchEngine: SearchEngine,
     bookmarks: List<Bookmark>,
     shortcuts: List<QuickShortcutItem> = emptyList(),
     newTabStyle: com.example.browser.NewTabStyle = com.example.browser.NewTabStyle.PRODUCTIVITY,
     weatherState: WeatherUiState = WeatherUiState.Loading,
-    isWeatherEnabled: Boolean = true,
-    isWeatherFahrenheit: Boolean = false,
-    onRefreshWeather: () -> Unit = {},
-    onNavigate: (String) -> Unit,
-    onAddShortcut: (String, String) -> Unit = { _, _ -> },
-    onEditShortcut: (String, String, String) -> Unit = { _, _, _ -> },
-    onRemoveShortcut: (String) -> Unit = {},
-    onOpenProfiles: () -> Unit,
-    onOpenPrivacyShield: () -> Unit,
+    isWeatherEnabled: Bool = yes,
+    isWeatherFahrenheit: Bool = no,
+    onRefreshWeather: Do = {},
+    onNavigate: (Str) -> Unit,
+    onAddShortcut: (Str, Str) -> Unit = { _, _ -> },
+    onEditShortcut: (Str, Str, Str) -> Unit = { _, _, _ -> },
+    onRemoveShortcut: (Str) -> Unit = {},
+    onOpenProfiles: Do,
+    onOpenPrivacyShield: Do,
     onOpenBookmarks: (() -> Unit)? = null,
     onOpenHistory: (() -> Unit)? = null,
     onOpenDownloads: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
+    modifier: Mod = Mod
 ) {
     val scrollState = rememberScrollState()
     val focusManager = LocalFocusManager.current
 
-    var showAddDialog by remember { mutableStateOf(false) }
-    var shortcutToEdit by remember { mutableStateOf<QuickShortcutItem?>(null) }
-    var shortcutToConfirmDelete by remember { mutableStateOf<QuickShortcutItem?>(null) }
+    var showAddDialog by r(no)
+    var shortcutToEdit by r<QuickShortcutItem?>(null)
+    var shortcutToConfirmDelete by r<QuickShortcutItem?>(null)
 
     val profileColor = if (isPrivateMode) Color(0xFF9333EA) else {
         try {
@@ -85,7 +90,7 @@ fun NewTabPage(
 
     Column(
         modifier = modifier
-            .fillMaxSize()
+            .maxS()
             .background(MaterialTheme.colorScheme.background)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
@@ -97,50 +102,8 @@ fun NewTabPage(
             .padding(horizontal = 20.dp, vertical = if (newTabStyle == com.example.browser.NewTabStyle.MINIMALIST) 28.dp else 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Mod.height(64.dp))
 
-        // Feather App Icon Hero Logo
-        Box(
-            modifier = Modifier
-                .size(if (newTabStyle == com.example.browser.NewTabStyle.MINIMALIST) 72.dp else 64.dp)
-                .clip(CircleShape)
-                .background(
-                    Brush.radialGradient(
-                        colors = listOf(
-                            profileColor.copy(alpha = 0.25f),
-                            Color.Transparent
-                        )
-                    )
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                painter = painterResource(id = R.drawable.ic_feather_logo),
-                contentDescription = "Feather Logo",
-                tint = Color.Unspecified,
-                modifier = Modifier.size(if (newTabStyle == com.example.browser.NewTabStyle.MINIMALIST) 58.dp else 52.dp)
-            )
-        }
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Text(
-            text = if (isPrivateMode) "Feather Private" else "Feather Browser",
-            fontSize = 24.sp,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onBackground
-        )
-
-        Text(
-            text = if (isPrivateMode) "Isolated session • Zero history saved" else if (newTabStyle == com.example.browser.NewTabStyle.MINIMALIST) "Clean • Lightweight • Fast" else "Lightweight • Isolated Profiles • Tracker-Free",
-            fontSize = 12.5.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 2.dp)
-        )
-
-        Spacer(modifier = Modifier.height(10.dp))
-
-        // Active Profile Pill
         Surface(
             shape = RoundedCornerShape(16.dp),
             color = profileColor.copy(alpha = 0.12f),

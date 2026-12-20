@@ -46,6 +46,11 @@ import androidx.webkit.WebViewCompat
 import com.example.browser.ContextMenuData
 import com.example.browser.ContextMenuType
 import com.example.browser.HttpsMode
+import com.lazy.kotlin.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+
 
 private const val DESKTOP_USER_AGENT =
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"

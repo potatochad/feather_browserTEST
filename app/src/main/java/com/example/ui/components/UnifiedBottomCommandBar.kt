@@ -1048,8 +1048,8 @@ fun UnifiedBottomCommandBar(
 
                                     if (!isPrivateMode && currentProfile != null) {
                                         Box(
-                                            modifier = Modifier
-                                                .size(5.dp)
+                                            Mod
+                                                .s(5)
                                                 .align(Alignment.TopEnd)
                                                 .offset(x = 2.dp, y = (-2).dp)
                                                 .clip(CircleShape)
@@ -1066,15 +1066,14 @@ fun UnifiedBottomCommandBar(
                                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 onOpenMenu()
                             },
-                            modifier = Modifier
-                                .size(36.dp)
+                            modifier = Mod.s(36)
                                 .testTag("bottom_menu_button")
                         ) {
                             Icon(
                                 imageVector = Icons.Default.MoreVert,
                                 contentDescription = "Menu",
                                 tint = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.size(20.dp)
+                                modifier = Mod.s(20)
                             )
                         }
                     }

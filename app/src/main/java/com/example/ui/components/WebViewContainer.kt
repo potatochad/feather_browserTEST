@@ -86,7 +86,7 @@ private val MEDIA_SCRIPT_ORIGINS: Set<Str> = setOf(
     "https://*.deezer.com", "https://deezer.com"
 )
 
-private val YOUTUBE_SCRIPT_ORIGINS: Set<String> = setOf(
+private val YOUTUBE_SCRIPT_ORIGINS: Set<Str> = setOf(
     "https://*.youtube.com", "https://youtube.com",
     "https://*.youtube-nocookie.com", "https://youtube-nocookie.com",
     "https://*.youtu.be", "https://youtu.be"
@@ -109,23 +109,23 @@ private val ephemeralPrivateSeed: Long by lazy {
 
 private fun installDocumentStartScripts(
     webView: WebView,
-    profileId: String,
-    adBlockEnabled: Boolean,
-    backgroundPlayEnabled: Boolean,
-    sendPrivacySignals: Boolean,
-    hideCookieBanners: Boolean,
+    profileId: Str,
+    adBlockEnabled: Bool,
+    backgroundPlayEnabled: Bool,
+    sendPrivacySignals: Bool,
+    hideCookieBanners: Bool,
     preset: FingerprintPreset,
-    customUserAgent: String?,
+    customUserAgent: Str?,
     fingerprintSeed: Long,
-    webRtcProtectionEnabled: Boolean,
-    isPrivate: Boolean
+    webRtcProtectionEnabled: Bool,
+    isPrivate: Bool
 ) {
     val oldHandlers = documentStartHandlers[webView]?.toList().orEmpty()
     if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
         removeDocumentStartScripts(webView)
         return
     }
-    val scripts = mutableListOf<Pair<String, Set<String>>>()
+    val scripts = mutableListOf<Pair<Str, Set<Str>>>()
     if (adBlockEnabled) {
         scripts += YouTubeAdBlocker.getYouTubeAdBlockScript() to YOUTUBE_SCRIPT_ORIGINS
     }
@@ -149,7 +149,7 @@ private fun installDocumentStartScripts(
     scripts += FingerprintScriptGenerator.generateInjectionScript(
         preset = preset,
         customUserAgent = customUserAgent,
-        enableCanvasNoise = true,
+        enableCanvasNoise = yes,
         fingerprintSeed = fingerprintSeed,
         enableWebRtcProtection = webRtcProtectionEnabled,
         spoofNavigatorIdentity = shouldSpoofNavigator
@@ -170,7 +170,7 @@ private fun installDocumentStartScripts(
 }
 
 class PersistentWebView(context: Context) : WebView(context) {
-    var allowBackgroundPlayback: Boolean = true
+    var allowBackgroundPlayback: Bool = yes
         set(value) {
             val wasDisabled = field
             field = value
@@ -179,7 +179,7 @@ class PersistentWebView(context: Context) : WebView(context) {
             if (wasDisabled && !value) restoreRealVisibility()
         }
 
-    private var isReleased = false
+    private var isReleased = no
 
     /**
      * Idempotent teardown for WebView recreation flows (browser theme flip / renderer crash
@@ -188,7 +188,7 @@ class PersistentWebView(context: Context) : WebView(context) {
      */
     fun destroySafely() {
         if (isReleased) return
-        isReleased = true
+        isReleased = yes
         try {
             stopLoading()
             (parent as? ViewGroup)?.removeView(this)
@@ -197,7 +197,7 @@ class PersistentWebView(context: Context) : WebView(context) {
     }
 
     var onScrollChangedListener: ((deltaY: Int, scrollY: Int) -> Unit)? = null
-    var isAddressBarEditing: Boolean = false
+    var isAddressBarEditing: Bool = no
     var onDismissAddressBar: (() -> Unit)? = null
 
     // Tracks the real (suppressed) visibility values while background playback fakes VISIBLE,
@@ -215,7 +215,7 @@ class PersistentWebView(context: Context) : WebView(context) {
     private var touchStartX = 0f
     private var touchStartY = 0f
     private var lastTouchY = 0f
-    private var isTouchDragging = false
+    private var isTouchDragging = no
     private val touchSlop = android.view.ViewConfiguration.get(context).scaledTouchSlop
 
     override fun onTouchEvent(event: android.view.MotionEvent): Boolean {
@@ -224,7 +224,7 @@ class PersistentWebView(context: Context) : WebView(context) {
                 touchStartX = event.x
                 touchStartY = event.y
                 lastTouchY = event.rawY
-                isTouchDragging = false
+                isTouchDragging = no
             }
             android.view.MotionEvent.ACTION_MOVE -> {
                 val currentY = event.rawY
@@ -232,7 +232,7 @@ class PersistentWebView(context: Context) : WebView(context) {
                 val dx = event.x - touchStartX
                 val dy = event.y - touchStartY
                 if (kotlin.math.hypot(dx, dy) > touchSlop) {
-                    isTouchDragging = true
+                    isTouchDragging = yes
                 }
                 if (isTouchDragging && kotlin.math.abs(deltaY) >= 10) {
                     onScrollChangedListener?.invoke(deltaY, scrollY)
@@ -243,10 +243,10 @@ class PersistentWebView(context: Context) : WebView(context) {
                 if (!isTouchDragging && isAddressBarEditing) {
                     checkAndDismissAddressBar(event.x, event.y)
                 }
-                isTouchDragging = false
+                isTouchDragging = no
             }
             android.view.MotionEvent.ACTION_CANCEL -> {
-                isTouchDragging = false
+                isTouchDragging = no
             }
         }
         return super.onTouchEvent(event)
@@ -338,17 +338,17 @@ class PersistentWebView(context: Context) : WebView(context) {
 
 class FeatherMediaBridge(
     private val context: Context,
-    private val tabId: String
+    private val tabId: Str
 ) {
     @JavascriptInterface
-    fun updateMetadata(title: String, artist: String, album: String, artworkUrl: String) {
+    fun updateMetadata(title: Str, artist: Str, album: Str, artworkUrl: Str) {
         try {
             MediaSessionManager.updateMetadata(context, tabId, title, artist, album, artworkUrl)
         } catch (e: Throwable) { }
     }
 
     @JavascriptInterface
-    fun updatePlaybackState(stateStr: String) {
+    fun updatePlaybackState(stateStr: Str) {
         try {
             val state = when (stateStr.trim().uppercase()) {
                 "PLAYING", "TRUE" -> BrowserPlaybackState.PLAYING
@@ -375,7 +375,7 @@ class FeatherMediaBridge(
     }
 
     @JavascriptInterface
-    fun onMediaPlaying(title: String, artist: String) {
+    fun onMediaPlaying(title: Str, artist: Str) {
         try {
             MediaSessionManager.updateMetadata(context, tabId, title, artist)
             MediaSessionManager.updatePlaybackState(context, tabId, BrowserPlaybackState.PLAYING)
@@ -400,35 +400,35 @@ class FeatherMediaBridge(
 @SuppressLint("SetJavaScriptEnabled", "ClickableViewAccessibility")
 @Composable
 fun WebViewContainer(
-    tabId: String,
-    initialUrl: String,
-    isDesktopMode: Boolean,
-    isAdBlockEnabled: Boolean,
-    whitelistedDomains: Set<String>,
-    blockThirdPartyCookies: Boolean,
-    enableBackgroundPlay: Boolean,
+    tabId: Str,
+    initialUrl: Str,
+    isDesktopMode: Bool,
+    isAdBlockEnabled: Bool,
+    whitelistedDomains: Set<Str>,
+    blockThirdPartyCookies: Bool,
+    enableBackgroundPlay: Bool,
     httpsMode: HttpsMode,
-    isDarkTheme: Boolean,
+    isDarkTheme: Bool,
     currentProfile: BrowserProfile?,
     viewModel: BrowserViewModel,
     actions: SharedFlow<WebViewAction>,
-    isActive: Boolean = true,
-    isPrivate: Boolean = false,
+    isActive: Bool = yes,
+    isPrivate: Bool = no,
     profileIdentityVersion: Int = 0,
-    stripTrackingParams: Boolean = true,
-    sendPrivacySignals: Boolean = true,
-    hideCookieBanners: Boolean = true,
+    stripTrackingParams: Bool = yes,
+    sendPrivacySignals: Bool = yes,
+    hideCookieBanners: Bool = yes,
     pageTextZoom: Int = 100,
-    isAddressBarEditing: Boolean = false,
+    isAddressBarEditing: Bool = no,
     onDismissAddressBar: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
+    modifier: Mod = Mod
 ) {
     val context = LocalContext.current
-    var webViewRef by remember { mutableStateOf<WebView?>(null) }
-    var defaultUserAgent by remember { mutableStateOf<String?>(null) }
-    var customVideoView by remember { mutableStateOf<View?>(null) }
-    var customVideoCallback by remember { mutableStateOf<WebChromeClient.CustomViewCallback?>(null) }
-    var uploadMessageCallback by remember { mutableStateOf<ValueCallback<Array<Uri>>?>(null) }
+    var webViewRef by r<WebView?>(null)
+    var defaultUserAgent by r<String?>(null)
+    var customVideoView by r<View?>(null)
+    var customVideoCallback by r<WebChromeClient.CustomViewCallback?>(null)
+    var uploadMessageCallback by r<ValueCallback<Array<Uri>>?>(null)
 
     val fileChooserLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
         contract = androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()

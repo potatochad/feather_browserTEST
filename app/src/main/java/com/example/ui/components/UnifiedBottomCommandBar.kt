@@ -413,7 +413,7 @@ fun UnifiedBottomCommandBar(
                                         imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(16.dp)
+                                        modifier = Mod.s(16)
                                     )
                                 }
                                 HorizontalDivider(
@@ -427,8 +427,8 @@ fun UnifiedBottomCommandBar(
                         if (trimmedQuery.isNotBlank() && looksLikeUrl) {
                             item(key = "dock_direct_url_item") {
                                 Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
+                                    Mod
+                                        .maxW()
                                         .clickable {
                                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                             submitNavigation(trimmedQuery)
@@ -440,9 +440,9 @@ fun UnifiedBottomCommandBar(
                                         imageVector = Icons.Default.Public,
                                         contentDescription = "Open URL",
                                         tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(16.dp)
+                                        modifier = Mod.s(16)
                                     )
-                                    Spacer(modifier = Modifier.width(10.dp))
+                                    move(10)
                                     Text(
                                         text = buildAnnotatedString {
                                             append("Open ")
@@ -460,7 +460,7 @@ fun UnifiedBottomCommandBar(
                                         imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(16.dp)
+                                        modifier = Mod.s(16)
                                     )
                                 }
                                 HorizontalDivider(
@@ -474,8 +474,8 @@ fun UnifiedBottomCommandBar(
                         if (trimmedQuery.isNotBlank() && bangMatch == null) {
                             item(key = "dock_direct_search_item") {
                                 Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
+                                    Mod
+                                        .maxW()
                                         .clickable {
                                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                             submitNavigation(trimmedQuery)
@@ -487,9 +487,9 @@ fun UnifiedBottomCommandBar(
                                         imageVector = Icons.Default.Search,
                                         contentDescription = "Search",
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(16.dp)
+                                        modifier = Mod.s(16)
                                     )
-                                    Spacer(modifier = Modifier.width(10.dp))
+                                    move(10)
                                     Text(
                                         text = buildAnnotatedString {
                                             append("Search ")
@@ -507,7 +507,7 @@ fun UnifiedBottomCommandBar(
                                         imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                                        modifier = Modifier.size(16.dp)
+                                        modifier = Mod.s(16)
                                     )
                                 }
                                 if (localMatches.isNotEmpty() || suggestions.isNotEmpty()) {
@@ -527,8 +527,8 @@ fun UnifiedBottomCommandBar(
                             val isBm = match.kind == OmniboxMatchKind.BOOKMARK
                             val domainLabel = remember(match.url) { UrlUtils.extractDomain(match.url) }
                             Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
+                                Mod
+                                    .maxW()
                                     .clickable {
                                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                         submitNavigation(match.url)
@@ -541,10 +541,11 @@ fun UnifiedBottomCommandBar(
                                     imageVector = if (isBm) Icons.Default.Bookmark else Icons.Default.History,
                                     contentDescription = null,
                                     tint = if (isBm) Color(0xFFF59E0B) else MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(16.dp)
+                                    modifier = Mod.s(16)
                                 )
-                                Spacer(modifier = Modifier.width(10.dp))
-                                Column(modifier = Modifier.weight(1f)) {
+                                move(10)
+                                
+                                Column(Mod.weight(1f)) {
                                     Text(
                                         text = match.title,
                                         fontSize = 13.5.sp,
@@ -565,7 +566,7 @@ fun UnifiedBottomCommandBar(
                                     imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(15.dp)
+                                    modifier = Mod.s(15)
                                 )
                             }
                             if (index < localMatches.lastIndex || suggestions.isNotEmpty()) {
@@ -601,8 +602,8 @@ fun UnifiedBottomCommandBar(
                             }
 
                             Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
+                                Mod
+                                    .maxW()
                                     .clickable {
                                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                         submitNavigation(item)
@@ -614,9 +615,9 @@ fun UnifiedBottomCommandBar(
                                     imageVector = Icons.Default.TrendingUp,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                                    modifier = Modifier.size(16.dp)
+                                    modifier = Mod.s(16)
                                 )
-                                Spacer(modifier = Modifier.width(10.dp))
+                                move(10)
                                 Text(
                                     text = annotatedText,
                                     fontSize = 14.sp,
@@ -629,13 +630,13 @@ fun UnifiedBottomCommandBar(
                                     onClick = {
                                         inputText = TextFieldValue(item, TextRange(item.length))
                                     },
-                                    modifier = Modifier.size(36.dp)
+                                    modifier = Mod.s(36)
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.NorthWest,
                                         contentDescription = "Insert query into search",
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                                        modifier = Modifier.size(14.dp)
+                                        modifier = Mod.s(14)
                                     )
                                 }
                             }
@@ -665,28 +666,26 @@ fun UnifiedBottomCommandBar(
                     MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.85f)
                 }
             ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(56.dp)
+            modifier = Mod
+                .maxW()
+                .h(56)
         ) {
-            Column(modifier = Modifier.fillMaxSize()) {
+            Column(Mod.maxS()) {
                 // Slim Progress Indicator along the top edge of the floating bar
                 if (isPageLoading) {
                     LinearProgressIndicator(
                         progress = { animatedProgress },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(2.5.dp),
+                        modifier = Mod.maxW().h(3),
                         color = profileColor,
                         trackColor = profileColor.copy(alpha = 0.12f)
                     )
                 } else {
-                    Spacer(modifier = Modifier.height(2.5.dp))
+                    move(h=3)
                 }
 
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
+                    Mod
+                        .maxW()
                         .weight(1f)
                         .padding(horizontal = 6.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -695,18 +694,18 @@ fun UnifiedBottomCommandBar(
                         // Full-Width Search Input Mode
                         IconButton(
                             onClick = {
-                                isEditing = false
-                                onEditingChanged?.invoke(false)
+                                isEditing = no
+                                onEditingChanged?.invoke(no)
                                 keyboardController?.hide()
                                 focusManager.clearFocus(force = true)
                             },
-                            modifier = Modifier.size(38.dp)
+                            modifier = Mod.s(38)
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                                 contentDescription = "Close search",
                                 tint = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.size(20.dp)
+                                modifier = Mod.s(20)
                             )
                         }
 
@@ -715,13 +714,13 @@ fun UnifiedBottomCommandBar(
                             shape = RoundedCornerShape(20.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f),
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
-                            modifier = Modifier
+                            modifier = Mod
                                 .weight(1f)
-                                .height(40.dp)
+                                .h(40)
                         ) {
                             Row(
-                                modifier = Modifier
-                                    .fillMaxSize()
+                                Mod
+                                    .maxS()
                                     .padding(horizontal = 10.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
@@ -729,14 +728,14 @@ fun UnifiedBottomCommandBar(
                                     imageVector = Icons.Default.Search,
                                     contentDescription = "Search",
                                     tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(18.dp)
+                                    modifier = Mod.s(18)
                                 )
-                                Spacer(modifier = Modifier.width(6.dp))
+                                move(6)
 
                                 BasicTextField(
                                     value = inputText,
                                     onValueChange = { inputText = it },
-                                    singleLine = true,
+                                    singleLine = yes,
                                     textStyle = TextStyle(
                                         color = MaterialTheme.colorScheme.onSurface,
                                         fontSize = 14.sp
@@ -761,7 +760,7 @@ fun UnifiedBottomCommandBar(
                                         }
                                         innerTextField()
                                     },
-                                    modifier = Modifier
+                                    modifier = Mod
                                         .weight(1f)
                                         .focusRequester(focusRequester)
                                         .onFocusChanged { focusState ->
@@ -783,13 +782,13 @@ fun UnifiedBottomCommandBar(
                                             inputText = TextFieldValue("")
                                             suggestions = emptyList()
                                         },
-                                        modifier = Modifier.size(36.dp)
+                                        modifier = Mod.s(36)
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Clear,
                                             contentDescription = "Clear",
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            modifier = Modifier.size(16.dp)
+                                            modifier = Mod.s(16)
                                         )
                                     }
                                 }
@@ -797,13 +796,13 @@ fun UnifiedBottomCommandBar(
                                 if (inputText.text.isNotBlank()) {
                                     IconButton(
                                         onClick = { submitNavigation(inputText.text) },
-                                        modifier = Modifier.size(36.dp)
+                                        modifier = Mod.s(36)
                                     ) {
                                         Icon(
                                             imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                             contentDescription = "Go",
                                             tint = MaterialTheme.colorScheme.primary,
-                                            modifier = Modifier.size(18.dp)
+                                            modifier = Mod.s(18)
                                         )
                                     }
                                 }
@@ -823,15 +822,15 @@ fun UnifiedBottomCommandBar(
                                 onGoBack()
                             },
                             enabled = canGoBack,
-                            modifier = Modifier
-                                .size(36.dp)
+                            modifier = Mod
+                                .s(36)
                                 .testTag("bottom_back_button")
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                                 contentDescription = "Back",
                                 tint = if (canGoBack) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
-                                modifier = Modifier.size(19.dp)
+                                modifier = Mod.s(19)
                             )
                         }
 
@@ -842,15 +841,15 @@ fun UnifiedBottomCommandBar(
                                 onGoForward()
                             },
                             enabled = canGoForward,
-                            modifier = Modifier
-                                .size(36.dp)
+                            modifier = Mod
+                                .s(36)
                                 .testTag("bottom_forward_button")
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                 contentDescription = "Forward",
                                 tint = if (canGoForward) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
-                                modifier = Modifier.size(19.dp)
+                                modifier = Mod.s(19)
                             )
                         }
 
@@ -861,15 +860,15 @@ fun UnifiedBottomCommandBar(
                                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 onGoHome()
                             },
-                            modifier = Modifier
-                                .size(36.dp)
+                            modifier = Mod
+                                .s(36)
                                 .testTag("bottom_home_button")
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Home,
                                 contentDescription = "Home",
                                 tint = if (isAtHome) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.size(20.dp)
+                                modifier = Mod.s(20)
                             )
                         }
 
@@ -879,24 +878,24 @@ fun UnifiedBottomCommandBar(
                             shape = RoundedCornerShape(20.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f),
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
-                            modifier = Modifier
+                            modifier = Mod
                                 .weight(1f)
-                                .height(40.dp)
+                                .h(40)
                                 .clip(RoundedCornerShape(20.dp))
                                 .then(
                                     if (onSwipeTab != null && tabCount > 1) {
                                         Modifier.pointerInput(tabCount) {
                                             var totalDragX = 0f
-                                            var triggered = false
+                                            var triggered = no
                                             detectHorizontalDragGestures(
                                                 onDragStart = {
                                                     totalDragX = 0f
-                                                    triggered = false
+                                                    triggered = no
                                                 },
                                                 onHorizontalDrag = { change, dragAmount ->
                                                     totalDragX += dragAmount
                                                     if (!triggered && kotlin.math.abs(totalDragX) >= swipeThresholdPx) {
-                                                        triggered = true
+                                                        triggered = yes
                                                         change.consume()
                                                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                         onSwipeTab(totalDragX < 0f)
@@ -905,27 +904,27 @@ fun UnifiedBottomCommandBar(
                                             )
                                         }
                                     } else {
-                                        Modifier
+                                        Mod
                                     }
                                 )
                                 .clickable {
                                     haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    isEditing = true
-                                    onEditingChanged?.invoke(true)
+                                    isEditing = yes
+                                    onEditingChanged?.invoke(yes)
                                     inputText = if (activeTab?.url == "about:blank") TextFieldValue("") else TextFieldValue(activeTab?.url ?: "", TextRange(0, activeTab?.url?.length ?: 0))
                                 }
                                 .testTag("bottom_address_pill")
                         ) {
                             Row(
-                                modifier = Modifier
-                                    .fillMaxSize()
+                                Mod
+                                    .maxS()
                                     .padding(horizontal = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 // Security Lock or Privacy Shield Indicator
                                 if (hasValidUrl) {
                                     Box(
-                                        modifier = Modifier
+                                        Mod
                                             .clip(RoundedCornerShape(8.dp))
                                             .clickable { onOpenPrivacyShield() }
                                             .padding(2.dp)
@@ -935,7 +934,7 @@ fun UnifiedBottomCommandBar(
                                                 imageVector = if (activeTab?.isSecure == true) Icons.Default.Lock else Icons.Default.LockOpen,
                                                 contentDescription = if (activeTab?.isSecure == true) "Secure HTTPS" else "Insecure HTTP",
                                                 tint = if (activeTab?.isSecure == true) Color(0xFF10B981) else Color(0xFFEF4444),
-                                                modifier = Modifier.size(14.dp)
+                                                modifier = Mod.s(14)
                                             )
                                             if ((activeTab?.blockedCount ?: 0) > 0) {
                                                 Spacer(modifier = Modifier.width(2.dp))
@@ -948,15 +947,15 @@ fun UnifiedBottomCommandBar(
                                             }
                                         }
                                     }
-                                    Spacer(modifier = Modifier.width(4.dp))
+                                    move(4)
                                 } else {
                                     Icon(
                                         imageVector = Icons.Default.Search,
                                         contentDescription = "Search",
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                                        modifier = Modifier.size(15.dp)
+                                        modifier = Mod.s(15)
                                     )
-                                    Spacer(modifier = Modifier.width(4.dp))
+                                    move(4)
                                 }
 
                                 // Domain / URL / Title display
@@ -981,7 +980,7 @@ fun UnifiedBottomCommandBar(
                                     color = if (hasValidUrl) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Mod.weight(1f)
                                 )
 
                                 // Quick Reload / Stop Icon inside the pill
@@ -989,25 +988,25 @@ fun UnifiedBottomCommandBar(
                                     if (activeTab?.isLoading == true) {
                                         IconButton(
                                             onClick = onStop,
-                                            modifier = Modifier.size(36.dp)
+                                            modifier = Mod.s(36)
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Default.Close,
                                                 contentDescription = "Stop",
                                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                modifier = Modifier.size(16.dp)
+                                                modifier = Mod.s(16)
                                             )
                                         }
                                     } else {
                                         IconButton(
                                             onClick = onReload,
-                                            modifier = Modifier.size(36.dp)
+                                            modifier = Mod.s(36)
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Default.Refresh,
                                                 contentDescription = "Reload",
                                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                modifier = Modifier.size(16.dp)
+                                                modifier = Mod.s(16)
                                             )
                                         }
                                     }
@@ -1017,8 +1016,8 @@ fun UnifiedBottomCommandBar(
 
                         // Tab Switcher Button with Badge
                         Box(
-                            modifier = Modifier
-                                .size(36.dp)
+                            Mod
+                                .s(36)
                                 .clip(RoundedCornerShape(12.dp))
                                 .clickable {
                                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)

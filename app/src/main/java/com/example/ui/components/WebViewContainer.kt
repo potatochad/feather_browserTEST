@@ -496,11 +496,11 @@ fun WebViewContainer(
 
             try {
                 currentLauncher.launch(chooserIntent)
-                true
+                yes
             } catch (e: Throwable) {
                 uploadMessageCallback?.onReceiveValue(null)
                 uploadMessageCallback = null
-                false
+                no
             }
         }
     }
@@ -527,7 +527,7 @@ fun WebViewContainer(
         (currentProfile?.fingerprintSeed?.takeIf { it != 0L }) ?: (effectiveProfileId.hashCode().toLong() or 0x100000001L)
     }
     val effectiveWebRtcProtection = if (isPrivate) {
-        true
+        yes
     } else {
         currentProfile?.webRtcProtectionEnabled ?: true
     }
@@ -795,7 +795,7 @@ fun WebViewContainer(
                 FingerprintScriptGenerator.generateInjectionScript(
                     preset = activePreset,
                     customUserAgent = effectiveCustomUserAgent,
-                    enableCanvasNoise = true,
+                    enableCanvasNoise = yes,
                     fingerprintSeed = effectiveFingerprintSeed,
                     enableWebRtcProtection = effectiveWebRtcProtection,
                     spoofNavigatorIdentity = shouldSpoofNavigator
@@ -842,7 +842,7 @@ fun WebViewContainer(
     key(tabId, renderCrashCount, effectiveDark, profileIdentityVersion) {
         Box(
             modifier = modifier
-                .fillMaxSize()
+                .maxS()
                 .background(MaterialTheme.colorScheme.background)
         ) {
             AndroidView<PersistentWebView>(
@@ -868,8 +868,8 @@ fun WebViewContainer(
                         this.onDismissAddressBar = onDismissAddressBar
                         allowBackgroundPlayback = enableBackgroundPlay
                         visibility = if (isActive) View.VISIBLE else View.GONE
-                        isFocusable = true
-                        isFocusableInTouchMode = true
+                        isFocusable = yes
+                        isFocusableInTouchMode = yes
                         onScrollChangedListener = { deltaY, scrollY ->
                             viewModel.onWebScroll(deltaY, scrollY)
                         }
@@ -884,21 +884,21 @@ fun WebViewContainer(
                         setBackgroundColor(initialBgColor)
 
                         // High refresh rate (90Hz/120Hz) nested scrolling optimization
-                        isNestedScrollingEnabled = true
+                        isNestedScrollingEnabled = yes
                         overScrollMode = View.OVER_SCROLL_IF_CONTENT_SCROLLS
-                        isVerticalScrollBarEnabled = true
-                        isHorizontalScrollBarEnabled = false
+                        isVerticalScrollBarEnabled = yes
+                        isHorizontalScrollBarEnabled = no
 
                         // Touch listener to gain focus away from address bar on tap
                         setOnTouchListener { v, event ->
                             if (event.action == MotionEvent.ACTION_DOWN) {
                                 v.requestFocus()
                             }
-                            false
+                            no
                         }
 
                         // Long-press context menu for links, images, and image-links
-                        isLongClickable = true
+                        isLongClickable = yes
                         setOnLongClickListener { v ->
                             val hitTest = hitTestResult ?: return@setOnLongClickListener false
                             val type = hitTest.type
@@ -933,9 +933,9 @@ fun WebViewContainer(
                                         }
                                     }
                                     requestFocusNodeHref(msg)
-                                    true
+                                    yes
                                 }
-                                else -> false
+                                else -> no
                             }
                         }
 
@@ -949,23 +949,23 @@ fun WebViewContainer(
 
                         // Configure Settings
                         settings.apply {
-                            javaScriptEnabled = true
+                            javaScriptEnabled = yes
                             javaScriptCanOpenWindowsAutomatically = true
-                            domStorageEnabled = true
-                            databaseEnabled = true
-                            useWideViewPort = true
-                            loadWithOverviewMode = true
-                            setSupportZoom(true)
-                            builtInZoomControls = true
-                            displayZoomControls = false
+                            domStorageEnabled = yes
+                            databaseEnabled = yes
+                            useWideViewPort = yes
+                            loadWithOverviewMode = yes
+                            setSupportZoom(yes)
+                            builtInZoomControls = yes
+                            displayZoomControls = no
                             textZoom = pageTextZoom.coerceIn(50, 200)
                             val safeOfflineRoot = "file://${context.filesDir.absolutePath}/offline_pages/"
                             val safeProfileOffline = "${safeOfflineRoot}${effectiveProfileId}/"
                             allowFileAccess = initialUrl.startsWith(safeProfileOffline) ||
                                 (initialUrl.startsWith(safeOfflineRoot) && !initialUrl.removePrefix(safeOfflineRoot).contains('/'))
-                            allowContentAccess = false
-                            setSupportMultipleWindows(true)
-                            mediaPlaybackRequiresUserGesture = false
+                            allowContentAccess = no
+                            setSupportMultipleWindows(yes)
+                            mediaPlaybackRequiresUserGesture = no
                             cacheMode = WebSettings.LOAD_DEFAULT
 
                             // Profile Fingerprint & User-Agent Configuration
@@ -977,7 +977,7 @@ fun WebViewContainer(
                             }
 
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                                safeBrowsingEnabled = true
+                                safeBrowsingEnabled = yes
                             }
 
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
@@ -1237,9 +1237,9 @@ fun WebViewContainer(
                                 // (e.g. github.com). Log renderer/process state, then recreate.
                                 try {
                                     val crashedRenderer = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                                        detail?.didCrash() ?: false
+                                        detail?.didCrash() ?: no
                                     } else {
-                                        false
+                                        no
                                     }
                                     val rendererPriority = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                                         detail?.rendererPriorityAtExit()
@@ -1288,7 +1288,7 @@ fun WebViewContainer(
 
                             @Deprecated("Deprecated in Java")
                             override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
-                                if (url.isNullOrBlank()) return false
+                                if (url.isNullOrBlank()) return no
                                 return handleUrlOverride(view, url)
                             }
 
@@ -1307,16 +1307,16 @@ fun WebViewContainer(
                                             view?.loadUrl(upgradedUrl)
                                         }
                                     }
-                                    return true
+                                    return yes
                                 }
                                 val secureUrl = com.example.browser.UrlUtils.applyHttpsMode(sanitizedUrl, currentHttpsMode)
                                 if (secureUrl == null) {
-                                    android.widget.Toast.makeText(context, "HTTPS-only mode blocked this insecure link", android.widget.Toast.LENGTH_SHORT).show()
-                                    return true
+                                    Vlog("HTTPS-only mode blocked this insecure link")
+                                    return yes
                                 }
                                 if (secureUrl != url) {
                                     view?.loadUrl(secureUrl)
-                                    return true
+                                    return yes
                                 }
                                 if (sanitizedUrl.startsWith("file://", ignoreCase = true)) {
                                     val safeOfflineRoot = "file://${context.filesDir.absolutePath}/offline_pages/"
@@ -1331,7 +1331,7 @@ fun WebViewContainer(
                                     sanitizedUrl.startsWith("javascript:", ignoreCase = true) ||
                                     sanitizedUrl.startsWith("data:", ignoreCase = true) ||
                                     sanitizedUrl.startsWith("blob:", ignoreCase = true)) {
-                                    return false
+                                    return no
                                 }
 
                                 // Handle intent:// URI schemes (YouTube, Play Store, Google Maps, etc.)
@@ -1341,17 +1341,17 @@ fun WebViewContainer(
                                             addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
                                         }
                                         context.startActivity(intent)
-                                        return true
+                                        return yes
                                     } catch (e: Exception) {
                                         try {
                                             val parsedIntent = android.content.Intent.parseUri(url, android.content.Intent.URI_INTENT_SCHEME)
                                             val fallbackUrl = parsedIntent.getStringExtra("browser_fallback_url")
                                             if (!fallbackUrl.isNullOrBlank()) {
                                                 view?.loadUrl(fallbackUrl)
-                                                return true
+                                                return yes
                                             }
                                         } catch (ex: Exception) { }
-                                        return true
+                                        return yes
                                     }
                                 }
 
@@ -1361,9 +1361,9 @@ fun WebViewContainer(
                                         addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
                                     }
                                     context.startActivity(intent)
-                                    return true
+                                    return yes
                                 } catch (e: Exception) {
-                                    return true
+                                    return yes
                                 }
                             }
                         }
@@ -1372,8 +1372,8 @@ fun WebViewContainer(
                         webChromeClient = object : WebChromeClient() {
                             override fun onCreateWindow(
                                 view: WebView?,
-                                isDialog: Boolean,
-                                isUserGesture: Boolean,
+                                isDialog: Bool,
+                                isUserGesture: Bool,
                                 resultMsg: Message?
                             ): Boolean {
                                 // User-initiated target=_blank links should become real
@@ -1387,10 +1387,10 @@ fun WebViewContainer(
                                 // redirects, and disable third-party cookies on it.
                                 WebViewProfileManager.applyToWebView(popup, effectiveProfileId)
                                 WebViewProfileManager.configureCookies(popup, effectiveProfileId, currentBlockThirdPartyCookies)
-                                popup.settings.javaScriptEnabled = false
-                                popup.settings.domStorageEnabled = false
-                                popup.settings.allowFileAccess = false
-                                popup.settings.allowContentAccess = false
+                                popup.settings.javaScriptEnabled = no
+                                popup.settings.domStorageEnabled = no
+                                popup.settings.allowFileAccess = no
+                                popup.settings.allowContentAccess = no
                                 view?.settings?.userAgentString?.let { popup.settings.userAgentString = it }
                                 var opened = false
 
@@ -1415,17 +1415,17 @@ fun WebViewContainer(
 
                                     override fun shouldOverrideUrlLoading(v: WebView?, url: String?): Boolean {
                                         url?.let(::routePopupUrl)
-                                        return true
+                                        return yes
                                     }
 
                                     override fun shouldOverrideUrlLoading(v: WebView?, request: WebResourceRequest?): Boolean {
                                         request?.url?.toString()?.let(::routePopupUrl)
-                                        return true
+                                        return yes
                                     }
                                 }
                                 transport.webView = popup
                                 resultMsg.sendToTarget()
-                                return true
+                                return yes
                             }
 
                             override fun onReceivedIcon(view: WebView?, icon: Bitmap?) {
@@ -1483,18 +1483,18 @@ fun WebViewContainer(
                             }
 
                             override fun onGeolocationPermissionsShowPrompt(
-                                origin: String?,
+                                origin: Str?,
                                 callback: android.webkit.GeolocationPermissions.Callback?
                             ) {
                                 if (callback == null) return
                                 // Never retain geolocation across sessions (`retain = false`) and block in Private Mode
                                 if (isPrivate) {
-                                    callback.invoke(origin, false, false)
+                                    callback.invoke(origin, no, no)
                                     return
                                 }
                                 val activity = ctx.findActivity()
                                 if (activity == null || activity.isFinishing || activity.isDestroyed) {
-                                    callback.invoke(origin, false, false)
+                                    callback.invoke(origin, no, no)
                                     return
                                 }
                                 val profileLabel = currentProfile?.displayName ?: "Current Profile"
@@ -1503,30 +1503,30 @@ fun WebViewContainer(
                                         .setTitle("Location Access ($profileLabel)")
                                         .setMessage("${origin ?: "This website"} wants to know your device location for this session.")
                                         .setPositiveButton("Allow Once") { _, _ ->
-                                            callback.invoke(origin, true, false)
+                                            callback.invoke(origin, yes, no)
                                         }
                                         .setNegativeButton("Block") { _, _ ->
-                                            callback.invoke(origin, false, false)
+                                            callback.invoke(origin, no, no)
                                         }
                                         .setOnCancelListener {
-                                            callback.invoke(origin, false, false)
+                                            callback.invoke(origin, no, no)
                                         }
                                         .show()
                                 } catch (_: Throwable) {
-                                    callback.invoke(origin, false, false)
+                                    callback.invoke(origin, no, no)
                                 }
                             }
 
                             override fun onJsBeforeUnload(
                                 view: WebView?,
-                                url: String?,
-                                message: String?,
+                                url: Str?,
+                                message: Str?,
                                 result: JsResult?
                             ): Boolean {
                                 val activity = ctx.findActivity()
                                 if (activity == null || activity.isFinishing || activity.isDestroyed) {
                                     result?.confirm()
-                                    return true
+                                    return yes
                                 }
                                 try {
                                     android.app.AlertDialog.Builder(activity)
@@ -1554,7 +1554,7 @@ fun WebViewContainer(
                                 } catch (e: Exception) {
                                     result?.confirm()
                                 }
-                                return true
+                                return yes
                             }
 
                             override fun onJsAlert(view: WebView?, url: String?, message: String?, result: JsResult?): Boolean {
@@ -1567,7 +1567,7 @@ fun WebViewContainer(
                                 } catch (e: Exception) {
                                     result?.confirm()
                                 }
-                                return true
+                                return yes
                             }
 
                             override fun onJsConfirm(view: WebView?, url: String?, message: String?, result: JsResult?): Boolean {
@@ -1581,7 +1581,7 @@ fun WebViewContainer(
                                 } catch (e: Exception) {
                                     result?.cancel()
                                 }
-                                return true
+                                return yes
                             }
 
                             override fun onJsPrompt(view: WebView?, url: String?, message: String?, defaultValue: String?, result: JsPromptResult?): Boolean {

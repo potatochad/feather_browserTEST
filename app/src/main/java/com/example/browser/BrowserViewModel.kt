@@ -22,8 +22,6 @@ import com.example.privacy.PrivacyManager
 import com.example.privacy.ProfileProxyManager
 import com.example.privacy.UrlSanitizer
 import com.example.privacy.WebViewProfileManager
-import com.example.weather.WeatherRepository
-import com.example.weather.WeatherUiState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
@@ -323,26 +321,6 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
                 },
                 targetTabId = tabId
             ))
-        }
-    }
-
-    // Weather Repository & UI State Flow
-    val weatherRepository = WeatherRepository(application)
-    val weatherUiState: StateFlow<WeatherUiState> = weatherRepository.weatherState
-
-    fun setWeatherOnNewTab(enabled: Boolean) {
-        isWeatherOnNewTab.value = enabled
-        preferences.setWeatherOnNewTab(enabled)
-    }
-
-    fun setWeatherFahrenheit(fahrenheit: Boolean) {
-        isWeatherFahrenheit.value = fahrenheit
-        preferences.setWeatherFahrenheit(fahrenheit)
-    }
-
-    fun refreshWeather(forceNetwork: Boolean = false) {
-        viewModelScope.launch {
-            weatherRepository.refreshWeather(forceNetwork)
         }
     }
 

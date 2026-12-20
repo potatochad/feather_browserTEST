@@ -89,7 +89,7 @@ fun NewTabPage(
     }
 
     Column(
-        modifier = modifier
+        modifier
             .maxS()
             .background(MaterialTheme.colorScheme.background)
             .clickable(

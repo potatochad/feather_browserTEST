@@ -219,22 +219,8 @@ fun NewTabPage(
             }
         }
 
-        Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.height(22.dp))
 
-        // Live Local Weather Widget (Zero permissions required, IP-based)
-        if (isWeatherEnabled) {
-            Spacer(modifier = Modifier.height(if (newTabStyle == com.example.browser.NewTabStyle.MINIMALIST) 8.dp else 14.dp))
-            WeatherCard(
-                state = weatherState,
-                isFahrenheit = isWeatherFahrenheit,
-                onRefresh = onRefreshWeather,
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
-
-        Spacer(modifier = Modifier.height(if (newTabStyle == com.example.browser.NewTabStyle.MINIMALIST) 24.dp else 22.dp))
-
-        // Shortcuts Header with "+ Add" action
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,

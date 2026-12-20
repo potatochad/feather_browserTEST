@@ -41,7 +41,7 @@ android {
 }
 
 dependencies {
-  implementation("com.github.potatochad:LazyKotlin:17")
+  implementation("com.github.potatochad:LazyKotlin:18")
   
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.androidx.activity.compose)

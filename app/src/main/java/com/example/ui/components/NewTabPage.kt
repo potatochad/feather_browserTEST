@@ -41,7 +41,6 @@ import com.example.browser.SearchEngine
 import com.example.data.model.Bookmark
 import com.example.data.model.BrowserProfile
 import com.example.privacy.ContentBlocker
-import com.example.weather.WeatherUiState
 import kotlin.math.abs
 import com.lazy.kotlin.*
 import com.lazy.kotlin.utils.*
@@ -58,10 +57,6 @@ fun NewTabPage(
     bookmarks: List<Bookmark>,
     shortcuts: List<QuickShortcutItem> = emptyList(),
     newTabStyle: com.example.browser.NewTabStyle = com.example.browser.NewTabStyle.PRODUCTIVITY,
-    weatherState: WeatherUiState = WeatherUiState.Loading,
-    isWeatherEnabled: Bool = yes,
-    isWeatherFahrenheit: Bool = no,
-    onRefreshWeather: Do = {},
     onNavigate: (Str) -> Unit,
     onAddShortcut: (Str, Str) -> Unit = { _, _ -> },
     onEditShortcut: (Str, Str, Str) -> Unit = { _, _, _ -> },

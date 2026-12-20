@@ -29,14 +29,6 @@ import com.lazy.kotlin.utils.log.*
 
 var AppLazyH by mState(0.dp)
 
-class TheApp : Application() {
-    override fun onCreate() {
-        super.onCreate()
-
-		LazyKotlin.Init(this)
-    }
-}
-
 
 class MainActivity : ComponentActivity() {
 	LazyKotlin.InitActivity(this)

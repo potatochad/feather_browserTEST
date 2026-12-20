@@ -26,7 +26,7 @@ import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.ui.*
 import com.lazy.kotlin.utils.log.*
 import androidx.compose.ui.unit.dp
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.*
 
 var AppLazyH by mutableStateOf(0.dp)
 

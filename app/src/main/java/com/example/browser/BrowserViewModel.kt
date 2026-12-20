@@ -514,9 +514,6 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
             repository.initializeDefaultProfilesIfNeeded()
             repository.initializeDefaultShortcutsIfNeeded("default_personal")
             loadTabsForProfile(_currentProfileId.value)
-            if (isWeatherOnNewTab.value) {
-                weatherRepository.refreshWeather(forceNetwork = false)
-            }
         }
 
         // The settings screen edits the active profile, so keep its privacy toggles in

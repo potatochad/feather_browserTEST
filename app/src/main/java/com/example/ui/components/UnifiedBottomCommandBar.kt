@@ -338,10 +338,9 @@ fun UnifiedBottomCommandBar(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Outlined.ContentPasteGo,
-                                        contentDescription = "Paste & Go",
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Mod.s(16)
+                                        icon = Icons.Outlined.ContentPasteGo,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        size = 16
                                     )
                                     move(10)
                                     Text(
@@ -358,10 +357,9 @@ fun UnifiedBottomCommandBar(
                                         modifier = Mod.weight(1f)
                                     )
                                     Icon(
-                                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Mod.s(16)
+                                        icon = Icons.AutoMirrored.Filled.ArrowForward,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        size = 16
                                     )
                                 }
                                 HorizontalDivider(
@@ -386,10 +384,9 @@ fun UnifiedBottomCommandBar(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.FlashOn,
-                                        contentDescription = "Bang Shortcut",
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Mod.s(16)
+                                        icon = Icons.Default.FlashOn,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        size = 16
                                     )
                                     move(10)
                                     Text(
@@ -410,10 +407,9 @@ fun UnifiedBottomCommandBar(
                                         modifier = Mod.weight(1f)
                                     )
                                     Icon(
-                                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Mod.s(16)
+                                        icon = Icons.AutoMirrored.Filled.ArrowForward,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        size = 16
                                     )
                                 }
                                 HorizontalDivider(
@@ -437,10 +433,9 @@ fun UnifiedBottomCommandBar(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.Public,
-                                        contentDescription = "Open URL",
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Mod.s(16)
+                                        icon = Icons.Default.Public,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        size = 16
                                     )
                                     move(10)
                                     Text(
@@ -457,10 +452,9 @@ fun UnifiedBottomCommandBar(
                                         modifier = Modifier.weight(1f)
                                     )
                                     Icon(
-                                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Mod.s(16)
+                                        icon = Icons.AutoMirrored.Filled.ArrowForward,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        size = 16
                                     )
                                 }
                                 HorizontalDivider(
@@ -484,10 +478,9 @@ fun UnifiedBottomCommandBar(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.Search,
-                                        contentDescription = "Search",
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Mod.s(16)
+                                        icon = Icons.Default.Search,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        size = 16
                                     )
                                     move(10)
                                     Text(

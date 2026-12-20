@@ -21,6 +21,46 @@ import com.example.browser.BrowserViewModel
 import com.example.media.MediaSessionManager
 import com.example.ui.BrowserScreen
 import com.example.ui.theme.MyApplicationTheme
+import com.lazy.kotlin.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+
+
+var AppLazyH by mState(0.dp)
+
+class TheApp : Application() {
+    override fun onCreate() {
+        super.onCreate()
+
+		LazyKotlin.Init(this)
+    }
+}
+
+
+class AppUI : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+		WindowCompat.enableEdgeToEdge(window)
+
+		LazyKotlin.InitActivity(this)
+
+        
+        setContent { 
+			LazyKotlin.InitOnSetContent()
+
+			AppLazyH = AppH - Device.bottomBarHeight()
+
+			BottomAppBarPadding{
+				AppContent()
+			}
+
+        }
+    }
+}
+
+
 
 class MainActivity : ComponentActivity() {
 

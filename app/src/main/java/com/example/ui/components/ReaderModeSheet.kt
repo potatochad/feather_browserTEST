@@ -53,10 +53,10 @@ fun ReaderModeSheet(
     var showAppearanceControls by r(false)
 
     // Native zero-dependency Read-Aloud (TTS) state
-    var ttsEngine by remember { mutableStateOf<TextToSpeech?>(null) }
-    var isTtsReady by remember { mutableStateOf(false) }
-    var isSpeaking by remember { mutableStateOf(false) }
-    var speechRate by remember { mutableStateOf(1.0f) }
+    var ttsEngine by r<TextToSpeech?>(null)
+    var isTtsReady by r(false)
+    var isSpeaking by r(false)
+    var speechRate by r(1.0f)
 
     val speechChunks = remember(article?.title, article?.contentText) {
         if (article == null) {
@@ -84,31 +84,31 @@ fun ReaderModeSheet(
         try {
             instance = TextToSpeech(context.applicationContext) { status ->
                 if (status == TextToSpeech.SUCCESS) {
-                    isTtsReady = true
+                    isTtsReady = yes
                     try {
                         instance?.language = Locale.getDefault()
                     } catch (_: Throwable) { }
                     instance?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                         override fun onStart(utteranceId: String?) {
-                            isSpeaking = true
+                            isSpeaking = yes
                         }
 
-                        override fun onDone(utteranceId: String?) {
+                        override fun onDone(utteranceId: Str?) {
                             if (utteranceId == "feather_tts_last") {
-                                isSpeaking = false
+                                isSpeaking = no
                             }
                         }
 
                         @Deprecated("Deprecated in Java")
-                        override fun onError(utteranceId: String?) {
-                            isSpeaking = false
+                        override fun onError(utteranceId: Str?) {
+                            isSpeaking = no
                         }
                     })
                 }
             }
             ttsEngine = instance
         } catch (_: Throwable) {
-            isTtsReady = false
+            isTtsReady = no
         }
 
         onDispose {
@@ -117,7 +117,7 @@ fun ReaderModeSheet(
                 instance?.shutdown()
             } catch (_: Throwable) { }
             ttsEngine = null
-            isSpeaking = false
+            isSpeaking = no
         }
     }
 
@@ -136,9 +136,9 @@ fun ReaderModeSheet(
                 val uttId = if (idx == speechChunks.lastIndex) "feather_tts_last" else "feather_tts_$idx"
                 engine.speak(chunk, queueMode, null, uttId)
             }
-            isSpeaking = true
+            isSpeaking = yes
         } catch (e: Throwable) {
-            isSpeaking = false
+            isSpeaking = no
             Toast.makeText(context, "Unable to read aloud on this device", Toast.LENGTH_SHORT).show()
         }
     }
@@ -147,7 +147,7 @@ fun ReaderModeSheet(
         try {
             ttsEngine?.stop()
         } catch (_: Throwable) { }
-        isSpeaking = false
+        isSpeaking = no
     }
 
     val bgColor = remember(theme) {
@@ -177,25 +177,24 @@ fun ReaderModeSheet(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
+                    Mod
+                        .maxW()
                         .windowInsetsPadding(WindowInsets.statusBars)
                 ) {
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                        Mod
+                            .maxW()
+                            .space(8, 6),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         IconButton(onClick = onDismiss, modifier = Modifier.testTag("reader_back_button")) {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Exit Reader Mode",
-                                tint = textColor
+                                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                                color = textColor
                             )
                         }
 
-                        Column(modifier = Modifier.weight(1f)) {
+                        Column(Mod.weight(1f)) {
                             Text(
                                 text = "READER MODE",
                                 fontSize = 10.5.sp,
@@ -217,7 +216,7 @@ fun ReaderModeSheet(
                             Surface(
                                 shape = RoundedCornerShape(10.dp),
                                 color = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
-                                modifier = Modifier
+                                modifier = Mod
                                     .clip(RoundedCornerShape(10.dp))
                                     .clickable {
                                         val nextRate = when (speechRate) {
@@ -230,7 +229,7 @@ fun ReaderModeSheet(
                                         speechRate = nextRate
                                         startSpeaking()
                                     }
-                                    .padding(horizontal = 8.dp, vertical = 4.dp)
+                                    .space(8, 4)
                                     .testTag("reader_tts_speed_chip")
                             ) {
                                 Text(
@@ -247,12 +246,11 @@ fun ReaderModeSheet(
                                 if (isSpeaking) stopSpeaking() else startSpeaking()
                             },
                             enabled = article != null,
-                            modifier = Modifier.testTag("reader_tts_button")
+                            modifier = Mod.testTag("reader_tts_button")
                         ) {
                             Icon(
-                                imageVector = if (isSpeaking) Icons.Default.Stop else Icons.AutoMirrored.Filled.VolumeUp,
-                                contentDescription = if (isSpeaking) "Stop Read Aloud" else "Listen to Article",
-                                tint = if (isSpeaking) MaterialTheme.colorScheme.primary else textColor
+                                icon = if (isSpeaking) Icons.Default.Stop else Icons.AutoMirrored.Filled.VolumeUp,
+                                color = if (isSpeaking) MaterialTheme.colorScheme.primary else textColor
                             )
                         }
 
@@ -262,9 +260,8 @@ fun ReaderModeSheet(
                             modifier = Modifier.testTag("reader_appearance_button")
                         ) {
                             Icon(
-                                imageVector = Icons.Default.FormatSize,
-                                contentDescription = "Typography & Appearance",
-                                tint = if (showAppearanceControls) MaterialTheme.colorScheme.primary else textColor
+                                icon = Icons.Default.FormatSize,
+                                color = if (showAppearanceControls) MaterialTheme.colorScheme.primary else textColor
                             )
                         }
 
@@ -276,12 +273,11 @@ fun ReaderModeSheet(
                                 clipboard?.setPrimaryClip(clip)
                                 Toast.makeText(context, "Article copied to clipboard", Toast.LENGTH_SHORT).show()
                             },
-                            modifier = Modifier.testTag("reader_copy_button")
+                            modifier = Mod.testTag("reader_copy_button")
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.ContentCopy,
-                                contentDescription = "Copy Text",
-                                tint = textColor
+                                icon = Icons.Outlined.ContentCopy,
+                                color = textColor
                             )
                         }
                     }
@@ -291,14 +287,13 @@ fun ReaderModeSheet(
                         Surface(
                             color = textColor.copy(alpha = 0.05f),
                             shape = RoundedCornerShape(16.dp),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 8.dp)
+                            modifier = Mod
+                                .maxW()
+                                .space(16, 8)
                         ) {
-                            Column(modifier = Modifier.padding(14.dp)) {
-                                // Theme Selector
+                            Column(Mod.space(14)) {
                                 Row(
-                                    modifier = Modifier.fillMaxWidth(),
+                                    Mod.maxW(),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
@@ -313,10 +308,10 @@ fun ReaderModeSheet(
                                                 width = if (isSelected) 2.5.dp else 1.dp,
                                                 color = if (isSelected) MaterialTheme.colorScheme.primary else Color.Gray.copy(alpha = 0.3f)
                                             ),
-                                            modifier = Modifier
+                                            modifier = Mod
                                                 .weight(1f)
-                                                .padding(horizontal = 4.dp)
-                                                .height(40.dp)
+                                                .space(x = 4)
+                                                .h(40)
                                                 .clickable { onThemeChange(t) }
                                         ) {
                                             Box(contentAlignment = Alignment.Center) {
@@ -331,26 +326,25 @@ fun ReaderModeSheet(
                                     }
                                 }
 
-                                Spacer(modifier = Modifier.height(12.dp))
-
+                                move(12)
                                 // Font Size & Serif Toggle
                                 Row(
-                                    modifier = Modifier.fillMaxWidth(),
+                                    modifier = Mod.maxW(),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     // Font Size Stepper
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
-                                        modifier = Modifier
+                                        modifier = Mod
                                             .clip(RoundedCornerShape(10.dp))
                                             .background(textColor.copy(alpha = 0.08f))
-                                            .padding(horizontal = 8.dp, vertical = 4.dp)
+                                            .space(8, 4)
                                     ) {
                                         IconButton(
                                             onClick = { onFontSizeChange(fontSize - 2) },
                                             enabled = fontSize > 14,
-                                            modifier = Modifier.size(32.dp)
+                                            modifier = Mod.s(32)
                                         ) {
                                             Text("A-", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = textColor)
                                         }
@@ -359,7 +353,7 @@ fun ReaderModeSheet(
                                             fontSize = 12.5.sp,
                                             fontWeight = FontWeight.SemiBold,
                                             color = textColor,
-                                            modifier = Modifier.padding(horizontal = 8.dp)
+                                            modifier = Mod.space(x = 8)
                                         )
                                         IconButton(
                                             onClick = { onFontSizeChange(fontSize + 2) },
@@ -373,15 +367,15 @@ fun ReaderModeSheet(
                                     // Font Family Toggle (Serif vs Sans)
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
-                                        modifier = Modifier
+                                        modifier = Mod
                                             .clip(RoundedCornerShape(10.dp))
                                             .background(textColor.copy(alpha = 0.08f))
-                                            .padding(4.dp)
+                                            .space(4)
                                     ) {
                                         Surface(
                                             shape = RoundedCornerShape(8.dp),
                                             color = if (isSerif) textColor.copy(alpha = 0.15f) else Color.Transparent,
-                                            modifier = Modifier.clickable { onSerifChange(true) }
+                                            modifier = Mod.clickable { onSerifChange(true) }
                                         ) {
                                             Text(
                                                 text = "Serif",
@@ -389,7 +383,7 @@ fun ReaderModeSheet(
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.Bold,
                                                 color = textColor,
-                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                                modifier = Mod.space(10, 6)
                                             )
                                         }
                                         Surface(
@@ -403,7 +397,7 @@ fun ReaderModeSheet(
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.Bold,
                                                 color = textColor,
-                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                                modifier = Mod.space(10, 6)
                                             )
                                         }
                                     }
@@ -417,20 +411,18 @@ fun ReaderModeSheet(
             }
         },
         containerColor = bgColor,
-        modifier = modifier.fillMaxSize()
+        modifier = modifier.maxS()
     ) { innerPadding ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
+            modifier = Mod
+                .maxS()
+                .space(innerPadding)
                 .verticalScroll(scrollState)
-                .padding(horizontal = 22.dp, vertical = 18.dp)
+                .space(22, 18)
         ) {
             if (article == null) {
                 Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(300.dp),
+                    Mod.maxW().h(300),
                     contentAlignment = Alignment.Center
                 ) {
                     CircularProgressIndicator(color = textColor)
@@ -446,13 +438,13 @@ fun ReaderModeSheet(
                     color = textColor
                 )
 
-                Spacer(modifier = Modifier.height(10.dp))
-
+                move(10)
+                
                 // Byline & Read-time metadata chip
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Mod.maxW()
                 ) {
                     if (article.byline.isNotBlank()) {
                         Text(
@@ -471,10 +463,11 @@ fun ReaderModeSheet(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(18.dp))
+                move(h=18)
+                
                 HorizontalDivider(color = textColor.copy(alpha = 0.12f), thickness = 1.dp)
-                Spacer(modifier = Modifier.height(20.dp))
-
+                
+                move(h=20)
                 // Article Body
                 val paragraphs = remember(article.contentText) {
                     article.contentText.split(Regex("\n\n+"))
@@ -489,11 +482,11 @@ fun ReaderModeSheet(
                         lineHeight = (fontSize * 1.6f).sp,
                         fontFamily = if (isSerif) FontFamily.Serif else FontFamily.Default,
                         color = textColor,
-                        modifier = Modifier.padding(bottom = 18.dp)
+                        modifier = Mod.space(bottom = 18)
                     )
                 }
 
-                Spacer(modifier = Modifier.height(48.dp))
+                move(h=48)
             }
         }
     }

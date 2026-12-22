@@ -41,38 +41,38 @@ fun SettingsScreen(
     onSearchEngineChange: (SearchEngine) -> Unit,
     themeMode: AppThemeMode,
     onThemeModeChange: (AppThemeMode) -> Unit,
-    useMaterialYou: Boolean,
-    onToggleMaterialYou: (Boolean) -> Unit,
+    useMaterialYou: Bool,
+    onToggleMaterialYou: (Bool) -> Unit,
     newTabStyle: NewTabStyle,
     onNewTabStyleChange: (NewTabStyle) -> Unit,
     toolbarPosition: ToolbarPosition = ToolbarPosition.BOTTOM,
     onToolbarPositionChange: (ToolbarPosition) -> Unit = {},
-    isWeatherEnabled: Boolean = true,
-    onToggleWeather: (Boolean) -> Unit = {},
-    isWeatherFahrenheit: Boolean = false,
+    isWeatherEnabled: Bool = true,
+    onToggleWeather: (Bool) -> Unit = {},
+    isWeatherFahrenheit: Bool = false,
     onToggleWeatherFahrenheit: (Boolean) -> Unit = {},
-    isAdBlockEnabled: Boolean,
+    isAdBlockEnabled: Bool,
     onToggleAdBlock: (Boolean) -> Unit,
     blockThirdPartyCookies: Boolean,
     onToggleBlockThirdPartyCookies: (Boolean) -> Unit,
     httpsMode: HttpsMode,
     onHttpsModeChange: (HttpsMode) -> Unit,
-    enableBackgroundPlay: Boolean,
-    onToggleBackgroundPlay: (Boolean) -> Unit,
+    enableBackgroundPlay: Bool,
+    onToggleBackgroundPlay: (Bool) -> Unit,
     downloadProvider: DownloadProvider,
     onDownloadProviderChange: (DownloadProvider) -> Unit,
-    stripTrackingParams: Boolean = true,
+    stripTrackingParams: Bool = true,
     onToggleStripTrackingParams: (Boolean) -> Unit = {},
-    sendPrivacySignals: Boolean = true,
-    onToggleSendPrivacySignals: (Boolean) -> Unit = {},
-    hideCookieBanners: Boolean = true,
-    onToggleHideCookieBanners: (Boolean) -> Unit = {},
+    sendPrivacySignals: Bool = true,
+    onToggleSendPrivacySignals: (Bool) -> Unit = {},
+    hideCookieBanners: Bool = true,
+    onToggleHideCookieBanners: (Bool) -> Unit = {},
     pageTextZoom: Int = 100,
     onPageTextZoomChange: (Int) -> Unit = {},
-    onOpenRepository: () -> Unit = {},
-    onOpenClearData: () -> Unit,
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier
+    onOpenRepository: Do = {},
+    onOpenClearData: Do,
+    onDismiss: Do,
+    modifier: Mod = Mod
 ) {
     val context = LocalContext.current
 
@@ -98,27 +98,27 @@ fun SettingsScreen(
             Surface(
                 color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
                 tonalElevation = 4.dp,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Mod.maxW()
             ) {
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
+                    Mod
+                        .maxW()
                         .windowInsetsPadding(WindowInsets.statusBars)
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .fillMaxWidth()
+                        modifier = Mod
+                            .maxW()
                             .padding(horizontal = 8.dp, vertical = 10.dp)
                     ) {
                         IconButton(onClick = onDismiss) {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Back to Browser",
-                                tint = MaterialTheme.colorScheme.onSurface
+                                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                         }
-                        Spacer(modifier = Modifier.width(6.dp))
+                        move(6)
+                        
                         Text(
                             text = "Settings",
                             fontSize = 20.sp,
@@ -133,7 +133,7 @@ fun SettingsScreen(
             }
         },
         containerColor = MaterialTheme.colorScheme.background,
-        modifier = modifier.fillMaxSize()
+        modifier = modifier.maxS()
     ) { innerPadding ->
         LazyColumn(
             contentPadding = PaddingValues(
@@ -143,7 +143,7 @@ fun SettingsScreen(
                 bottom = innerPadding.calculateBottomPadding() + 32.dp
             ),
             verticalArrangement = Arrangement.spacedBy(18.dp),
-            modifier = Modifier.fillMaxSize()
+            modifier = Mod.maxS()
         ) {
             // Section: APPEARANCE & THEME
             item(key = "appearance_section") {
@@ -162,14 +162,14 @@ fun SettingsScreen(
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    Spacer(modifier = Modifier.height(10.dp))
+                    move(10)
 
                     Column(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Mod.maxW(),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            Mod.maxW(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             listOf(AppThemeMode.SYSTEM, AppThemeMode.LIGHT).forEach { mode ->
@@ -190,12 +190,12 @@ fun SettingsScreen(
                                             )
                                         }
                                     },
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Mod.weight(1f)
                                 )
                             }
                         }
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Mod.maxW(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             listOf(AppThemeMode.DARK, AppThemeMode.AMOLED).forEach { mode ->
@@ -224,15 +224,15 @@ fun SettingsScreen(
 
                     if (supportsMaterialYou) {
                         HorizontalDivider(
-                            modifier = Modifier.padding(vertical = 12.dp),
+                            modifier = Mod.padding(vertical = 12.dp),
                             color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
                         )
 
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Mod.maxW()
                         ) {
-                            Column(modifier = Modifier.weight(1f)) {
+                            Column(Mod.weight(1f)) {
                                 Text(
                                     text = "Material You Dynamic Colors",
                                     fontSize = 14.sp,
@@ -268,10 +268,10 @@ fun SettingsScreen(
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    Spacer(modifier = Modifier.height(10.dp))
+                    move(10)
 
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        Mod.maxW(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         ToolbarPosition.entries.forEach { pos ->
@@ -306,22 +306,22 @@ fun SettingsScreen(
                                         )
                                     }
                                 },
-                                modifier = Modifier.weight(1f)
+                                modifier = Mod.weight(1f)
                             )
                         }
                     }
 
                     HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 12.dp),
+                        modifier = Mod.padding(vertical = 12.dp),
                         color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.75f)
                     )
 
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        Mod.maxW(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
+                        Column(Mod.weight(1f)) {
                             Text(
                                 text = "Default Web Page Text Zoom",
                                 fontSize = 14.sp,
@@ -372,7 +372,7 @@ fun SettingsScreen(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Mod.maxW(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         NewTabStyle.entries.forEach { style ->
@@ -386,16 +386,16 @@ fun SettingsScreen(
                     }
 
                     HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 12.dp),
+                        modifier = Mod.padding(vertical = 12.dp),
                         color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
                     )
 
                     // Weather on New Tab toggle
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Mod.maxW()
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
+                        Column(Mod.weight(1f)) {
                             Text(
                                 text = "Local Weather Widget",
                                 fontSize = 14.sp,
@@ -422,9 +422,9 @@ fun SettingsScreen(
 
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Mod.maxW()
                         ) {
-                            Column(modifier = Modifier.weight(1f)) {
+                            Column(Mod.weight(1f)) {
                                 Text(
                                     text = "Temperature Unit",
                                     fontSize = 14.sp,
@@ -459,29 +459,29 @@ fun SettingsScreen(
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
-                    Spacer(modifier = Modifier.height(8.dp))
+                    move(8)
                     SearchEngine.entries.forEach { engine ->
                         val isSelected = searchEngine == engine
                         Surface(
                             shape = RoundedCornerShape(10.dp),
                             color = if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f) else Color.Transparent,
-                            modifier = Modifier
-                                .fillMaxWidth()
+                            modifier = Mod.maxW()
                                 .clip(RoundedCornerShape(10.dp))
                                 .clickable { onSearchEngineChange(engine) }
                                 .padding(vertical = 2.dp)
                         ) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier
-                                    .fillMaxWidth()
+                                modifier = Mod
+                                    .maxW()
                                     .padding(horizontal = 8.dp, vertical = 6.dp)
                             ) {
                                 RadioButton(
                                     selected = isSelected,
                                     onClick = { onSearchEngineChange(engine) }
                                 )
-                                Spacer(modifier = Modifier.width(8.dp))
+                                move(8)
+                                
                                 Text(
                                     text = engine.displayName,
                                     fontSize = 14.sp,
@@ -502,9 +502,9 @@ fun SettingsScreen(
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Mod.maxW()
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
+                        Column(Mod.weight(1f)) {
                             Text(
                                 text = "Background Play (YouTube & Media)",
                                 fontSize = 14.sp,
@@ -542,30 +542,30 @@ fun SettingsScreen(
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    Spacer(modifier = Modifier.height(10.dp))
+                    move(10)
 
                     DownloadProvider.entries.forEach { provider ->
                         val isSelected = downloadProvider == provider
                         Surface(
                             shape = RoundedCornerShape(10.dp),
                             color = if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f) else Color.Transparent,
-                            modifier = Modifier
-                                .fillMaxWidth()
+                            modifier = Mod
+                                .maxW()
                                 .clip(RoundedCornerShape(10.dp))
                                 .clickable { onDownloadProviderChange(provider) }
                                 .padding(vertical = 2.dp)
                         ) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier
-                                    .fillMaxWidth()
+                                modifier = Mod
+                                    .maxW()
                                     .padding(horizontal = 8.dp, vertical = 6.dp)
                             ) {
                                 RadioButton(
                                     selected = isSelected,
                                     onClick = { onDownloadProviderChange(provider) }
                                 )
-                                Spacer(modifier = Modifier.width(8.dp))
+                                move(8)
                                 Column {
                                     Text(
                                         text = provider.displayName,
@@ -594,9 +594,9 @@ fun SettingsScreen(
                     // Ad & Tracker Blocker
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Mod.maxW()
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
+                        Column(Mod.weight(1f)) {
                             Text(
                                 text = "Ad & Tracker Blocker",
                                 fontSize = 14.sp,
@@ -616,16 +616,16 @@ fun SettingsScreen(
                     }
 
                     HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 12.dp),
+                        modifier = Mod.padding(vertical = 12.dp),
                         color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
                     )
 
                     // 3rd-Party Cookies
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Mod.maxW()
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
+                        Column(Mod.weight(1f)) {
                             Text(
                                 text = "Block 3rd-Party Cookies",
                                 fontSize = 14.sp,
@@ -645,16 +645,16 @@ fun SettingsScreen(
                 }
 
                 HorizontalDivider(
-                    modifier = Modifier.padding(vertical = 12.dp),
+                    modifier = Mod.space(y = 12),
                     color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
                 )
 
                 // Strip Tracking Parameters
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Mod.maxW()
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                    Column(Mod.weight(1f)) {
                         Text(
                             text = "Strip Link Tracking Parameters",
                             fontSize = 14.sp,
@@ -674,16 +674,16 @@ fun SettingsScreen(
                 }
 
                 HorizontalDivider(
-                    modifier = Modifier.padding(vertical = 12.dp),
+                    modifier = Mod.padding(vertical = 12.dp),
                     color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
                 )
 
                 // Global Privacy Control (GPC) & Do Not Track
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Mod.maxW()
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                    Column(Mod.weight(1f)) {
                         Text(
                             text = "Global Privacy Control (GPC) & DNT",
                             fontSize = 14.sp,
@@ -703,16 +703,16 @@ fun SettingsScreen(
                 }
 
                 HorizontalDivider(
-                    modifier = Modifier.padding(vertical = 12.dp),
+                    modifier = Mod.space(y = 12.dp),
                     color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
                 )
 
                 // Cookie Consent Banner Auto-Decliner
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Mod.maxW()
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                    Column(Mod.weight(1f)) {
                         Text(
                             text = "Hide Cookie Consent Popups",
                             fontSize = 14.sp,
@@ -732,7 +732,7 @@ fun SettingsScreen(
                 }
 
                 HorizontalDivider(
-                    modifier = Modifier.padding(vertical = 12.dp),
+                    modifier = Mod.space(y = 12.dp),
                     color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
                 )
 
@@ -743,9 +743,9 @@ fun SettingsScreen(
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurface
                     )
-                    Spacer(modifier = Modifier.height(8.dp))
+                    move(8)
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Mod.maxW(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         listOf(
@@ -760,7 +760,7 @@ fun SettingsScreen(
                                 shape = RoundedCornerShape(10.dp),
                                 label = {
                                     Box(
-                                        modifier = Modifier.fillMaxWidth(),
+                                        modifier = Mod.maxW(),
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Text(
@@ -770,13 +770,13 @@ fun SettingsScreen(
                                         )
                                     }
                                 },
-                                modifier = Modifier.weight(1f)
+                                modifier = Mod.weight(1f)
                             )
                         }
                     }
 
                     HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 12.dp),
+                        modifier = Mod.space(y = 12),
                         color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
                     )
 
@@ -793,9 +793,10 @@ fun SettingsScreen(
                         Icon(
                             imageVector = Icons.Default.DeleteOutline,
                             contentDescription = null,
-                            modifier = Modifier.size(18.dp)
+                            modifier = Mod.s(18)
                         )
-                        Spacer(modifier = Modifier.width(8.dp))
+                        move(8)
+                        
                         Text("Clear Browsing Data & Cache", fontWeight = FontWeight.Medium)
                     }
                 }
@@ -819,7 +820,8 @@ fun SettingsScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
 
-                    Spacer(modifier = Modifier.height(10.dp))
+                    move(10)
+                    
                     Text(
                         text = "Engine Info:",
                         fontSize = 12.sp,
@@ -833,7 +835,7 @@ fun SettingsScreen(
                     )
 
                     HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 12.dp),
+                        modifier = Mod.space(y = 12.dp),
                         color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
                     )
 
@@ -844,33 +846,33 @@ fun SettingsScreen(
                             1.dp,
                             MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
                         ),
-                        modifier = Modifier
-                            .fillMaxWidth()
+                        modifier = Mod
+                            .maxW()
                             .clip(RoundedCornerShape(12.dp))
                             .clickable(onClick = onOpenRepository)
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 12.dp, vertical = 10.dp)
+                            modifier = Mod
+                                .maxW()
+                                .space(x = 12, y = 10)
                         ) {
                             Box(
-                                modifier = Modifier
-                                    .size(34.dp)
+                                Mod
+                                    .s(34)
                                     .clip(CircleShape)
                                     .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Code,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(18.dp)
+                                    iconn = Icons.Default.Code,
+                                    size = 18,
+                                    color = MaterialTheme.colorScheme.primary,
                                 )
                             }
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Column(modifier = Modifier.weight(1f)) {
+                            move(12)
+                            
+                            Column(Mod.weight(1f)) {
                                 Text(
                                     text = "About Developer & Source Code",
                                     fontSize = 13.5.sp,
@@ -884,10 +886,9 @@ fun SettingsScreen(
                                 )
                             }
                             Icon(
-                                imageVector = Icons.AutoMirrored.Filled.OpenInNew,
-                                contentDescription = "Open GitHub Repository",
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(18.dp)
+                                icon = Icons.AutoMirrored.Filled.OpenInNew,
+                                size = 18,
+                                color = MaterialTheme.colorScheme.primary,
                             )
                         }
                     }
@@ -902,30 +903,30 @@ fun SettingsScreen(
  */
 @Composable
 private fun GlassySettingsCard(
-    title: String,
+    title: Str,
     icon: ImageVector,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Column(modifier = Modifier.fillMaxWidth()) {
+    Column(Modifier.maxW()) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(start = 4.dp, bottom = 8.dp)
+            modifier = Mod.space(start = 4, bottom = 8)
         ) {
             Box(
-                modifier = Modifier
-                    .size(24.dp)
+                Mod
+                    .s(24)
                     .clip(CircleShape)
                     .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(14.dp)
+                    icon = icon,
+                    size = 14
+                    color = MaterialTheme.colorScheme.primary,
                 )
             }
-            Spacer(modifier = Modifier.width(8.dp))
+            move(8)
+            
             Text(
                 text = title,
                 fontSize = 12.sp,
@@ -944,10 +945,10 @@ private fun GlassySettingsCard(
                 width = 1.dp,
                 color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.85f)
             ),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Mod.maxW()
         ) {
             Column(
-                modifier = Modifier.padding(16.dp),
+                modifier = Mod.space(16),
                 content = content
             )
         }
@@ -956,23 +957,23 @@ private fun GlassySettingsCard(
 
 @Composable
 fun ClearBrowsingDataDialog(
-    activeProfileName: String = "Active Profile",
+    activeProfileName: Str = "Active Profile",
     onConfirm: (
-        clearHistory: Boolean,
-        clearCookies: Boolean,
-        clearCache: Boolean,
-        clearSiteData: Boolean,
-        clearDownloads: Boolean,
-        currentProfileOnly: Boolean
+        clearHistory: Bool,
+        clearCookies: Bool,
+        clearCache: Bool,
+        clearSiteData: Bool,
+        clearDownloads: Bool,
+        currentProfileOnly: Bool
     ) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: Do
 ) {
-    var clearHistory by remember { mutableStateOf(true) }
-    var clearCookies by remember { mutableStateOf(true) }
-    var clearCache by remember { mutableStateOf(true) }
-    var clearSiteData by remember { mutableStateOf(true) }
-    var clearDownloads by remember { mutableStateOf(false) }
-    var currentProfileOnly by remember { mutableStateOf(true) }
+    var clearHistory by r(true)
+    var clearCookies by r(true)
+    var clearCache by r(true)
+    var clearSiteData by r(true)
+    var clearDownloads by r(false)
+    var currentProfileOnly by r(true)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -985,54 +986,56 @@ fun ClearBrowsingDataDialog(
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Spacer(modifier = Modifier.height(6.dp))
+                move(6)
+                
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Mod.maxW(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     FilterChip(
                         selected = currentProfileOnly,
                         onClick = { currentProfileOnly = true },
                         label = { Text(activeProfileName, fontSize = 12.sp, maxLines = 1) },
-                        modifier = Modifier.weight(1f)
+                        modifier = Mod.weight(1f)
                     )
                     FilterChip(
                         selected = !currentProfileOnly,
                         onClick = { currentProfileOnly = false },
                         label = { Text("All Profiles", fontSize = 12.sp) },
-                        modifier = Modifier.weight(1f)
+                        modifier = Mod.weight(1f)
                     )
                 }
-                Spacer(modifier = Modifier.height(10.dp))
+                move(10)
                 Text(
                     text = "Select the data categories you would like to purge:",
                     fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                move(8)
+                
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .fillMaxWidth()
+                    modifier = Mod
+                        .maxW()
                         .clip(RoundedCornerShape(8.dp))
                         .clickable { clearHistory = !clearHistory }
-                        .padding(vertical = 4.dp)
+                        .space(y = 4)
                 ) {
                     Checkbox(checked = clearHistory, onCheckedChange = { clearHistory = it })
-                    Spacer(modifier = Modifier.width(8.dp))
+                    move(8)
                     Text("Browsing History", fontSize = 14.sp)
                 }
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .fillMaxWidth()
+                    modifier = Mod
+                        .maxW()
                         .clip(RoundedCornerShape(8.dp))
                         .clickable {
                             val next = !clearCookies
                             clearCookies = next
                             clearSiteData = next
                         }
-                        .padding(vertical = 4.dp)
+                        .space(y = 4)
                 ) {
                     Checkbox(
                         checked = clearCookies,
@@ -1046,26 +1049,26 @@ fun ClearBrowsingDataDialog(
                 }
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .fillMaxWidth()
+                    modifier = Mod
+                        .maxW()
                         .clip(RoundedCornerShape(8.dp))
                         .clickable { clearCache = !clearCache }
-                        .padding(vertical = 4.dp)
+                        .space(y = 4.dp)
                 ) {
                     Checkbox(checked = clearCache, onCheckedChange = { clearCache = it })
-                    Spacer(modifier = Modifier.width(8.dp))
+                    move(8)
                     Text("Cached Images & Files", fontSize = 14.sp)
                 }
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .fillMaxWidth()
+                    modifier = Mod
+                        .maxW()
                         .clip(RoundedCornerShape(8.dp))
                         .clickable { clearDownloads = !clearDownloads }
-                        .padding(vertical = 4.dp)
+                        .space(y = 4)
                 ) {
                     Checkbox(checked = clearDownloads, onCheckedChange = { clearDownloads = it })
-                    Spacer(modifier = Modifier.width(8.dp))
+                    move(8)
                     Text("Downloads & Offline Archives", fontSize = 14.sp)
                 }
             }

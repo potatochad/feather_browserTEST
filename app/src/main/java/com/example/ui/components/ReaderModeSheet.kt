@@ -41,16 +41,16 @@ fun ReaderModeSheet(
     article: ReaderArticle?,
     theme: ReaderTheme,
     fontSize: Int,
-    isSerif: Boolean,
+    isSerif: Bool,
     onThemeChange: (ReaderTheme) -> Unit,
     onFontSizeChange: (Int) -> Unit,
-    onSerifChange: (Boolean) -> Unit,
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier
+    onSerifChange: (Bool) -> Unit,
+    onDismiss: Do,
+    modifier: Mod = Mod
 ) {
     val context = LocalContext.current
     val scrollState = rememberScrollState()
-    var showAppearanceControls by remember { mutableStateOf(false) }
+    var showAppearanceControls by r(false)
 
     // Native zero-dependency Read-Aloud (TTS) state
     var ttsEngine by remember { mutableStateOf<TextToSpeech?>(null) }

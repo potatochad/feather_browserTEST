@@ -870,7 +870,7 @@ fun SettingsScreen(
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
-                                    iconn = Icons.Default.Code,
+                                    icon = Icons.Default.Code,
                                     size = 18,
                                     color = MaterialTheme.colorScheme.primary,
                                 )
@@ -926,7 +926,7 @@ private fun GlassySettingsCard(
             ) {
                 Icon(
                     icon = icon,
-                    size = 14
+                    size = 14,
                     color = MaterialTheme.colorScheme.primary,
                 )
             }

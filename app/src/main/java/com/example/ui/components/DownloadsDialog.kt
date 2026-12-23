@@ -30,38 +30,36 @@ fun DownloadsScreen(
     downloads: List<DownloadItem>,
     onOpenFile: (DownloadItem) -> Unit,
     onDeleteDownload: (Long) -> Unit,
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier
+    onDismiss: Do,
+    modifier: Mod = Mod
 ) {
-    val timeFormatter = remember { SimpleDateFormat("MMM d, h:mm a", Locale.getDefault()) }
+    val timeFormatter = r { SimpleDateFormat("MMM d, h:mm a", Locale.getDefault()) }
 
     Scaffold(
         topBar = {
             Surface(
                 color = MaterialTheme.colorScheme.surface.copy(alpha = 0.95f),
                 tonalElevation = 4.dp,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Mod.maxW()
             ) {
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
+                    Mod
+                        .maxW()
                         .windowInsetsPadding(WindowInsets.statusBars)
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 8.dp, vertical = 10.dp)
+                        modifier = Mod.maxW().space(8, 10)
                     ) {
                         IconButton(onClick = onDismiss) {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Back to Browser",
-                                tint = MaterialTheme.colorScheme.onSurface
+                                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                         }
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Column(modifier = Modifier.weight(1f)) {
+                        move(6)
+                        
+                        Column(Mod.weight(1f)) {
                             Text(
                                 text = "Downloads",
                                 fontSize = 20.sp,
@@ -82,23 +80,23 @@ fun DownloadsScreen(
             }
         },
         containerColor = MaterialTheme.colorScheme.background,
-        modifier = modifier.fillMaxSize()
+        modifier = modifier.maxS()
     ) { innerPadding ->
         if (downloads.isEmpty()) {
             Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
+                Mod
+                    .maxS()
+                    .space(innerPadding),
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(
-                        imageVector = Icons.Outlined.FileDownloadOff,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
-                        modifier = Modifier.size(56.dp)
+                        icon = Icons.Outlined.FileDownloadOff,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                        size = 56
                     )
-                    Spacer(modifier = Modifier.height(12.dp))
+                    move(12)
+                    
                     Text(
                         text = "No downloaded files yet",
                         fontSize = 15.sp,
@@ -115,7 +113,7 @@ fun DownloadsScreen(
                     bottom = innerPadding.calculateBottomPadding() + 24.dp
                 ),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxSize()
+                modifier = Mod.maxS()
             ) {
                 items(downloads, key = { it.id }) { item ->
                     Surface(
@@ -125,36 +123,32 @@ fun DownloadsScreen(
                             1.dp,
                             MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f)
                         ),
-                        modifier = Modifier
-                            .fillMaxWidth()
+                        modifier = Mod
+                            .maxW()
                             .clip(RoundedCornerShape(14.dp))
                             .clickable { onOpenFile(item) }
                             .testTag("download_item_${item.id}")
                     ) {
                         Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 14.dp, vertical = 12.dp),
+                            Mod.maxW().space(14, 12),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Box(
-                                modifier = Modifier
-                                    .size(38.dp)
+                                Mod.s(38)
                                     .clip(RoundedCornerShape(10.dp))
                                     .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.InsertDriveFile,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(20.dp)
+                                    icon = Icons.Default.InsertDriveFile,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    size = 20
                                 )
                             }
 
-                            Spacer(modifier = Modifier.width(12.dp))
-
-                            Column(modifier = Modifier.weight(1f)) {
+                            move(12)
+                            
+                            Column(Mod.weight(1f)) {
                                 Text(
                                     text = item.filename,
                                     fontSize = 14.sp,
@@ -163,7 +157,8 @@ fun DownloadsScreen(
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
-                                Spacer(modifier = Modifier.height(2.dp))
+                                move(2)
+                                
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     if (item.fileSizeBytes > 0) {
                                         Text(
@@ -195,13 +190,12 @@ fun DownloadsScreen(
 
                             IconButton(
                                 onClick = { onDeleteDownload(item.id) },
-                                modifier = Modifier.size(32.dp)
+                                modifier = Mod.s(32)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Outlined.Delete,
-                                    contentDescription = "Delete record",
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(18.dp)
+                                    icon = Icons.Outlined.Delete,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    size = 18
                                 )
                             }
                         }
@@ -212,7 +206,7 @@ fun DownloadsScreen(
     }
 }
 
-private fun formatFileSize(bytes: Long): String {
+private fun formatFileSize(bytes: Long): Str {
     if (bytes < 1024) return "$bytes B"
     val kb = bytes / 1024.0
     if (kb < 1024) return String.format(Locale.US, "%.1f KB", kb)
@@ -222,20 +216,3 @@ private fun formatFileSize(bytes: Long): String {
     return String.format(Locale.US, "%.1f GB", gb)
 }
 
-// Backward-compatible alias
-@Composable
-fun DownloadsDialog(
-    downloads: List<DownloadItem>,
-    onOpenFile: (DownloadItem) -> Unit,
-    onDeleteDownload: (Long) -> Unit,
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    DownloadsScreen(
-        downloads = downloads,
-        onOpenFile = onOpenFile,
-        onDeleteDownload = onDeleteDownload,
-        onDismiss = onDismiss,
-        modifier = modifier
-    )
-}

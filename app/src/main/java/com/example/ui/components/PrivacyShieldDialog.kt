@@ -20,21 +20,26 @@ import androidx.compose.ui.unit.sp
 import com.example.browser.ActiveTabState
 import com.example.browser.UrlUtils
 import com.example.privacy.ContentBlocker
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.*
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PrivacyShieldDialog(
     activeTab: ActiveTabState?,
-    isGlobalBlockerEnabled: Boolean,
-    isSiteWhitelisted: Boolean,
-    stripTrackingParams: Boolean = true,
-    onToggleStripTrackingParams: ((Boolean) -> Unit)? = null,
-    hideCookieBanners: Boolean = true,
-    onToggleHideCookieBanners: ((Boolean) -> Unit)? = null,
-    onToggleGlobalBlocker: (Boolean) -> Unit,
-    onToggleSiteException: () -> Unit,
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier
+    isGlobalBlockerEnabled: Bool,
+    isSiteWhitelisted: Bool,
+    stripTrackingParams: Bool = yes,
+    onToggleStripTrackingParams: ((Bool) -> Unit)? = null,
+    hideCookieBanners: Bool = yes,
+    onToggleHideCookieBanners: ((Bool) -> Unit)? = null,
+    onToggleGlobalBlocker: (Bool) -> Unit,
+    onToggleSiteException: Do,
+    onDismiss: Do,
+    modifier: Mod = Mod
 ) {
     val modalBottomSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val domain = UrlUtils.extractDomain(activeTab?.url ?: "")
@@ -57,19 +62,14 @@ fun PrivacyShieldDialog(
         containerColor = MaterialTheme.colorScheme.surface,
         modifier = modifier
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 12.dp)
-        ) {
-            // Header
+        Column(Mod.maxW().space(20, 12)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Mod.maxW()
             ) {
                 Box(
-                    modifier = Modifier
-                        .size(44.dp)
+                    Mod
+                        .s(44)
                         .clip(CircleShape)
                         .background(
                             if (isShieldActiveOnCurrentSite) Color(0xFF10B981).copy(alpha = 0.15f)
@@ -78,14 +78,13 @@ fun PrivacyShieldDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = if (isShieldActiveOnCurrentSite) Icons.Default.Shield else Icons.Outlined.Shield,
-                        contentDescription = null,
-                        tint = if (isShieldActiveOnCurrentSite) Color(0xFF10B981) else MaterialTheme.colorScheme.error,
-                        modifier = Modifier.size(24.dp)
+                        icon = if (isShieldActiveOnCurrentSite) Icons.Default.Shield else Icons.Outlined.Shield,
+                        color = if (isShieldActiveOnCurrentSite) Color(0xFF10B981) else MaterialTheme.colorScheme.error,
+                        size = 24
                     )
                 }
 
-                Spacer(modifier = Modifier.width(12.dp))
+                move(12)
 
                 Column {
                     Text(
@@ -102,8 +101,8 @@ fun PrivacyShieldDialog(
                 }
             }
 
-            Spacer(modifier = Modifier.height(20.dp))
-
+            move(20)
+            
             // Current Site Card
             if (domain.isNotBlank() && activeTab?.url != "about:blank") {
                 Surface(

@@ -1,20 +1,21 @@
 package com.example.ui.components
 
 import java.net.URLEncoder
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.*
+
 
 object ErrorPageHtml {
 
-    /**
-     * Generates a modern, elegant, browser-grade error page in HTML/CSS
-     * matching the browser's sleek dark/light palette without showing default Android robotic icons.
-     */
     fun buildErrorPage(
-        failingUrl: String,
+        failingUrl: Str,
         errorCode: Int,
-        description: String,
-        isDarkTheme: Boolean = true,
-        searchQueryUrl: String = ""
-    ): String {
+        description: Str,
+        isDarkTheme: Bool = yes,
+        searchQueryUrl: Str = ""
+    ): Str {
         val domain = try {
             val uri = android.net.Uri.parse(failingUrl)
             uri.host ?: failingUrl
@@ -191,14 +192,14 @@ object ErrorPageHtml {
         """.trimIndent()
     }
 
-    private fun escapeHtml(value: String): String = value
+    private fun escapeHtml(value: Str): Str = value
         .replace("&", "&amp;")
         .replace("<", "&lt;")
         .replace(">", "&gt;")
         .replace("\"", "&quot;")
         .replace("'", "&#39;")
 
-    private fun escapeJavaScriptString(value: String): String = value
+    private fun escapeJavaScriptString(value: Str): Str = value
         .replace("\\", "\\\\")
         .replace("'", "\\'")
         .replace("\"", "\\\"")

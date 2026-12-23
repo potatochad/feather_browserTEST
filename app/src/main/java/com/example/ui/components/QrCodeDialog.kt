@@ -30,12 +30,17 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.*
+
 
 @Composable
 fun QrCodeDialog(
-    url: String,
-    title: String = "",
-    onDismiss: () -> Unit
+    url: Str,
+    title: Str = "",
+    onDismiss: Do
 ) {
     val context = LocalContext.current
     val qrBitmap = remember(url) {
@@ -48,12 +53,12 @@ fun QrCodeDialog(
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = Icons.Outlined.QrCode2,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(22.dp)
+                    icon = Icons.Outlined.QrCode2,
+                    color = MaterialTheme.colorScheme.primary,
+                    size = 22
                 )
-                Spacer(modifier = Modifier.width(8.dp))
+                move(8)
+                
                 Text(
                     text = "Share via QR Code",
                     fontSize = 18.sp,

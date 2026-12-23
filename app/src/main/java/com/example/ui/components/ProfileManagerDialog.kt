@@ -35,15 +35,15 @@ import com.example.privacy.WebViewProfileManager
 @Composable
 fun ProfileManagerDialog(
     profiles: List<BrowserProfile>,
-    currentProfileId: String,
-    onSelectProfile: (String) -> Unit,
-    onCreateProfile: (displayName: String, iconName: String, colorHex: String, fingerprintPreset: String) -> Unit,
+    currentProfileId: Str,
+    onSelectProfile: (Str) -> Unit,
+    onCreateProfile: (displayName: Str, iconName: Str, colorHex: Str, fingerprintPreset: Str) -> Unit,
     onUpdateProfile: (BrowserProfile) -> Unit,
-    onDeleteProfile: (String) -> Unit,
-    onClearProfileData: (String) -> Unit = {},
-    onRotateFingerprintSeed: ((String) -> Unit)? = null,
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier
+    onDeleteProfile: (Str) -> Unit,
+    onClearProfileData: (Str) -> Unit = {},
+    onRotateFingerprintSeed: ((Str) -> Unit)? = null,
+    onDismiss: Do,
+    modifier: Mod = Mod
 ) {
     var showCreateDialog by remember { mutableStateOf(false) }
     var profileToEditFingerprint by remember { mutableStateOf<BrowserProfile?>(null) }

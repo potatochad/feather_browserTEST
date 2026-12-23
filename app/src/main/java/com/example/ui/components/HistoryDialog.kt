@@ -23,20 +23,26 @@ import androidx.compose.ui.unit.sp
 import com.example.data.model.HistoryItem
 import java.text.SimpleDateFormat
 import java.util.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.*
+
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HistoryScreen(
     history: List<HistoryItem>,
-    profileName: String,
-    onNavigate: (String) -> Unit,
+    profileName: Str,
+    onNavigate: (Str) -> Unit,
     onDeleteHistoryItem: (Long) -> Unit,
-    onClearAllHistory: () -> Unit,
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier
+    onClearAllHistory: Do,
+    onDismiss: Do,
+    modifier: Mod = Mod
 ) {
-    var searchQuery by remember { mutableStateOf("") }
-    var showClearConfirmation by remember { mutableStateOf(false) }
+    var searchQuery by r("")
+    var showClearConfirmation by r(false)
 
     val filteredHistory = remember(history, searchQuery) {
         if (searchQuery.isBlank()) history
@@ -45,35 +51,35 @@ fun HistoryScreen(
         }
     }
 
-    val timeFormatter = remember { SimpleDateFormat("MMM d, h:mm a", Locale.getDefault()) }
+    val timeFormatter = r { SimpleDateFormat("MMM d, h:mm a", Locale.getDefault()) }
 
     Scaffold(
         topBar = {
             Surface(
                 color = MaterialTheme.colorScheme.surface.copy(alpha = 0.95f),
                 tonalElevation = 4.dp,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Mod.maxW()
             ) {
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
+                    Mod
+                        .maxW()
                         .windowInsetsPadding(WindowInsets.statusBars)
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 8.dp, vertical = 8.dp)
+                        modifier = Mod
+                            .maxW()
+                            .space(8)
                     ) {
                         IconButton(onClick = onDismiss) {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Back to Browser",
-                                tint = MaterialTheme.colorScheme.onSurface
+                                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                         }
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Column(modifier = Modifier.weight(1f)) {
+                        move(6)
+                        
+                        Column(Mod.weight(1f)) {
                             Text(
                                 text = "Browsing History",
                                 fontSize = 20.sp,
@@ -106,16 +112,15 @@ fun HistoryScreen(
                             Icon(
                                 imageVector = Icons.Default.Search,
                                 contentDescription = "Search",
-                                modifier = Modifier.size(18.dp)
+                                modifier = Mod.s(18)
                             )
                         },
                         trailingIcon = {
                             if (searchQuery.isNotEmpty()) {
                                 IconButton(onClick = { searchQuery = "" }) {
                                     Icon(
-                                        imageVector = Icons.Default.Close,
-                                        contentDescription = "Clear",
-                                        modifier = Modifier.size(16.dp)
+                                        icon = Icons.Default.Close,
+                                        size = 16
                                     )
                                 }
                             }

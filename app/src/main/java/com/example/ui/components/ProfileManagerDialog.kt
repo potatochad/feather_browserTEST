@@ -62,16 +62,12 @@ fun ProfileManagerDialog(
         containerColor = MaterialTheme.colorScheme.surface,
         modifier = modifier
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 12.dp)
-        ) {
+        Column(Mod.maxW().space(20, 12)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Mod.maxW()
             ) {
-                Column(modifier = Modifier.weight(1f)) {
+                Column(Mod.weight(1f)) {
                     Text(
                         text = "Browser Profiles & Identities",
                         fontSize = 19.sp,
@@ -91,40 +87,41 @@ fun ProfileManagerDialog(
                 FilledTonalButton(
                     onClick = { showCreateDialog = true },
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                    modifier = Modifier.testTag("add_profile_button")
+                    modifier = Mod.testTag("add_profile_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Add,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp)
+                        icon = Icons.Default.Add,
+                        size = 16
                     )
-                    Spacer(modifier = Modifier.width(4.dp))
+                    move(4)
+                    
                     Text("New", fontSize = 13.sp)
                 }
             }
 
             if (!isolationSupported) {
-                Spacer(modifier = Modifier.height(10.dp))
+                move(10)
+                
                 Surface(
                     shape = RoundedCornerShape(10.dp),
                     color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Mod.maxW()
                 ) {
                     Text(
                         text = "This WebView version does not support isolated profiles. " +
                             "Update Android System WebView to get separate cookies and site storage per profile.",
                         fontSize = 11.5.sp,
                         color = MaterialTheme.colorScheme.onErrorContainer,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)
+                        modifier = Mod.space(10, 8)
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            move(16)
 
             LazyColumn(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Mod.maxW()
             ) {
                 items(profiles, key = { it.id }) { profile ->
                     val isCurrent = profile.id == currentProfileId
@@ -146,42 +143,36 @@ fun ProfileManagerDialog(
                             if (isCurrent) 1.5.dp else 1.dp,
                             if (isCurrent) pColor else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
                         ),
-                        modifier = Modifier
-                            .fillMaxWidth()
+                        modifier = Mod.maxW()
                             .clip(RoundedCornerShape(16.dp))
                             .clickable { onSelectProfile(profile.id) }
                             .testTag("profile_item_${profile.id}")
                     ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(12.dp)
-                        ) {
+                        Column(Mod.maxW().space(12)) {
                             Row(
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Mod.maxW(),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Box(
-                                    modifier = Modifier
-                                        .size(40.dp)
+                                    Mod.s(40)
                                         .clip(CircleShape)
                                         .background(pColor.copy(alpha = 0.2f)),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Icon(
-                                        imageVector = getProfileIcon(profile.iconName),
-                                        contentDescription = null,
-                                        tint = pColor,
-                                        modifier = Modifier.size(22.dp)
+                                        icon = getProfileIcon(profile.iconName),
+                                        color = pColor,
+                                        size = 22
                                     )
                                 }
 
-                                Spacer(modifier = Modifier.width(12.dp))
+                                move(12)
 
-                                Column(modifier = Modifier.weight(1f)) {
+                                
+                                Column(Mod.weight(1f)) {
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
-                                        modifier = Modifier.fillMaxWidth()
+                                        modifier = Mod.maxW()
                                     ) {
                                         Text(
                                             text = formatProfileName(profile.displayName),
@@ -193,16 +184,17 @@ fun ProfileManagerDialog(
                                             modifier = Modifier.weight(1f, fill = false)
                                         )
                                         if (profile.requireDeviceAuth) {
-                                            Spacer(modifier = Modifier.width(5.dp))
+                                            move(5)
+                                            
                                             Icon(
-                                                imageVector = Icons.Default.Lock,
-                                                contentDescription = "Protected by Device Lock",
-                                                tint = MaterialTheme.colorScheme.primary,
-                                                modifier = Modifier.size(13.dp)
+                                                icon = Icons.Default.Lock,
+                                                color = MaterialTheme.colorScheme.primary,
+                                                size = 13
                                             )
                                         }
                                         if (isCurrent) {
-                                            Spacer(modifier = Modifier.width(6.dp))
+                                            move(6)
+                                            
                                             Surface(
                                                 shape = RoundedCornerShape(6.dp),
                                                 color = pColor.copy(alpha = 0.2f)
@@ -212,7 +204,7 @@ fun ProfileManagerDialog(
                                                     fontSize = 9.5.sp,
                                                     fontWeight = FontWeight.Bold,
                                                     color = pColor,
-                                                    modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                                                    modifier = Mod.space(5, 1)
                                                 )
                                             }
                                         }
@@ -233,29 +225,22 @@ fun ProfileManagerDialog(
                                 }
 
                                 // Identity edit button
-                                IconButton(
-                                    onClick = { profileToEditFingerprint = profile },
-                                    modifier = Modifier.size(32.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Fingerprint,
-                                        contentDescription = "Edit profile, fingerprint, and privacy",
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(20.dp)
-                                    )
+                                Icon(
+                                    icon = Icons.Default.Fingerprint,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    size = 20
+                                ) {   
+                                    profileToEditFingerprint = profile
                                 }
+                                
 
                                 if (profile.id != "default_personal") {
-                                    IconButton(
-                                        onClick = { profileToDelete = profile },
-                                        modifier = Modifier.size(32.dp)
+                                    Icon(
+                                        icon = Icons.Outlined.Delete, 
+                                        color = MaterialTheme.colorScheme.error.copy(alpha = 0.7f),
+                                        size = 18
                                     ) {
-                                        Icon(
-                                            imageVector = Icons.Outlined.Delete,
-                                            contentDescription = "Delete Profile",
-                                            tint = MaterialTheme.colorScheme.error.copy(alpha = 0.7f),
-                                            modifier = Modifier.size(18.dp)
-                                        )
+                                        profileToDelete = profile
                                     }
                                 }
                             }
@@ -268,10 +253,10 @@ fun ProfileManagerDialog(
                 text = "Tap the fingerprint icon to edit the profile name, identity, privacy defaults, custom user-agent, or to clear its cookies.",
                 fontSize = 10.5.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 8.dp, start = 4.dp, end = 4.dp)
+                modifier = Mod.space(top = 8, start = 4, end = 4)
             )
 
-            Spacer(modifier = Modifier.height(24.dp))
+            move(h=24)
         }
     }
 
@@ -280,9 +265,9 @@ fun ProfileManagerDialog(
         CreateProfileDialog(
             onConfirm = { name, icon, color, preset ->
                 onCreateProfile(name, icon, color, preset)
-                showCreateDialog = false
+                showCreateDialog = no
             },
-            onDismiss = { showCreateDialog = false }
+            onDismiss = { showCreateDialog = no }
         )
     }
 
@@ -344,36 +329,34 @@ fun EditProfileFingerprintDialog(
     onConfirm: (BrowserProfile) -> Unit,
     onClearData: (() -> Unit)? = null,
     onRotateFingerprintSeed: (() -> Unit)? = null,
-    onDismiss: () -> Unit
+    onDismiss: Do
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
-    var displayName by remember { mutableStateOf(profile.displayName) }
-    var customUserAgent by remember { mutableStateOf(profile.customUserAgent) }
-    var selectedPreset by remember {
-        mutableStateOf(
+    var displayName by r(profile.displayName)
+    var customUserAgent by r(profile.customUserAgent)
+    var selectedPreset by r(
             try {
                 FingerprintPreset.valueOf(profile.fingerprintPreset)
             } catch (e: Exception) {
                 FingerprintPreset.DEFAULT
             }
         )
-    }
-    var adBlockEnabled by remember { mutableStateOf(profile.adBlockEnabled) }
-    var blockThirdPartyCookies by remember { mutableStateOf(profile.blockThirdPartyCookies) }
-    var backgroundPlayEnabled by remember { mutableStateOf(profile.backgroundPlayEnabled) }
-    var webRtcProtectionEnabled by remember { mutableStateOf(profile.webRtcProtectionEnabled) }
-    var proxyUrl by remember { mutableStateOf(profile.proxyUrl) }
-    var requireDeviceAuth by remember { mutableStateOf(profile.requireDeviceAuth) }
+    var adBlockEnabled by r(profile.adBlockEnabled)
+    var blockThirdPartyCookies by r(profile.blockThirdPartyCookies)
+    var backgroundPlayEnabled by r(profile.backgroundPlayEnabled)
+    var webRtcProtectionEnabled by r(profile.webRtcProtectionEnabled)
+    var proxyUrl by r(profile.proxyUrl)
+    var requireDeviceAuth by r(profile.requireDeviceAuth)
     var currentSeed by remember(profile.fingerprintSeed) { mutableStateOf(profile.fingerprintSeed) }
-    var showClearConfirm by remember { mutableStateOf(false) }
-    val isolationSupported = remember { WebViewProfileManager.isSupported() }
-    val proxySupported = remember { ProfileProxyManager.isWebViewProxySupported() }
-    val isDeviceSecure = remember {
+    var showClearConfirm by r(no)
+    val isolationSupported = r { WebViewProfileManager.isSupported() }
+    val proxySupported = r { ProfileProxyManager.isWebViewProxySupported() }
+    val isDeviceSecure = r {
         try {
             val km = context.getSystemService(android.content.Context.KEYGUARD_SERVICE) as? android.app.KeyguardManager
-            km?.isDeviceSecure == true
+            km?.isDeviceSecure == yes
         } catch (_: Throwable) {
-            false
+            no
         }
     }
     val isProxyValid = remember(proxyUrl) { ProfileProxyManager.isValidOrBlank(proxyUrl) }
@@ -383,19 +366,19 @@ fun EditProfileFingerprintDialog(
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = Icons.Default.Person,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(24.dp)
+                    icon = Icons.Default.Person,
+                    color = MaterialTheme.colorScheme.primary,
+                    size = 24
                 )
-                Spacer(modifier = Modifier.width(8.dp))
+                move(8)
+                
                 Text("Edit Profile", fontSize = 18.sp, fontWeight = FontWeight.Bold)
             }
         },
         text = {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
+                Mod
+                    .maxW()
                     .heightIn(max = 520.dp)
                     .verticalScroll(rememberScrollState())
             ) {
@@ -409,11 +392,11 @@ fun EditProfileFingerprintDialog(
                     label = { Text("Profile Name") },
                     singleLine = true,
                     shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Mod.maxW()
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
-
+                move(12)
+                
                 OutlinedTextField(
                     value = customUserAgent,
                     onValueChange = { if (it.length <= 512) customUserAgent = it },
@@ -428,24 +411,25 @@ fun EditProfileFingerprintDialog(
                             fontSize = 10.5.sp
                         )
                     },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Mod.maxW()
                 )
 
-                Spacer(modifier = Modifier.height(14.dp))
-
+                move(14)
+                
                 Text("Privacy defaults", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
                 Text(
                     "These apply to this profile's tabs and can also be changed from Settings.",
                     fontSize = 10.5.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Spacer(modifier = Modifier.height(4.dp))
+                move(4)
+                
 
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Mod.maxW(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                    Column(Mod.weight(1f)) {
                         Text("Ad blocking", fontSize = 13.sp, fontWeight = FontWeight.Medium)
                         Text(
                             "Block ads and trackers in this profile",
@@ -460,10 +444,10 @@ fun EditProfileFingerprintDialog(
                 }
 
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Mod.maxW(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                    Column(Mod.weight(1f)) {
                         Text("Block third-party cookies", fontSize = 13.sp, fontWeight = FontWeight.Medium)
                         Text(
                             "Stop cross-site cookie tracking",
@@ -478,10 +462,10 @@ fun EditProfileFingerprintDialog(
                 }
 
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Mod.maxW(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                    Column(Mod.weight(1f)) {
                         Text("Background playback", fontSize = 13.sp, fontWeight = FontWeight.Medium)
                         Text(
                             "Keep audio/video playing when this tab is hidden",
@@ -496,10 +480,10 @@ fun EditProfileFingerprintDialog(
                 }
 
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    Mod.maxW(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                    Column(Modifier.weight(1f)) {
                         Text("WebRTC IP leak shield", fontSize = 13.sp, fontWeight = FontWeight.Medium)
                         Text(
                             "Block STUN local/public IP discovery across WebRTC peer connections",
@@ -515,10 +499,10 @@ fun EditProfileFingerprintDialog(
 
                 if (profile.id != "default_personal") {
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        Mod.maxW(),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
+                        Column(Mod.weight(1f)) {
                             Text("Lock profile with Device PIN / Biometric", fontSize = 13.sp, fontWeight = FontWeight.Medium)
                             Text(
                                 if (isDeviceSecure) {
@@ -538,7 +522,8 @@ fun EditProfileFingerprintDialog(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(10.dp))
+                move(10)
+                
 
                 OutlinedTextField(
                     value = proxyUrl,
@@ -558,14 +543,12 @@ fun EditProfileFingerprintDialog(
                             fontSize = 10.5.sp
                         )
                     },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Mod.maxW()
                 )
 
                 // Quick Tor/Orbot preset chip + Rotate Hardware Seed button
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 4.dp),
+                    Mod.maxW().space(top = 4),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -581,21 +564,19 @@ fun EditProfileFingerprintDialog(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(8.dp))
-
+                move(8)
+                
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Mod.maxW()
                 ) {
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 10.dp, vertical = 8.dp),
+                        Mod.maxW().space(10, 8),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
+                        Column(Mod.weight(1f)) {
                             Text(
                                 text = "Isolated Hardware Seed",
                                 fontSize = 12.sp,
@@ -616,29 +597,29 @@ fun EditProfileFingerprintDialog(
                             }
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Refresh,
-                                contentDescription = null,
-                                modifier = Modifier.size(15.dp)
+                                icon = Icons.Default.Refresh,
+                                size = 15
                             )
-                            Spacer(modifier = Modifier.width(4.dp))
+                            move(4)
+                            
                             Text("Rotate", fontSize = 11.5.sp)
                         }
                     }
                 }
 
-                Spacer(modifier = Modifier.height(14.dp))
-
+                move(14)
+                
                 Text("Browser fingerprint & identity", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
                 Text(
                     "Choose the device identity presented to websites for this profile.",
                     fontSize = 10.5.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Spacer(modifier = Modifier.height(6.dp))
-
+                move(6)
+                
                 Column(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Mod.maxW()
                 ) {
                     FingerprintPreset.entries.forEach { preset ->
                         val isSelected = selectedPreset == preset
@@ -649,24 +630,22 @@ fun EditProfileFingerprintDialog(
                                 if (isSelected) 1.5.dp else 1.dp,
                                 if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
                             ),
-                            modifier = Modifier
-                                .fillMaxWidth()
+                            modifier = Mod.maxW()
                                 .clip(RoundedCornerShape(12.dp))
                                 .clickable { selectedPreset = preset }
                         ) {
                             Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(8.dp),
+                                Mod.maxW().space(8),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 RadioButton(
                                     selected = isSelected,
                                     onClick = { selectedPreset = preset },
-                                    modifier = Modifier.size(22.dp)
+                                    modifier = Mod.s(22)
                                 )
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Column(modifier = Modifier.weight(1f)) {
+                                move(6)
+                                
+                                Column(Mod.weight(1f)) {
                                     Text(
                                         text = preset.displayName,
                                         fontSize = 13.sp,
@@ -685,18 +664,18 @@ fun EditProfileFingerprintDialog(
                 }
 
                 if (onClearData != null) {
-                    Spacer(modifier = Modifier.height(12.dp))
+                    move(12)
                     if (!isolationSupported) {
                         Text(
                             "Cookie isolation needs a newer Android System WebView. On this version, clearing cookies affects the shared WebView jar.",
                             fontSize = 10.5.sp,
                             color = MaterialTheme.colorScheme.error
                         )
-                        Spacer(modifier = Modifier.height(4.dp))
+                        move(4)
                     }
                     TextButton(
                         onClick = { showClearConfirm = true },
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Mod.maxW()
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.Delete,

@@ -86,23 +86,21 @@ fun FindInPageBar(
                         if (query.isNotEmpty()) {
                             IconButton(
                                 onClick = { onQueryChange("") },
-                                modifier = Mod
-                                    .s(36)
+                                modifier = Mod.s(36)
                                     .testTag("find_in_page_clear")
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Close,
-                                    contentDescription = "Clear search query",
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(18.dp)
+                                    icon = Icons.Default.Close,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    size = 18
                                 )
                             }
                         }
                     },
-                    singleLine = true,
+                    singleLine = yes,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                     keyboardActions = KeyboardActions(onSearch = {
-                        onFindNext(true)
+                        onFindNext(yes)
                     }),
                     shape = RoundedCornerShape(20.dp),
                     colors = OutlinedTextFieldDefaults.colors(
@@ -111,7 +109,7 @@ fun FindInPageBar(
                         focusedBorderColor = MaterialTheme.colorScheme.primary,
                         unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
                     ),
-                    modifier = Modifier
+                    modifier = Mod
                         .weight(1f)
                         .focusRequester(focusRequester)
                         .testTag("find_in_page_input")
@@ -124,8 +122,8 @@ fun FindInPageBar(
                     exit = fadeOut()
                 ) {
                     Box(
-                        modifier = Modifier
-                            .padding(start = 6.dp)
+                        Mod
+                            .space(start = 6.dp)
                             .background(
                                 color = if (matchTotal > 0) {
                                     MaterialTheme.colorScheme.primaryContainer
@@ -134,7 +132,7 @@ fun FindInPageBar(
                                 },
                                 shape = CircleShape
                             )
-                            .padding(horizontal = 8.dp, vertical = 4.dp)
+                            .space(8, 4)
                             .testTag("find_in_page_counter"),
                         contentAlignment = Alignment.Center
                     ) {
@@ -153,33 +151,29 @@ fun FindInPageBar(
 
                 // Previous match navigation button
                 IconButton(
-                    onClick = { onFindNext(false) },
+                    onClick = { onFindNext(no) },
                     enabled = matchTotal > 0,
-                    modifier = Modifier
-                        .size(44.dp)
+                    modifier = Mod.s(44)
                         .testTag("find_in_page_prev")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.KeyboardArrowUp,
-                        contentDescription = "Previous match",
-                        tint = if (matchTotal > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
-                        modifier = Modifier.size(24.dp)
+                        icon = Icons.Default.KeyboardArrowUp,
+                        color = if (matchTotal > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                        size = 24
                     )
                 }
 
                 // Next match navigation button
                 IconButton(
-                    onClick = { onFindNext(true) },
+                    onClick = { onFindNext(yes) },
                     enabled = matchTotal > 0,
-                    modifier = Modifier
-                        .size(44.dp)
+                    modifier = Mod.s(44)
                         .testTag("find_in_page_next")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.KeyboardArrowDown,
-                        contentDescription = "Next match",
-                        tint = if (matchTotal > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
-                        modifier = Modifier.size(24.dp)
+                        icon = Icons.Default.KeyboardArrowDown,
+                        color = if (matchTotal > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                        size = 24
                     )
                 }
 
@@ -189,15 +183,13 @@ fun FindInPageBar(
                         focusManager.clearFocus()
                         onClose()
                     },
-                    modifier = Modifier
-                        .size(44.dp)
+                    modifier = Mod.s(44)
                         .testTag("find_in_page_close")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Close,
-                        contentDescription = "Close find in page",
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(20.dp)
+                        icon = Icons.Default.Close,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        size = 20
                     )
                 }
             }

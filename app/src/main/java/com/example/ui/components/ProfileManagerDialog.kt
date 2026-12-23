@@ -30,6 +30,11 @@ import com.example.browser.FingerprintPreset
 import com.example.data.model.BrowserProfile
 import com.example.privacy.ProfileProxyManager
 import com.example.privacy.WebViewProfileManager
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.*
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

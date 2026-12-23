@@ -678,11 +678,11 @@ fun EditProfileFingerprintDialog(
                         modifier = Mod.maxW()
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Delete,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp)
+                            icon = Icons.Outlined.Delete,
+                            size = 18
                         )
-                        Spacer(modifier = Modifier.width(6.dp))
+                        move(6)
+                        
                         Text("Clear cookies & site data for this profile")
                     }
                 }
@@ -750,13 +750,13 @@ fun EditProfileFingerprintDialog(
 
 @Composable
 fun CreateProfileDialog(
-    onConfirm: (name: String, icon: String, colorHex: String, preset: String) -> Unit,
-    onDismiss: () -> Unit
+    onConfirm: (name: Str, icon: Str, colorHex: Str, preset: Str) -> Unit,
+    onDismiss: Do
 ) {
-    var profileName by remember { mutableStateOf("") }
-    var selectedIcon by remember { mutableStateOf("person") }
-    var selectedColor by remember { mutableStateOf("#3B82F6") }
-    var selectedPreset by remember { mutableStateOf(FingerprintPreset.DEFAULT) }
+    var profileName by r("")
+    var selectedIcon by r("person")
+    var selectedColor by r("#3B82F6")
+    var selectedPreset by r(FingerprintPreset.DEFAULT)
 
     val iconOptions = listOf(
         "person" to Icons.Default.Person,
@@ -784,8 +784,8 @@ fun CreateProfileDialog(
         title = { Text("Create New Profile") },
         text = {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
+                Mod
+                    .maxW()
                     .heightIn(max = 440.dp)
                     .verticalScroll(rememberScrollState())
             ) {
@@ -807,52 +807,52 @@ fun CreateProfileDialog(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Mod.maxW()
                 )
 
-                Spacer(modifier = Modifier.height(14.dp))
-
+                move(14)
+                
                 Text("Profile Icon", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
-                Spacer(modifier = Modifier.height(6.dp))
+                move(6)
+                
                 LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Mod.maxW()
                 ) {
                     items(iconOptions) { (name, icon) ->
                         val isSelected = selectedIcon == name
                         Surface(
                             shape = CircleShape,
                             color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
-                            modifier = Modifier
-                                .size(36.dp)
+                            modifier = Mod
+                                .s(36)
                                 .clickable { selectedIcon = name }
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
-                                    imageVector = icon,
-                                    contentDescription = name,
-                                    tint = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(18.dp)
+                                    icon = icon,
+                                    color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    size = 18
                                 )
                             }
                         }
                     }
                 }
 
-                Spacer(modifier = Modifier.height(14.dp))
-
+                move(14)
+                
                 Text("Theme Color", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
-                Spacer(modifier = Modifier.height(6.dp))
+                move(6)
+                
                 LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Mod.maxW()
                 ) {
                     items(colorOptions) { hex ->
                         val color = Color(android.graphics.Color.parseColor(hex))
                         val isSelected = selectedColor == hex
                         Box(
-                            modifier = Modifier
-                                .size(32.dp)
+                            Mod.s(32)
                                 .clip(CircleShape)
                                 .background(color)
                                 .clickable { selectedColor = hex },
@@ -860,23 +860,24 @@ fun CreateProfileDialog(
                         ) {
                             if (isSelected) {
                                 Icon(
-                                    imageVector = Icons.Default.Check,
-                                    contentDescription = null,
-                                    tint = Color.White,
-                                    modifier = Modifier.size(16.dp)
+                                    icon = Icons.Default.Check,
+                                    color = Color.White,
+                                    size = 16
                                 )
                             }
                         }
                     }
                 }
 
-                Spacer(modifier = Modifier.height(14.dp))
+                move(14)
+                
 
                 Text("Browser Fingerprint & Identity", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
-                Spacer(modifier = Modifier.height(6.dp))
+                move(6)
+                
                 Column(
                     verticalArrangement = Arrangement.spacedBy(6.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Mod.maxW()
                 ) {
                     FingerprintPreset.entries.forEach { preset ->
                         val isSelected = selectedPreset == preset
@@ -887,24 +888,23 @@ fun CreateProfileDialog(
                                 if (isSelected) 1.5.dp else 1.dp,
                                 if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
                             ),
-                            modifier = Modifier
-                                .fillMaxWidth()
+                            modifier = Mod
+                                .maxW()
                                 .clip(RoundedCornerShape(10.dp))
                                 .clickable { selectedPreset = preset }
                         ) {
                             Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                                Mod.maxW().space(8, 6),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 RadioButton(
                                     selected = isSelected,
                                     onClick = { selectedPreset = preset },
-                                    modifier = Modifier.size(20.dp)
+                                    modifier = Mod.s(20)
                                 )
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Column(modifier = Modifier.weight(1f)) {
+                                move(8)
+                                
+                                Column(Mod.weight(1f)) {
                                     Text(
                                         text = preset.displayName,
                                         fontSize = 12.5.sp,

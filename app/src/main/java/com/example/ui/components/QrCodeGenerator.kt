@@ -3,6 +3,11 @@ package com.example.ui.components
 import android.graphics.Bitmap
 import android.graphics.Color as AndroidColor
 import java.nio.charset.StandardCharsets
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.*
+
 
 /**
  * Pure-Kotlin, zero-dependency ISO/IEC 18004 QR Code Byte-Mode Encoder (Versions 1..10, ECC Level L).
@@ -11,7 +16,7 @@ import java.nio.charset.StandardCharsets
  * keeping Feather Browser's ~1.6 MB footprint intact.
  */
 object QrCodeGenerator {
-
+    
     private data class VersionSpec(
         val version: Int,
         val size: Int,
@@ -50,7 +55,7 @@ object QrCodeGenerator {
      * Encodes [text] into a boolean matrix (`true` = dark module, `false` = light module).
      * Returns `null` if [text] is blank or exceeds Version 10 capacity (271 UTF-8 bytes).
      */
-    fun encodeMatrix(text: String): Array<BooleanArray>? {
+    fun encodeMatrix(text: Str): Array<BooleanArray>? {
         val bytes = text.toByteArray(StandardCharsets.UTF_8)
         if (bytes.isEmpty()) return null
 
@@ -93,7 +98,7 @@ object QrCodeGenerator {
      * Generates a sharp, crisp [Bitmap] with a 4-module quiet zone around the QR code.
      */
     fun generateBitmap(
-        text: String,
+        text: Str,
         targetSizePx: Int = 512,
         darkColor: Int = AndroidColor.BLACK,
         lightColor: Int = AndroidColor.WHITE

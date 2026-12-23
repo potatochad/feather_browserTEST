@@ -109,9 +109,9 @@ fun PrivacyShieldDialog(
                     shape = RoundedCornerShape(16.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                     border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Mod.maxW()
                 ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
+                    Column(Mod.space(16)) {
                         Text(
                             text = domain,
                             fontSize = 15.sp,
@@ -119,13 +119,13 @@ fun PrivacyShieldDialog(
                             color = MaterialTheme.colorScheme.onSurface
                         )
 
-                        Spacer(modifier = Modifier.height(10.dp))
-
+                        move(10)
+                        
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Mod.maxW()
                         ) {
-                            Column(modifier = Modifier.weight(1f)) {
+                            Column(Mod.weight(1f)) {
                                 Text(
                                     text = "Block Trackers & Ads on this site",
                                     fontSize = 13.sp,
@@ -141,26 +141,26 @@ fun PrivacyShieldDialog(
                             Switch(
                                 checked = !isSiteWhitelisted,
                                 onCheckedChange = { onToggleSiteException() },
-                                modifier = Modifier.testTag("site_shield_switch")
+                                modifier = Mod.testTag("site_shield_switch")
                             )
                         }
                     }
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                move(16)
             }
 
             // Stats Cards - Primary
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Mod.maxW(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Surface(
                     shape = RoundedCornerShape(14.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
-                    modifier = Modifier.weight(1f)
+                    modifier = Mod.weight(1f)
                 ) {
-                    Column(modifier = Modifier.padding(14.dp)) {
+                    Column(Mod.space(14)) {
                         Text(
                             text = "$tabBlockedCount",
                             fontSize = 24.sp,
@@ -178,9 +178,9 @@ fun PrivacyShieldDialog(
                 Surface(
                     shape = RoundedCornerShape(14.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
-                    modifier = Modifier.weight(1f)
+                    modifier = Mod.weight(1f)
                 ) {
-                    Column(modifier = Modifier.padding(14.dp)) {
+                    Column(Modifier.space(14)) {
                         Text(
                             text = "$totalBlocked",
                             fontSize = 24.sp,
@@ -196,19 +196,19 @@ fun PrivacyShieldDialog(
                 }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
-
+            move(10)
+            
             // Breakdown Stats Cards - Trackers, Ads, Data Saved
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                Mod.maxW(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
-                    modifier = Modifier.weight(1f)
+                    modifier = Mod.weight(1f)
                 ) {
-                    Column(modifier = Modifier.padding(10.dp)) {
+                    Column(Modifier.space(10)) {
                         Text(
                             text = "$totalTrackers",
                             fontSize = 17.sp,
@@ -226,9 +226,9 @@ fun PrivacyShieldDialog(
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
-                    modifier = Modifier.weight(1f)
+                    modifier = Mod.weight(1f)
                 ) {
-                    Column(modifier = Modifier.padding(10.dp)) {
+                    Column(Mod.space(10)) {
                         Text(
                             text = "$totalAds",
                             fontSize = 17.sp,
@@ -246,9 +246,9 @@ fun PrivacyShieldDialog(
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
-                    modifier = Modifier.weight(1f)
+                    modifier = Mod.weight(1f)
                 ) {
-                    Column(modifier = Modifier.padding(10.dp)) {
+                    Column(Mod.space(10)) {
                         Text(
                             text = dataSavedString,
                             fontSize = 17.sp,
@@ -264,21 +264,19 @@ fun PrivacyShieldDialog(
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
-
+            move(16)
+            
             // Global Blocker Switch
             Surface(
                 shape = RoundedCornerShape(14.dp),
                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Mod.maxW()
             ) {
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(14.dp),
+                    Mod.maxW().space(14),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                    Column(Modifier.weight(1f)) {
                         Text(
                             text = "Global Ad & Tracker Blocker",
                             fontSize = 14.sp,
@@ -294,26 +292,24 @@ fun PrivacyShieldDialog(
                     Switch(
                         checked = isGlobalBlockerEnabled,
                         onCheckedChange = onToggleGlobalBlocker,
-                        modifier = Modifier.testTag("global_shield_switch")
+                        modifier = Mod.testTag("global_shield_switch")
                     )
                 }
             }
 
             if (onToggleStripTrackingParams != null) {
                 val strippedSessionCount = com.example.privacy.UrlSanitizer.getTotalStrippedInSession()
-                Spacer(modifier = Modifier.height(10.dp))
+                move(10)
                 Surface(
                     shape = RoundedCornerShape(14.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(14.dp),
+                        Mod.maxW().space(14.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
+                        Column(Mod.weight(1f)) {
                             Text(
                                 text = "URL Tracking Sanitizer",
                                 fontSize = 14.sp,
@@ -333,26 +329,25 @@ fun PrivacyShieldDialog(
                         Switch(
                             checked = stripTrackingParams,
                             onCheckedChange = onToggleStripTrackingParams,
-                            modifier = Modifier.testTag("url_sanitizer_shield_switch")
+                            modifier = Mod.testTag("url_sanitizer_shield_switch")
                         )
                     }
                 }
             }
 
             if (onToggleHideCookieBanners != null) {
-                Spacer(modifier = Modifier.height(10.dp))
+                move(10)
+                
                 Surface(
                     shape = RoundedCornerShape(14.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Mod.maxW()
                 ) {
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(14.dp),
+                        Mod.maxW().space(14),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
+                        Column(Mod.weight(1f)) {
                             Text(
                                 text = "Cookie Banner Auto-Decliner",
                                 fontSize = 14.sp,
@@ -368,30 +363,30 @@ fun PrivacyShieldDialog(
                         Switch(
                             checked = hideCookieBanners,
                             onCheckedChange = onToggleHideCookieBanners,
-                            modifier = Modifier.testTag("cookie_banner_shield_switch")
+                            modifier = Mod.testTag("cookie_banner_shield_switch")
                         )
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
-
+            move(12)
+            
             // Reset Statistics action
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                Mod.maxW(),
                 horizontalArrangement = Arrangement.Center
             ) {
                 TextButton(
                     onClick = { ContentBlocker.resetStats() },
-                    modifier = Modifier.testTag("reset_privacy_stats_button")
+                    modifier = Mod.testTag("reset_privacy_stats_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Refresh,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(15.dp)
+                        icon = Icons.Default.Refresh,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        size = 15
                     )
-                    Spacer(modifier = Modifier.width(6.dp))
+                    move(6)
+                    
                     Text(
                         text = "Reset All-Time Stats",
                         fontSize = 12.sp,
@@ -400,7 +395,8 @@ fun PrivacyShieldDialog(
                 }
             }
 
-            Spacer(modifier = Modifier.height(20.dp))
+            move(20)
+            
         }
     }
 }

@@ -280,24 +280,3 @@ fun HistoryScreen(
     }
 }
 
-// Backward-compatible alias
-@Composable
-fun HistoryDialog(
-    history: List<HistoryItem>,
-    profileName: Str,
-    onNavigate: (Str) -> Unit,
-    onDeleteHistoryItem: (Long) -> Unit,
-    onClearAllHistory: Do,
-    onDismiss: Do,
-    modifier: Mod = Mod
-) {
-    HistoryScreen(
-        history = history,
-        profileName = profileName,
-        onNavigate = onNavigate,
-        onDeleteHistoryItem = onDeleteHistoryItem,
-        onClearAllHistory = onClearAllHistory,
-        onDismiss = onDismiss,
-        modifier = modifier
-    )
-}

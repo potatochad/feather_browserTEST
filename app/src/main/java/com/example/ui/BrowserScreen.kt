@@ -87,8 +87,7 @@ fun BrowserScreen(
 
     var showMenuSheet by r(no)
     var showClearDataDialog by r(no)
-    var qrCodePayload by r { mutableStateOf<Pair<String, String>?>(null) }
-
+    
     val ctx = LocalContext.current
     val pendingProfileRef by rememberUpdatedState(pendingUnlockProfile)
     val deviceAuthLauncher = rememberLauncherForActivityResult(
@@ -726,10 +725,6 @@ fun BrowserScreen(
                 }
                 ctx.startActivity(android.content.Intent.createChooser(shareIntent, "Share link"))
             },
-            onShowQrCode = { url, title ->
-                val cleanUrl = com.example.privacy.UrlSanitizer.sanitize(url, stripTrackingParams)
-                qrCodePayload = cleanUrl to title
-            },
             onOpenImageInNewTab = { imageUrl ->
                 viewModel.openLinkInNewTab(url = imageUrl, openInBackground = false)
             },
@@ -778,12 +773,6 @@ fun BrowserScreen(
             onStartFindInPage = { viewModel.startFindInPage() },
             onToggleDesktopMode = { viewModel.toggleDesktopMode() },
             onSharePage = { viewModel.shareCurrentPage() },
-            onShowQrCode = {
-                val cleanUrl = com.example.privacy.UrlSanitizer.sanitize(currentUrl, stripTrackingParams)
-                if (cleanUrl.isNotBlank()) {
-                    qrCodePayload = cleanUrl to (activeTabState?.title ?: "")
-                }
-            },
             onPrintPage = { viewModel.printCurrentPage() },
             onSaveOfflinePage = { viewModel.saveCurrentPageOffline() },
             onAddToHomeScreen = { viewModel.addCurrentPageToHomeScreen() },
@@ -801,13 +790,6 @@ fun BrowserScreen(
         )
     }
 
-    qrCodePayload?.let { (qrUrl, qrTitle) ->
-        QrCodeDialog(
-            url = qrUrl,
-            title = qrTitle,
-            onDismiss = { qrCodePayload = null }
-        )
-    }
 
     if (showClearDataDialog) {
         ClearBrowsingDataDialog(

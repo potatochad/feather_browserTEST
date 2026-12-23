@@ -125,11 +125,11 @@ fun HistoryScreen(
                                 }
                             }
                         },
-                        singleLine = true,
+                        singleLine = yes,
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 8.dp)
+                        modifier = Mod
+                            .maxW()
+                            .space(16, 8)
                             .testTag("search_history_input")
                     )
 
@@ -140,23 +140,21 @@ fun HistoryScreen(
             }
         },
         containerColor = MaterialTheme.colorScheme.background,
-        modifier = modifier.fillMaxSize()
+        modifier = modifier.maxS()
     ) { innerPadding ->
         if (filteredHistory.isEmpty()) {
             Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
+                Mod.maxS().space(innerPadding),
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(
-                        imageVector = Icons.Outlined.History,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
-                        modifier = Modifier.size(56.dp)
+                        icon = Icons.Outlined.History,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                        size = 56
                     )
-                    Spacer(modifier = Modifier.height(12.dp))
+                    move(12)
+                    
                     Text(
                         text = if (searchQuery.isBlank()) "No browsing history in this profile" else "No matching history entries",
                         fontSize = 15.sp,
@@ -173,7 +171,7 @@ fun HistoryScreen(
                     bottom = innerPadding.calculateBottomPadding() + 24.dp
                 ),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxSize()
+                modifier = Mod.maxS()
             ) {
                 items(filteredHistory, key = { it.id }) { item ->
                     Surface(
@@ -183,36 +181,35 @@ fun HistoryScreen(
                             1.dp,
                             MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f)
                         ),
-                        modifier = Modifier
-                            .fillMaxWidth()
+                        modifier = Mod
+                            .maxW()
                             .clip(RoundedCornerShape(14.dp))
                             .clickable { onNavigate(item.url) }
                             .testTag("history_item_${item.id}")
                     ) {
                         Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 14.dp, vertical = 12.dp),
+                            Mod
+                                .maxW()
+                                .space(14, 12),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Box(
-                                modifier = Modifier
-                                    .size(38.dp)
+                                Mod.s(38)
                                     .clip(RoundedCornerShape(10.dp))
                                     .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Public,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(20.dp)
+                                    icon = Icons.Default.Public,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    size = 20
                                 )
                             }
 
-                            Spacer(modifier = Modifier.width(12.dp))
+                            move(12)
+                            
 
-                            Column(modifier = Modifier.weight(1f)) {
+                            Column(Mod.weight(1f)) {
                                 Text(
                                     text = item.title,
                                     fontSize = 14.sp,
@@ -221,7 +218,8 @@ fun HistoryScreen(
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
-                                Spacer(modifier = Modifier.height(2.dp))
+                                move(2)
+                                
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text(
                                         text = item.url,
@@ -231,7 +229,7 @@ fun HistoryScreen(
                                         overflow = TextOverflow.Ellipsis,
                                         modifier = Modifier.weight(1f, fill = false)
                                     )
-                                    Spacer(modifier = Modifier.width(8.dp))
+                                    move(8)
                                     Text(
                                         text = timeFormatter.format(Date(item.visitedAt)),
                                         fontSize = 10.5.sp,
@@ -242,13 +240,12 @@ fun HistoryScreen(
 
                             IconButton(
                                 onClick = { onDeleteHistoryItem(item.id) },
-                                modifier = Modifier.size(32.dp)
+                                modifier = Mod.s(32)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Outlined.Close,
-                                    contentDescription = "Delete entry",
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(16.dp)
+                                    icon = Icons.Outlined.Close,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    size = 16
                                 )
                             }
                         }
@@ -287,12 +284,12 @@ fun HistoryScreen(
 @Composable
 fun HistoryDialog(
     history: List<HistoryItem>,
-    profileName: String,
-    onNavigate: (String) -> Unit,
+    profileName: Str,
+    onNavigate: (Str) -> Unit,
     onDeleteHistoryItem: (Long) -> Unit,
-    onClearAllHistory: () -> Unit,
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier
+    onClearAllHistory: Do,
+    onDismiss: Do,
+    modifier: Mod = Mod
 ) {
     HistoryScreen(
         history = history,

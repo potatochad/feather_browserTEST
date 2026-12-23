@@ -26,18 +26,23 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.*
+
 
 @Composable
 fun FindInPageBar(
-    query: String,
+    query: Str,
     matchCurrent: Int,
     matchTotal: Int,
-    onQueryChange: (String) -> Unit,
-    onFindNext: (Boolean) -> Unit,
-    onClose: () -> Unit,
-    modifier: Modifier = Modifier
+    onQueryChange: (Str) -> Unit,
+    onFindNext: (Bool) -> Unit,
+    onClose: Do,
+    modifier: Mod = Mod
 ) {
-    val focusRequester = remember { FocusRequester() }
+    val focusRequester = r { FocusRequester() }
     val focusManager = LocalFocusManager.current
 
     LaunchedEffect(Unit) {
@@ -49,14 +54,14 @@ fun FindInPageBar(
         tonalElevation = 3.dp,
         shadowElevation = 4.dp,
         modifier = modifier
-            .fillMaxWidth()
+            .maxW()
             .testTag("find_in_page_bar")
     ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
+        Column(Mod.maxW()) {
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                Mod
+                    .maxW()
+                    .space(8, 6),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 // Search Input Field
@@ -72,18 +77,17 @@ fun FindInPageBar(
                     },
                     leadingIcon = {
                         Icon(
-                            imageVector = Icons.Default.Search,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(20.dp)
+                            icon = Icons.Default.Search,
+                            color = MaterialTheme.colorScheme.primary,
+                            size = 20
                         )
                     },
                     trailingIcon = {
                         if (query.isNotEmpty()) {
                             IconButton(
                                 onClick = { onQueryChange("") },
-                                modifier = Modifier
-                                    .size(36.dp)
+                                modifier = Mod
+                                    .s(36)
                                     .testTag("find_in_page_clear")
                             ) {
                                 Icon(

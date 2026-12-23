@@ -50,11 +50,11 @@ fun ProfileManagerDialog(
     onDismiss: Do,
     modifier: Mod = Mod
 ) {
-    var showCreateDialog by remember { mutableStateOf(false) }
-    var profileToEditFingerprint by remember { mutableStateOf<BrowserProfile?>(null) }
-    var profileToDelete by remember { mutableStateOf<BrowserProfile?>(null) }
-    val modalBottomSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val isolationSupported = remember { WebViewProfileManager.isSupported() }
+    var showCreateDialog by r(no)
+    var profileToEditFingerprint by r<BrowserProfile?>(null)
+    var profileToDelete by r<BrowserProfile?>(null)
+    val modalBottomSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = yes)
+    val isolationSupported = r { WebViewProfileManager.isSupported() }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,

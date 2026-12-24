@@ -15,14 +15,15 @@ import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.ui.*
 import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.*
+import com.lazy.kotlin.utils.string.*
 
 
 data class BrowserMediaMetadata(
-    val title: String,
-    val artist: String,
-    val album: String = "",
-    val artworkUrl: String = "",
-    val tabId: String = "",
+    val title: Str,
+    val artist: Str,
+    val album: Str = "",
+    val artworkUrl: Str = "",
+    val tabId: Str = "",
     val durationMs: Long = 0L
 )
 
@@ -70,23 +71,23 @@ object MediaSessionManager {
     private val webViewRegistry = java.util.concurrent.ConcurrentHashMap<String, java.lang.ref.WeakReference<android.webkit.WebView>>()
 
     @Volatile
-    private var isServiceActive = false
+    private var isServiceActive = no
 
-    fun registerWebView(tabId: String, webView: android.webkit.WebView) {
+    fun registerWebView(tabId: Str, webView: android.webkit.WebView) {
         webViewRegistry[tabId] = java.lang.ref.WeakReference(webView)
     }
 
-    fun unregisterWebView(tabId: String) {
+    fun unregisterWebView(tabId: Str) {
         webViewRegistry.remove(tabId)
     }
 
     fun updateMetadata(
         context: Context,
-        tabId: String,
-        title: String,
-        artist: String,
-        album: String = "",
-        artworkUrl: String = "",
+        tabId: Str,
+        title: Str,
+        artist: Str,
+        album: Str = "",
+        artworkUrl: Str = "",
         durationMs: Long = 0L
     ) {
         val cleanTitle = title.trim().ifBlank { "Playing Audio" }
@@ -129,7 +130,7 @@ object MediaSessionManager {
 
     fun updatePlaybackState(
         context: Context,
-        tabId: String,
+        tabId: Str,
         state: BrowserPlaybackState
     ) {
         val isCurrentlyActive = _playbackState.value == BrowserPlaybackState.PLAYING || _playbackState.value == BrowserPlaybackState.BUFFERING
@@ -239,7 +240,7 @@ object MediaSessionManager {
         }
     }
 
-    fun onMediaEnded(context: Context, tabId: String) {
+    fun onMediaEnded(context: Context, tabId: Str) {
         if (_activeMediaTabId.value == tabId || _activeMediaTabId.value == null) {
             scope.launch {
                 // Grace period: YouTube SPA playlist/next-video transitions (and the end of a
@@ -261,7 +262,7 @@ object MediaSessionManager {
         _activeMediaTabId.value = null
         _currentPositionMs.value = 0L
         _currentPlaybackRate.value = 1f
-        isServiceActive = false
+        isServiceActive = no
         stopService(context)
     }
 
@@ -273,7 +274,7 @@ object MediaSessionManager {
     }
 
     /** Human-readable snapshot for logs / debugging the notification pipeline. */
-    fun describeState(): String {
+    fun describeState(): Str {
         val meta = _currentMetadata.value
         return "state=${_playbackState.value} tab=${_activeMediaTabId.value ?: "-"} " +
             "title='${meta?.title ?: "-"}' artwork=${!meta?.artworkUrl.isNullOrBlank()} " +
@@ -281,7 +282,7 @@ object MediaSessionManager {
             "rate=${_currentPlaybackRate.value} serviceActive=$isServiceActive"
     }
 
-    fun updateProgress(context: Context, tabId: String, positionMs: Long, durationMs: Long) {
+    fun updateProgress(context: Context, tabId: Str, positionMs: Long, durationMs: Long) {
         // Ignore keep-alive reports from pages that do not own the media session at all.
         if (_activeMediaTabId.value != null && _activeMediaTabId.value != tabId) {
             return
@@ -305,7 +306,7 @@ object MediaSessionManager {
                 positionMs
             }
         }
-        var durationChanged = false
+        var durationChanged = no
         if (current != null && current.tabId == tabId) {
             if (effectiveDuration > 0L && current.durationMs != effectiveDuration) {
                 _currentMetadata.value = current.copy(durationMs = effectiveDuration)
@@ -320,7 +321,7 @@ object MediaSessionManager {
                 tabId = tabId,
                 durationMs = effectiveDuration
             )
-            durationChanged = true
+            durationChanged = yes
             _activeMediaTabId.value = tabId
         }
         val isActive = _playbackState.value == BrowserPlaybackState.PLAYING || _playbackState.value == BrowserPlaybackState.BUFFERING
@@ -334,7 +335,7 @@ object MediaSessionManager {
         }
     }
 
-    fun seekTo(context: Context, tabId: String, positionMs: Long) {
+    fun seekTo(context: Context, tabId: Str, positionMs: Long) {
         if (positionMs >= 0) {
             _currentPositionMs.value = positionMs
         }
@@ -353,7 +354,7 @@ object MediaSessionManager {
      * Chromium based browsers expose). The reported position is moved optimistically so the
      * seek bar follows the button press immediately.
      */
-    fun seekBy(context: Context, tabId: String, deltaSeconds: Double) {
+    fun seekBy(context: Context, tabId: Str, deltaSeconds: Double) {
         if (_activeMediaTabId.value != null && _activeMediaTabId.value != tabId) return
         val deltaMs = (deltaSeconds * 1000.0).toLong()
         val durationMs = _currentMetadata.value?.durationMs ?: 0L
@@ -372,7 +373,7 @@ object MediaSessionManager {
     }
 
     /** Playback speed reported by the page (used for the system media player's speed chip). */
-    fun updatePlaybackRate(context: Context, tabId: String, rate: Float) {
+    fun updatePlaybackRate(context: Context, tabId: Str, rate: Float) {
         if (_activeMediaTabId.value != null && _activeMediaTabId.value != tabId) return
         if (rate > 0f && rate.isFinite()) {
             _currentPlaybackRate.value = rate
@@ -406,7 +407,7 @@ object MediaSessionManager {
             return
         }
         try {
-            isServiceActive = true
+            isServiceActive = yes
             val intent = Intent(context, MediaPlaybackService::class.java).apply {
                 action = MediaPlaybackService.ACTION_UPDATE_STATE
             }
@@ -422,7 +423,7 @@ object MediaSessionManager {
 
     private fun stopService(context: Context) {
         try {
-            isServiceActive = false
+            isServiceActive = no
             val intent = Intent(context, MediaPlaybackService::class.java).apply {
                 action = MediaPlaybackService.ACTION_STOP
             }

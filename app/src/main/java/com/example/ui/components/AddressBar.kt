@@ -567,12 +567,11 @@ fun AddressBar(
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(
-                                    imageVector = Icons.Default.Search,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(14.dp)
+                                    icon = Icons.Default.Search,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    size = 14
                                 )
-                                Spacer(modifier = Modifier.width(6.dp))
+                                move(16)
                                 Text(
                                     text = "${searchEngine.displayName} Suggestions",
                                     fontSize = 11.5.sp,
@@ -582,7 +581,7 @@ fun AddressBar(
                             }
                             if (isLoadingSuggestions) {
                                 CircularProgressIndicator(
-                                    modifier = Modifier.size(12.dp),
+                                    modifier = Mod.s(12),
                                     strokeWidth = 1.5.dp,
                                     color = MaterialTheme.colorScheme.primary
                                 )
@@ -600,12 +599,7 @@ fun AddressBar(
                                     trimmedQuery.matches(Regex("^[a-zA-Z0-9-]+(\\.[a-zA-Z0-9-]+)+(:[0-9]+)?([/?#].*)?$"))))
                         }
 
-                        LazyColumn(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(max = availableDropdownHeight)
-                        ) {
-                            // Clipboard Paste & Go / Paste & Search action
+                        LazyColumn(Mod.maxW().heightIn(max = availableDropdownHeight)) {
                             if (effectiveClip != null) {
                                 val clipIsUrl = effectiveClip.startsWith("http://", ignoreCase = true) ||
                                     effectiveClip.startsWith("https://", ignoreCase = true) ||
@@ -623,7 +617,6 @@ fun AddressBar(
                                         trailingIcon = Icons.AutoMirrored.Filled.ArrowForward,
                                         onTrailingClick = null,
                                         onClick = { submitNavigation(effectiveClip) },
-                                        modifier = Modifier.testTag("suggestion_paste_and_go")
                                     )
                                 }
                             }
@@ -647,7 +640,6 @@ fun AddressBar(
                                         trailingIcon = Icons.AutoMirrored.Filled.ArrowForward,
                                         onTrailingClick = null,
                                         onClick = { submitNavigation(trimmedQuery) },
-                                        modifier = Modifier.testTag("suggestion_bang_shortcut")
                                     )
                                 }
                             }
@@ -667,7 +659,6 @@ fun AddressBar(
                                         trailingIcon = Icons.AutoMirrored.Filled.ArrowForward,
                                         onTrailingClick = null,
                                         onClick = { submitNavigation(trimmedQuery) },
-                                        modifier = Modifier.testTag("suggestion_direct_url")
                                     )
                                 }
                             }
@@ -689,7 +680,6 @@ fun AddressBar(
                                             inputText = TextFieldValue(trimmedQuery, TextRange(trimmedQuery.length))
                                         },
                                         onClick = { submitNavigation(trimmedQuery) },
-                                        modifier = Modifier.testTag("suggestion_query_direct")
                                     )
                                 }
                             }
@@ -722,7 +712,6 @@ fun AddressBar(
                                     trailingIcon = Icons.AutoMirrored.Filled.ArrowForward,
                                     onTrailingClick = null,
                                     onClick = { submitNavigation(match.url) },
-                                    modifier = Modifier.testTag("local_omnibox_suggestion_$index")
                                 )
                             }
 
@@ -759,7 +748,6 @@ fun AddressBar(
                                         inputText = TextFieldValue(suggestion, TextRange(suggestion.length))
                                     },
                                     onClick = { submitNavigation(suggestion) },
-                                    modifier = Modifier.testTag("search_suggestion_$index")
                                 )
                             }
                         }
@@ -777,59 +765,54 @@ private fun SuggestionRow(
     text: AnnotatedString,
     trailingIcon: ImageVector?,
     onTrailingClick: (() -> Unit)?,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    onClick: Do,
+    modifier: Mod = Mod
 ) {
     Row(
-        modifier = modifier
-            .fillMaxWidth()
+        modifier.maxW()
             .defaultMinSize(minHeight = 44.dp)
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 7.dp),
+            .space(12, 7),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = iconTint,
-            modifier = Modifier.size(18.dp)
+            icon = icon,
+            color = iconTint,
+            size = 18
         )
-        Spacer(modifier = Modifier.width(12.dp))
+        move(12)
         Text(
             text = text,
             fontSize = 14.sp,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f)
+            modifier = Mod.weight(1f)
         )
         if (trailingIcon != null && onTrailingClick != null) {
             IconButton(
                 onClick = onTrailingClick,
-                modifier = Modifier
-                    .size(36.dp)
+                modifier = Mod.s(36)
                     .focusProperties { canFocus = false }
                     .testTag("suggestion_insert_action")
             ) {
                 Icon(
-                    imageVector = trailingIcon,
-                    contentDescription = "Insert into search bar",
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
-                    modifier = Modifier.size(16.dp)
+                    icon = trailingIcon,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
+                    size = 16
                 )
             }
         } else if (trailingIcon != null) {
             Icon(
-                imageVector = trailingIcon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(16.dp)
+                icon = trailingIcon,
+                color = MaterialTheme.colorScheme.primary,
+                size = 16
             )
         }
     }
 }
 
-fun getProfileIcon(iconName: String?): ImageVector {
+fun getProfileIcon(iconName: Str?): ImageVector {
     return when (iconName?.lowercase()) {
         "work", "business" -> Icons.Default.Work
         "school", "university" -> Icons.Default.School

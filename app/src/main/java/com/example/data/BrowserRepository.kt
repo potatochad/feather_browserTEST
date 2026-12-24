@@ -10,6 +10,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.*
+import com.lazy.kotlin.utils.string.*
+
 
 class BrowserRepository(
     private val database: AppDatabase,
@@ -43,35 +49,35 @@ class BrowserRepository(
 
     val profiles: Flow<List<BrowserProfile>> = database.profileDao().getAllProfiles()
 
-    fun getTabsForProfile(profileId: String): Flow<List<BrowserTab>> =
+    fun getTabsForProfile(profileId: Str): Flow<List<BrowserTab>> =
         database.tabDao().getTabsForProfile(profileId)
 
     val privateTabs: Flow<List<BrowserTab>> = database.tabDao().getPrivateTabs()
 
-    fun getBookmarks(profileId: String): Flow<List<Bookmark>> =
+    fun getBookmarks(profileId: Str): Flow<List<Bookmark>> =
         database.bookmarkDao().getBookmarksForProfile(profileId)
 
-    fun searchBookmarks(profileId: String, query: String): Flow<List<Bookmark>> =
+    fun searchBookmarks(profileId: Str, query: Str): Flow<List<Bookmark>> =
         database.bookmarkDao().searchBookmarks(profileId, query)
 
-    fun getHistory(profileId: String): Flow<List<HistoryItem>> =
+    fun getHistory(profileId: Str): Flow<List<HistoryItem>> =
         database.historyDao().getHistoryForProfile(profileId)
 
-    fun searchHistory(profileId: String, query: String): Flow<List<HistoryItem>> =
+    fun searchHistory(profileId: Str, query: Str): Flow<List<HistoryItem>> =
         database.historyDao().searchHistory(profileId, query)
 
-    fun getDownloads(profileId: String): Flow<List<DownloadItem>> =
+    fun getDownloads(profileId: Str): Flow<List<DownloadItem>> =
         database.downloadDao().getDownloadsForProfile(profileId)
 
-    fun getTopVisitedSites(profileId: String): Flow<List<TopSiteDto>> =
+    fun getTopVisitedSites(profileId: Str): Flow<List<TopSiteDto>> =
         database.historyDao().getTopVisitedHistory(profileId)
 
-    fun getCustomShortcuts(profileId: String): Flow<List<CustomShortcut>> =
+    fun getCustomShortcuts(profileId: Str): Flow<List<CustomShortcut>> =
         database.shortcutDao().getShortcutsForProfile(profileId)
 
     val exceptions: Flow<List<SiteException>> = database.privacyDao().getAllExceptions()
 
-    suspend fun saveCustomShortcut(profileId: String, title: String, url: String, id: String? = null) = withContext(Dispatchers.IO) {
+    suspend fun saveCustomShortcut(profileId: Str, title: Str, url: Str, id: Str? = null) = withContext(Dispatchers.IO) {
         val shortcutId = id ?: ("sc_" + System.currentTimeMillis())
         database.shortcutDao().insertShortcut(
             CustomShortcut(
@@ -83,21 +89,21 @@ class BrowserRepository(
         )
     }
 
-    suspend fun deleteCustomShortcut(id: String) = withContext(Dispatchers.IO) {
+    suspend fun deleteCustomShortcut(id: Str) = withContext(Dispatchers.IO) {
         database.shortcutDao().deleteShortcutById(id)
     }
 
-    fun getDismissedShortcuts(profileId: String): Flow<List<String>> =
+    fun getDismissedShortcuts(profileId: Str): Flow<List<Str>> =
         database.dismissedShortcutDao().getDismissedUrlsForProfile(profileId)
 
-    suspend fun dismissShortcut(profileId: String, url: String) = withContext(Dispatchers.IO) {
+    suspend fun dismissShortcut(profileId: String, url: Str) = withContext(Dispatchers.IO) {
         val id = "dismissed_${profileId}_${url.hashCode()}"
         database.dismissedShortcutDao().insertDismissedShortcut(
             DismissedShortcut(id = id, profileId = profileId, url = url)
         )
     }
 
-    suspend fun initializeDefaultShortcutsIfNeeded(profileId: String) = withContext(Dispatchers.IO) {
+    suspend fun initializeDefaultShortcutsIfNeeded(profileId: Str) = withContext(Dispatchers.IO) {
         // This runs during every app start. Only seed an actually empty profile;
         // replacing the rows on each launch used to undo shortcut edits. Keep a
         // marker as well so intentionally deleting every shortcut remains a

@@ -773,7 +773,6 @@ fun BrowserScreen(
             onStartFindInPage = { viewModel.startFindInPage() },
             onToggleDesktopMode = { viewModel.toggleDesktopMode() },
             onSharePage = { viewModel.shareCurrentPage() },
-            onPrintPage = { viewModel.printCurrentPage() },
             onSaveOfflinePage = { viewModel.saveCurrentPageOffline() },
             onAddToHomeScreen = { viewModel.addCurrentPageToHomeScreen() },
             pageTextZoom = pageTextZoom,

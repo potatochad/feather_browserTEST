@@ -278,7 +278,7 @@ private fun ContextMenuActionItem(
         Icon(
             icon = icon,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Mod.s(22)
+            size = 22
         )
         move(16)
         

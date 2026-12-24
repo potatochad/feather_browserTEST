@@ -5,28 +5,18 @@ import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.ui.*
 import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.*
+import com.lazy.kotlin.utils.string.*
 
 
 object FingerprintScriptGenerator {
 
-    /**
-     * Generates a lightweight, crash-safe anti-fingerprinting and identity emulation script.
-     *
-     * Uses a per-profile 64-bit [fingerprintSeed] (split into two 32-bit words + origin domain mix)
-     * to deterministically perturb Canvas 2D readbacks, WebGL unmasked GPU vendor/renderer strings,
-     * AudioContext sample buffers, and Battery API leaks — ensuring every profile presents a
-     * completely distinct hardware signature without breaking legitimate site rendering.
-     *
-     * When [enableWebRtcProtection] is enabled, wraps `RTCPeerConnection` to filter out local LAN
-     * (`typ host`) and direct STUN (`typ srflx` when non-relay) ICE leaks.
-     */
     fun generateInjectionScript(
         preset: FingerprintPreset,
-        customUserAgent: String? = null,
-        enableCanvasNoise: Boolean = true,
+        customUserAgent: Str? = null,
+        enableCanvasNoise: Bool = yes,
         fingerprintSeed: Long = 0x5A17C9E3B24D81F7L,
-        enableWebRtcProtection: Boolean = true,
-        spoofNavigatorIdentity: Boolean = preset != FingerprintPreset.DEFAULT || !customUserAgent.isNullOrBlank()
+        enableWebRtcProtection: Bool = yes,
+        spoofNavigatorIdentity: Bool = preset != FingerprintPreset.DEFAULT || !customUserAgent.isNullOrBlank()
     ): String {
         val platform = preset.platform
         val vendor = preset.vendor
@@ -34,10 +24,10 @@ object FingerprintScriptGenerator {
         val memory = preset.deviceMemory
         val isMobile = preset.isMobile
         val uaPlatform = when {
-            platform.contains("Win") -> "Windows"
-            platform.contains("Mac") -> "macOS"
-            platform.contains("Linux x86_64") -> "Linux"
-            platform.contains("Chrome") -> "Chrome OS"
+            platform.has("Win") -> "Windows"
+            platform.has("Mac") -> "macOS"
+            platform.has("Linux x86_64") -> "Linux"
+            platform.has("Chrome") -> "Chrome OS"
             else -> "Android"
         }
 
@@ -362,9 +352,9 @@ object FingerprintScriptGenerator {
      * and HTML5 video players from pausing when switching tabs or backgrounding the app.
      */
     fun generateBackgroundPlayScript(
-        includeBackgroundPlay: Boolean = true,
-        includeMediaSession: Boolean = true
-    ): String {
+        includeBackgroundPlay: Bool = yes,
+        includeMediaSession: Bool = yes
+    ): Str {
         val includeBg = if (includeBackgroundPlay) "true" else "false"
         val includeMedia = if (includeMediaSession) "true" else "false"
         return """

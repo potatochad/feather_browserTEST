@@ -35,7 +35,6 @@ import com.lazy.kotlin.*
 
 
 class MediaPlaybackService : Service() {
-
     companion object {
         const val CHANNEL_ID = "feather_media_playback_channel_v4"
         const val NOTIFICATION_ID = 2001
@@ -64,7 +63,7 @@ class MediaPlaybackService : Service() {
 
         // Only the artwork of the current / recently played videos is needed; 8 square
         // 512px thumbnails keep the cache well under a couple of megabytes.
-        private val artworkCache = LruCache<String, Bitmap>(8)
+        private val artworkCache = LruCache<Str, Bitmap>(8)
 
         /**
          * Creates the media notification channel. Safe to call from anywhere (also invoked
@@ -79,10 +78,10 @@ class MediaPlaybackService : Service() {
                     NotificationManager.IMPORTANCE_DEFAULT
                 ).apply {
                     description = "Background audio and media playback controls"
-                    setShowBadge(false)
+                    setShowBadge(no)
                     lockscreenVisibility = Notification.VISIBILITY_PUBLIC
                     setSound(null, null)
-                    enableVibration(false)
+                    enableVibration(no)
                 }
                 val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
                 manager.createNotificationChannel(channel)
@@ -112,16 +111,16 @@ class MediaPlaybackService : Service() {
                         "channel=$channelImportanceStr"
                 )
             } catch (e: Throwable) {
-                android.util.Log.e(TAG, "[$where] notification state diagnostics failed", e)
+                log("[$where] notification state diagnostics failed")
             }
         }
     }
 
     private var mediaSession: MediaSessionCompat? = null
     private val serviceScope = CoroutineScope(Dispatchers.Main + Job())
-    private var cachedArtworkUrl: String = ""
+    private var cachedArtworkUrl = ""
     private var cachedArtworkBitmap: Bitmap? = null
-    private var cachedArtworkTitleKey: String = ""
+    private var cachedArtworkTitleKey = ""
     private var artworkRequestId = 0
     private val inFlightArtwork = java.util.Collections.synchronizedSet(mutableSetOf<String>())
     private val failedArtwork = java.util.Collections.synchronizedMap(mutableMapOf<String, Long>())
@@ -134,25 +133,25 @@ class MediaPlaybackService : Service() {
     private var lastPushedState = -1
     private var lastPushedRate = -1f
     private var lastPushedDurationMs = -1L
-    private var tickerRunning = false
+    private var tickerRunning = no
     private val progressTicker = object : Runnable {
         override fun run() {
-            tickerRunning = false
+            tickerRunning = no
             try {
                 val state = MediaSessionManager.playbackState.value
                 val isActive = state == BrowserPlaybackState.PLAYING || state == BrowserPlaybackState.BUFFERING
                 if (!isActive) return
                 pushPlaybackStateOnly()
-                tickerRunning = true
+                tickerRunning = yes
                 progressHandler.postDelayed(this, TICKER_INTERVAL_MS)
             } catch (e: Throwable) {
-                tickerRunning = false
+                tickerRunning = no
             }
         }
     }
     // Set when the service is (re)started solely to process a STOP command, so onCreate
     // does not promote an empty service to foreground and briefly post a phantom notification.
-    private var pendingStop = false
+    private var pendingStop = no
 
     // --- Audio focus --------------------------------------------------------------
     // Deliberate design: this service NEVER requests Android audio focus.
@@ -183,12 +182,12 @@ class MediaPlaybackService : Service() {
     private val noisyReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             if (intent?.action == AudioManager.ACTION_AUDIO_BECOMING_NOISY) {
-                android.util.Log.i(TAG, "ACTION_AUDIO_BECOMING_NOISY -> pausing playback")
+                log("ACTION_AUDIO_BECOMING_NOISY -> pausing playback")
                 pauseForAudioFocus()
             }
         }
     }
-    private var noisyReceiverRegistered = false
+    private var noisyReceiverRegistered = no
 
     override fun onCreate() {
         super.onCreate()
@@ -203,8 +202,8 @@ class MediaPlaybackService : Service() {
         if (metadata == null && !isPlaying) {
             // Nothing to present yet (e.g. service started only to receive ACTION_STOP).
             // Skip foreground promotion; onStartCommand will stop us immediately.
-            pendingStop = true
-            android.util.Log.i(TAG, "onCreate: no active playback -> skipping foreground promotion")
+            pendingStop = yes
+            log("onCreate: no active playback -> skipping foreground promotion")
             return
         }
         logNotificationState(this, "onCreate")
@@ -269,7 +268,7 @@ class MediaPlaybackService : Service() {
             override fun onStop() {
                 stopProgressTicker()
                 MediaSessionManager.stopPlayback(this@MediaPlaybackService)
-                session.isActive = false
+                session.isActive = no
                 stopForeground(STOP_FOREGROUND_REMOVE)
                 val manager = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
                 manager?.cancel(NOTIFICATION_ID)
@@ -296,7 +295,7 @@ class MediaPlaybackService : Service() {
             }
         })
 
-        session.isActive = true
+        session.isActive = yes
         mediaSession = session
     }
 
@@ -313,7 +312,7 @@ class MediaPlaybackService : Service() {
             ACTION_STOP -> {
                 stopProgressTicker()
                 MediaSessionManager.stopPlayback(this)
-                mediaSession?.setActive(false)
+                mediaSession?.setActive(no)
                 stopForeground(STOP_FOREGROUND_REMOVE)
                 val manager = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
                 manager?.cancel(NOTIFICATION_ID)
@@ -332,11 +331,11 @@ class MediaPlaybackService : Service() {
                         ps == BrowserPlaybackState.PLAYING || ps == BrowserPlaybackState.BUFFERING
                     if (!active) {
                         android.util.Log.i(TAG, "ACTION_UPDATE_STATE with no active playback -> stopping without posting notification")
-                        mediaSession?.setActive(false)
+                        mediaSession?.setActive(no)
                         stopSelf()
                         return START_NOT_STICKY
                     }
-                    pendingStop = false
+                    pendingStop = no
                 }
                 updateNotificationAndSession()
                 return START_NOT_STICKY
@@ -353,7 +352,7 @@ class MediaPlaybackService : Service() {
 
         if (metadata == null && !isPlaying) {
             stopProgressTicker()
-            mediaSession?.setActive(false)
+            mediaSession?.setActive(no)
             stopForeground(STOP_FOREGROUND_REMOVE)
             val manager = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
             manager?.cancel(NOTIFICATION_ID)
@@ -393,7 +392,7 @@ class MediaPlaybackService : Service() {
         val isBuffering = MediaSessionManager.playbackState.value == BrowserPlaybackState.BUFFERING
         val playbackState = buildPlaybackState(isPlaying, isBuffering, positionMs, durationMs)
         mediaSession?.setPlaybackState(playbackState)
-        mediaSession?.isActive = true
+        mediaSession?.isActive = yes
         lastPushedPositionMs = positionMs
         lastPushedState = playbackState.state
         lastPushedRate = MediaSessionManager.currentPlaybackRate.value
@@ -428,7 +427,7 @@ class MediaPlaybackService : Service() {
 
         val notification = buildNotification(title, artist, album, isPlaying, cachedArtworkBitmap)
         promoteToForeground(notification)
-        android.util.Log.i(TAG, "notify -> ${MediaSessionManager.describeState()}")
+        log("notify -> ${MediaSessionManager.describeState()}")
         try {
             val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             manager.notify(NOTIFICATION_ID, notification)
@@ -441,7 +440,7 @@ class MediaPlaybackService : Service() {
             val lastFailure = failedArtwork[targetUrl] ?: 0L
             val failedRecently = lastFailure > 0L && (System.currentTimeMillis() - lastFailure) < ARTWORK_RETRY_COOLDOWN_MS
             if (!failedRecently && inFlightArtwork.add(targetUrl)) {
-                android.util.Log.i(TAG, "Fetching artwork for '$title' <- $targetUrl")
+                log("Fetching artwork for '$title' <- $targetUrl")
                 serviceScope.launch {
                     val bmp = fetchBitmap(targetUrl)
                     inFlightArtwork.remove(targetUrl)
@@ -508,8 +507,8 @@ class MediaPlaybackService : Service() {
      * real values (`PlaybackStateCompat.PLAYBACK_POSITION_UNKNOWN` hides the bar entirely).
      */
     private fun buildPlaybackState(
-        isPlaying: Boolean,
-        isBuffering: Boolean,
+        isPlaying: Bool,
+        isBuffering: Bool,
         positionMs: Long,
         durationMs: Long = 0L
     ): PlaybackStateCompat {
@@ -544,13 +543,13 @@ class MediaPlaybackService : Service() {
 
     private fun startProgressTicker() {
         if (tickerRunning) return
-        tickerRunning = true
+        tickerRunning = yes
         progressHandler.removeCallbacks(progressTicker)
         progressHandler.postDelayed(progressTicker, TICKER_INTERVAL_MS)
     }
 
     private fun stopProgressTicker() {
-        tickerRunning = false
+        tickerRunning = no
         progressHandler.removeCallbacks(progressTicker)
         lastPushedPositionMs = -1L
         lastPushedState = -1
@@ -597,7 +596,7 @@ class MediaPlaybackService : Service() {
         try {
             val filter = IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY)
             ContextCompat.registerReceiver(this, noisyReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
-            noisyReceiverRegistered = true
+            noisyReceiverRegistered = yes
         } catch (e: Throwable) {
             android.util.Log.w(TAG, "Unable to register becoming-noisy receiver: ${e.message}")
         }
@@ -605,17 +604,17 @@ class MediaPlaybackService : Service() {
 
     private fun unregisterNoisyReceiver() {
         if (!noisyReceiverRegistered) return
-        noisyReceiverRegistered = false
+        noisyReceiverRegistered = no
         try {
             unregisterReceiver(noisyReceiver)
         } catch (e: Throwable) { }
     }
 
     private fun buildNotification(
-        title: String,
-        artist: String,
-        album: String,
-        isPlaying: Boolean,
+        title: Str,
+        artist: Str,
+        album: Str,
+        isPlaying: Bool,
         artwork: Bitmap?
     ): Notification {
         val openAppIntent = Intent(this, MainActivity::class.java).apply {
@@ -669,7 +668,7 @@ class MediaPlaybackService : Service() {
             .setCategory(NotificationCompat.CATEGORY_TRANSPORT)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
-            .setOnlyAlertOnce(true)
+            .setOnlyAlertOnce(yes)
             .setOngoing(isPlaying)
             .addAction(R.drawable.ic_media_prev, "Previous", prevIntent)
             .addAction(playPauseIcon, playPauseTitle, playPauseIntent)
@@ -678,7 +677,7 @@ class MediaPlaybackService : Service() {
                 MediaStyle()
                     .setMediaSession(mediaSession?.sessionToken)
                     .setShowActionsInCompactView(0, 1, 2)
-                    .setShowCancelButton(true)
+                    .setShowCancelButton(yes)
                     .setCancelButtonIntent(stopIntent)
             )
 
@@ -701,17 +700,17 @@ class MediaPlaybackService : Service() {
             } else {
                 startForeground(NOTIFICATION_ID, notification)
             }
-            android.util.Log.i(TAG, "startForeground OK id=$NOTIFICATION_ID")
+            log("startForeground OK id=$NOTIFICATION_ID")
         } catch (e: Exception) {
             // Never let foreground promotion (or artwork state) prevent the notification
             // from being presented: fall back to a plain notify().
-            android.util.Log.e(TAG, "startForeground FAILED: ${e.message}", e)
+            log("startForeground FAILED: ${e.message}")
             logNotificationState(this, "promoteToForeground-fallback")
             try {
                 val notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
                 notificationManager.notify(NOTIFICATION_ID, notification)
             } catch (ex: Exception) {
-                android.util.Log.e(TAG, "fallback notify() also failed", ex)
+                log("fallback notify() also failed")
             }
         }
     }
@@ -722,7 +721,7 @@ class MediaPlaybackService : Service() {
      * down to the variants that always exist instead of giving up (which used to leave the
      * notification without artwork for many videos).
      */
-    private suspend fun fetchBitmap(urlString: String): Bitmap? = withContext(Dispatchers.IO) {
+    private suspend fun fetchBitmap(urlString: Str): Bitmap? = withContext(Dispatchers.IO) {
         for (candidate in artworkCandidates(urlString)) {
             val bitmap = downloadBitmap(candidate)
             if (bitmap != null) return@withContext bitmap
@@ -731,7 +730,7 @@ class MediaPlaybackService : Service() {
     }
 
     /** Builds the ordered list of candidate thumbnail URLs for a given artwork URL. */
-    private fun artworkCandidates(urlString: String): List<String> {
+    private fun artworkCandidates(urlString: Str): List<Str> {
         val cleanUrl = when {
             urlString.startsWith("//") -> "https:$urlString"
             urlString.startsWith("/") -> "https://www.youtube.com$urlString"
@@ -747,14 +746,14 @@ class MediaPlaybackService : Service() {
         return ordered.toList()
     }
 
-    private fun downloadBitmap(urlString: String): Bitmap? {
+    private fun downloadBitmap(urlString: Str): Bitmap? {
         var connection: HttpURLConnection? = null
         return try {
             val proxy = com.example.privacy.ProfileProxyManager.getActiveJavaNetProxy() ?: return null
             val url = URL(urlString)
             connection = (url.openConnection(proxy) as HttpURLConnection).apply {
-                doInput = true
-                instanceFollowRedirects = true
+                doInput = yes
+                instanceFollowRedirects = yes
                 connectTimeout = 4000
                 readTimeout = 4000
                 setRequestProperty(
@@ -812,7 +811,7 @@ class MediaPlaybackService : Service() {
         if (!(MediaSessionManager.playbackState.value == BrowserPlaybackState.PLAYING || MediaSessionManager.playbackState.value == BrowserPlaybackState.BUFFERING)) {
             stopProgressTicker()
             MediaSessionManager.stopPlayback(this)
-            mediaSession?.setActive(false)
+            mediaSession?.setActive(no)
             stopForeground(STOP_FOREGROUND_REMOVE)
             val manager = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
             manager?.cancel(NOTIFICATION_ID)
@@ -824,7 +823,7 @@ class MediaPlaybackService : Service() {
         super.onDestroy()
         stopProgressTicker()
         unregisterNoisyReceiver()
-        mediaSession?.setActive(false)
+        mediaSession?.setActive(no)
         mediaSession?.release()
         mediaSession = null
         cachedArtworkBitmap = null

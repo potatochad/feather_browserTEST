@@ -27,24 +27,29 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.browser.UrlUtils
 import com.example.data.model.Bookmark
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.*
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BookmarksScreen(
     bookmarks: List<Bookmark>,
-    profileName: String,
-    onNavigate: (String) -> Unit,
+    profileName: Str,
+    onNavigate: (Str) -> Unit,
     onDeleteBookmark: (Bookmark) -> Unit,
     onUpdateBookmark: ((Bookmark) -> Unit)? = null,
-    onExportBookmarks: () -> String = { "" },
-    onImportBookmarks: (String) -> Unit = {},
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier
+    onExportBookmarks: () -> Str = { "" },
+    onImportBookmarks: (Str) -> Unit = {},
+    onDismiss: Do,
+    modifier: Mod = Mod
 ) {
     val context = LocalContext.current
-    var searchQuery by remember { mutableStateOf("") }
-    var selectedFolder by remember { mutableStateOf("All") }
-    var bookmarkToEdit by remember { mutableStateOf<Bookmark?>(null) }
+    var searchQuery by r("")
+    var selectedFolder by r("All")
+    var bookmarkToEdit by r<Bookmark?>(null)
 
     val availableFolders = remember(bookmarks) {
         val distinct = bookmarks
@@ -112,28 +117,25 @@ fun BookmarksScreen(
             Surface(
                 color = MaterialTheme.colorScheme.surface.copy(alpha = 0.95f),
                 tonalElevation = 4.dp,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Mod.maxW()
             ) {
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
+                    Mod.maxW()
                         .windowInsetsPadding(WindowInsets.statusBars)
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 8.dp, vertical = 8.dp)
+                        modifier = Mod.maxW().space(8)
                     ) {
                         IconButton(onClick = onDismiss) {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Back to Browser",
-                                tint = MaterialTheme.colorScheme.onSurface
+                                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                         }
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Column(modifier = Modifier.weight(1f)) {
+                        move(6)
+                        
+                        Column(Mod.weight(1f)) {
                             Text(
                                 text = "Bookmarks",
                                 fontSize = 20.sp,
@@ -151,12 +153,11 @@ fun BookmarksScreen(
                             onClick = {
                                 importLauncher.launch(arrayOf("text/html", "application/json", "text/plain", "*/*"))
                             },
-                            modifier = Modifier.testTag("import_bookmarks_button")
+                            modifier = Mod.testTag("import_bookmarks_button")
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.FileDownload,
-                                contentDescription = "Import Bookmarks",
-                                tint = MaterialTheme.colorScheme.primary
+                                icon = Icons.Outlined.FileDownload,
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
 
@@ -165,12 +166,11 @@ fun BookmarksScreen(
                                 val safeProfile = profileName.lowercase().replace(Regex("[^a-z0-9_]"), "_")
                                 exportLauncher.launch("feather_bookmarks_${safeProfile}.html")
                             },
-                            modifier = Modifier.testTag("export_bookmarks_button")
+                            modifier = Mod.testTag("export_bookmarks_button")
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.FileUpload,
-                                contentDescription = "Export Bookmarks",
-                                tint = MaterialTheme.colorScheme.primary
+                                icon = Icons.Outlined.FileUpload,
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
                     }
@@ -182,27 +182,23 @@ fun BookmarksScreen(
                         placeholder = { Text("Search bookmarks or folders...", fontSize = 13.sp) },
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.Default.Search,
-                                contentDescription = "Search",
-                                modifier = Modifier.size(18.dp)
+                                icon = Icons.Default.Search,
+                                size = 18
                             )
                         },
                         trailingIcon = {
                             if (searchQuery.isNotEmpty()) {
                                 IconButton(onClick = { searchQuery = "" }) {
                                     Icon(
-                                        imageVector = Icons.Default.Close,
-                                        contentDescription = "Clear",
-                                        modifier = Modifier.size(16.dp)
+                                        icon = Icons.Default.Close,
+                                        size = 16
                                     )
                                 }
                             }
                         },
-                        singleLine = true,
+                        singleLine = yes,
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 6.dp)
+                        modifier = Mod.maxW().space(16, 6)
                             .testTag("search_bookmarks_input")
                     )
 
@@ -211,7 +207,7 @@ fun BookmarksScreen(
                         LazyRow(
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Mod.maxW()
                         ) {
                             items(availableFolders, key = { it }) { folder ->
                                 val isSelected = selectedFolder.equals(folder, ignoreCase = true)
@@ -222,9 +218,8 @@ fun BookmarksScreen(
                                     leadingIcon = if (folder != "All") {
                                         {
                                             Icon(
-                                                imageVector = Icons.Outlined.Folder,
-                                                contentDescription = null,
-                                                modifier = Modifier.size(15.dp)
+                                                icon = Icons.Outlined.Folder,
+                                                size = 15
                                             )
                                         }
                                     } else null,
@@ -251,19 +246,18 @@ fun BookmarksScreen(
     ) { innerPadding ->
         if (filteredBookmarks.isEmpty()) {
             Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
+                Mod.maxS()
+                    .space(innerPadding),
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(
-                        imageVector = Icons.Outlined.BookmarkBorder,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
-                        modifier = Modifier.size(56.dp)
+                        icon = Icons.Outlined.BookmarkBorder,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                        size = 56
                     )
-                    Spacer(modifier = Modifier.height(12.dp))
+                    move(12)
+                    
                     Text(
                         text = if (searchQuery.isBlank() && selectedFolder == "All") {
                             "No bookmarks in this profile yet"
@@ -284,7 +278,7 @@ fun BookmarksScreen(
                     bottom = innerPadding.calculateBottomPadding() + 24.dp
                 ),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxSize()
+                modifier = Mod.maxS()
             ) {
                 items(filteredBookmarks, key = { it.id }) { bm ->
                     val folderLabel = bm.folderName.trim().ifBlank { "Mobile Bookmarks" }
@@ -295,36 +289,32 @@ fun BookmarksScreen(
                             1.dp,
                             MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f)
                         ),
-                        modifier = Modifier
-                            .fillMaxWidth()
+                        modifier = Mod
+                            .maxW()
                             .clip(RoundedCornerShape(14.dp))
                             .clickable { onNavigate(bm.url) }
                             .testTag("bookmark_item_${bm.id}")
                     ) {
                         Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 14.dp, vertical = 12.dp),
+                            Mod.maxW().space(14, 12),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Box(
-                                modifier = Modifier
-                                    .size(38.dp)
+                                Mod.s(38)
                                     .clip(RoundedCornerShape(10.dp))
                                     .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Public,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(20.dp)
+                                    icon = Icons.Default.Public,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    size = 20
                                 )
                             }
 
-                            Spacer(modifier = Modifier.width(12.dp))
-
-                            Column(modifier = Modifier.weight(1f)) {
+                            move(12)
+                            
+                            Column(Mod.weight(1f)) {
                                 Text(
                                     text = bm.title,
                                     fontSize = 14.sp,
@@ -333,7 +323,8 @@ fun BookmarksScreen(
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
-                                Spacer(modifier = Modifier.height(2.dp))
+                                move(2)
+                                
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     if (!folderLabel.equals("Mobile Bookmarks", ignoreCase = true)) {
                                         Surface(
@@ -346,10 +337,11 @@ fun BookmarksScreen(
                                                 fontWeight = FontWeight.SemiBold,
                                                 color = MaterialTheme.colorScheme.primary,
                                                 maxLines = 1,
-                                                modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                                                modifier = Mod.space(horizo5.dp, vertical = 1.dp)
                                             )
                                         }
-                                        Spacer(modifier = Modifier.width(6.dp))
+                                        move(6)
+                                        
                                     }
                                     Text(
                                         text = bm.url,

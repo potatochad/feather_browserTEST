@@ -11,7 +11,7 @@ import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.ui.*
 import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.*
-
+import com.lazy.kotlin.utils.string.*
 
 /**
  * Per-Profile Network Routing & Proxy Manager.
@@ -24,14 +24,14 @@ import com.lazy.kotlin.*
 object ProfileProxyManager {
 
     data class ParsedProxy(
-        val scheme: String, // "http", "https", or "socks5"
-        val host: String,
+        val scheme: Str, // "http", "https", or "socks5"
+        val host: Str,
         val port: Int
     ) {
-        fun toWebKitRule(): String = "$scheme://$host:$port"
+        fun toWebKitRule() = "$scheme://$host:$port"
 
         fun toJavaNetProxy(): Proxy {
-            val type = if (scheme.startsWith("socks", ignoreCase = true)) {
+            val type = if (scheme.startsWith("socks", ignoreCase = yes)) {
                 Proxy.Type.SOCKS
             } else {
                 Proxy.Type.HTTP
@@ -43,23 +43,15 @@ object ProfileProxyManager {
     private val directExecutor = Executor { runnable -> runnable.run() }
 
     @Volatile
-    private var activeProxyRule: String = ""
+    private var activeProxyRule = ""
 
-    fun isWebViewProxySupported(): Boolean = try {
+    fun isWebViewProxySupported(): Bool = try {
         WebViewFeature.isFeatureSupported(WebViewFeature.PROXY_OVERRIDE)
     } catch (_: Throwable) {
-        false
+        no
     }
 
-    /**
-     * Parses a user-entered proxy string such as:
-     * - `socks5://127.0.0.1:9050`
-     * - `http://10.0.0.2:8080`
-     * - `127.0.0.1:8118` (defaults to `http`)
-     *
-     * Returns `null` if [raw] is blank or invalid.
-     */
-    fun parseProxyUrl(raw: String?): ParsedProxy? {
+    fun parseProxyUrl(raw: Str?): ParsedProxy? {
         val trimmed = raw?.trim().orEmpty()
         if (trimmed.isBlank()) return null
 
@@ -78,7 +70,7 @@ object ProfileProxyManager {
         }
     }
 
-    fun isValidOrBlank(raw: String?): Boolean {
+    fun isValidOrBlank(raw: Str?): Bool {
         val trimmed = raw?.trim().orEmpty()
         return trimmed.isBlank() || parseProxyUrl(trimmed) != null
     }
@@ -88,7 +80,7 @@ object ProfileProxyManager {
      * When a proxy is configured, local loopback addresses bypass the proxy only if explicitly
      * non-proxied, while DNS hostname resolution is routed through the proxy (preventing DNS leaks).
      */
-    fun applyProfileProxy(proxyUrl: String?, onComplete: (() -> Unit)? = null) {
+    fun applyProfileProxy(proxyUrl: Str?, onComplete: (() -> Unit)? = null) {
         val parsed = parseProxyUrl(proxyUrl)
         val desiredRule = parsed?.toWebKitRule().orEmpty()
 
@@ -122,7 +114,7 @@ object ProfileProxyManager {
                 }
             }
         } catch (t: Throwable) {
-            android.util.Log.w("FeatherProxy", "Failed to apply proxy rule '$desiredRule'", t)
+            log("Failed to apply proxy rule '$desiredRule'")
             onComplete?.invoke()
         }
     }
@@ -140,5 +132,5 @@ object ProfileProxyManager {
         }
     }
 
-    fun getActiveProxyRule(): String = activeProxyRule
+    fun getActiveProxyRule() = activeProxyRule
 }

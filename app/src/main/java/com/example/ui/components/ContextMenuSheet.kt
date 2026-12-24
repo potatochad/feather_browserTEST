@@ -61,45 +61,43 @@ fun ContextMenuSheet(
         modifier = modifier.testTag("context_menu_sheet")
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 8.dp)
+            Mod
+                .maxW()
+                .space(20, 8)
                 .verticalScroll(scrollState)
         ) {
             // Header card with title & destination URL preview
             Surface(
                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                 shape = RoundedCornerShape(16.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 12.dp)
+                modifier = Mod
+                    .maxW()
+                    .space(bottom = 12)
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(14.dp)
+                    modifier = Mod.space(14)
                 ) {
                     Box(
-                        modifier = Modifier
-                            .size(44.dp)
+                        Mod.s(44)
                             .clip(CircleShape)
                             .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            imageVector = when {
+                            icon = when {
                                 data.type == ContextMenuType.IMAGE -> Icons.Outlined.Image
                                 data.type == ContextMenuType.IMAGE_LINK -> Icons.Outlined.AddPhotoAlternate
                                 else -> Icons.Outlined.Link
                             },
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(24.dp)
+                            color = MaterialTheme.colorScheme.primary,
+                            size = 24,
                         )
                     }
 
-                    Spacer(modifier = Modifier.width(14.dp))
-
-                    Column(modifier = Modifier.weight(1f)) {
+                    move(14)
+                    
+                    Column(Mod.weight(1f)) {
                         val headerTitle = when {
                             !data.title.isNullOrBlank() -> data.title
                             domain.isNotBlank() -> domain
@@ -112,7 +110,8 @@ fun ContextMenuSheet(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
-                        Spacer(modifier = Modifier.height(2.dp))
+                        move(2)
+                        
                         Text(
                             text = displayUrl,
                             style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
@@ -213,7 +212,7 @@ fun ContextMenuSheet(
             if (hasImage) {
                 if (hasLink) {
                     HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 8.dp),
+                        modifier = Mod.space(8),
                         color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
                     )
                 }
@@ -223,7 +222,7 @@ fun ContextMenuSheet(
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(vertical = 6.dp, horizontal = 4.dp)
+                    modifier = Mod.space(6, 4)
                 )
 
                 ContextMenuActionItem(
@@ -267,7 +266,7 @@ fun ContextMenuSheet(
                 )
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            move(24)
         }
     }
 }
@@ -275,26 +274,26 @@ fun ContextMenuSheet(
 @Composable
 private fun ContextMenuActionItem(
     icon: ImageVector,
-    title: String,
-    testTag: String,
-    onClick: () -> Unit
+    title: Str,
+    testTag: Str,
+    onClick: Do
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
+        modifier = Mod
+            .maxW()
             .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onClick)
-            .padding(horizontal = 8.dp, vertical = 13.dp)
+            .space(8, 13)
             .testTag(testTag)
     ) {
         Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(22.dp)
+            icon = icon,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Mod.s(22)
         )
-        Spacer(modifier = Modifier.width(16.dp))
+        move(16)
+        
         Text(
             text = title,
             style = MaterialTheme.typography.bodyMedium,

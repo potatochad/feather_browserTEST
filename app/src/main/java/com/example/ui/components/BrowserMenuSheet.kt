@@ -18,39 +18,42 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.*
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BrowserMenuSheet(
-    isDesktopMode: Boolean,
-    isBookmarked: Boolean,
-    isPrivateMode: Boolean,
-    hasActiveUrl: Boolean,
-    canReopenClosedTab: Boolean = false,
-    onNewTab: () -> Unit,
-    onNewPrivateTab: () -> Unit,
+    isDesktopMode: Bool,
+    isBookmarked: Bool,
+    isPrivateMode: Bool,
+    hasActiveUrl: Bool,
+    canReopenClosedTab: Bool = no,
+    onNewTab: Do,
+    onNewPrivateTab: Do,
     onReopenClosedTab: (() -> Unit)? = null,
-    onOpenProfiles: () -> Unit,
-    onToggleBookmark: () -> Unit,
-    onOpenBookmarks: () -> Unit,
-    onOpenHistory: () -> Unit,
-    onOpenDownloads: () -> Unit,
-    onStartFindInPage: () -> Unit,
-    onToggleDesktopMode: () -> Unit,
+    onOpenProfiles: Do,
+    onToggleBookmark: Do,
+    onOpenBookmarks: Do,
+    onOpenHistory: Do,
+    onOpenDownloads: Do,
+    onStartFindInPage: Do,
+    onToggleDesktopMode: Do,
     onSharePage: (() -> Unit)? = null,
-    onShowQrCode: (() -> Unit)? = null,
-    onPrintPage: (() -> Unit)? = null,
     onSaveOfflinePage: (() -> Unit)? = null,
     onAddToHomeScreen: (() -> Unit)? = null,
     pageTextZoom: Int = 100,
     onPageTextZoomChange: ((Int) -> Unit)? = null,
-    onOpenPrivacyShield: () -> Unit,
-    onOpenClearData: () -> Unit,
-    onOpenSettings: () -> Unit,
-    onExitBrowser: () -> Unit,
-    onDismiss: () -> Unit,
+    onOpenPrivacyShield: Do,
+    onOpenClearData: Do,
+    onOpenSettings: Do,
+    onExitBrowser: Do,
+    onDismiss: Do,
     onOpenReaderMode: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
+    modifier: Mod = Mod
 ) {
     val modalBottomSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scrollState = rememberScrollState()
@@ -62,16 +65,16 @@ fun BrowserMenuSheet(
         modifier = modifier
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
+            modifier = Mod
+                .maxW()
                 .verticalScroll(scrollState)
-                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .space(16, 8)
         ) {
             // Quick Top Action Row (New Tab, New Private Tab, Bookmark, Desktop Site)
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 12.dp),
+                modifier = Mod
+                    .maxW()
+                    .space(bottom = 12),
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
                 QuickMenuActionButton(
@@ -119,25 +122,25 @@ fun BrowserMenuSheet(
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 4.dp)
+                    modifier = Mod
+                        .maxW()
+                        .space(y = 4)
                 ) {
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                        Mod
+                            .maxW()
+                            .space(12, 6),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
-                                imageVector = Icons.Default.FormatSize,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(18.dp)
+                                icon = Icons.Default.FormatSize,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                size = 18
                             )
-                            Spacer(modifier = Modifier.width(10.dp))
+                            move(10)
+                            
                             Text(
                                 text = "Text Size",
                                 fontSize = 14.sp,
@@ -191,7 +194,7 @@ fun BrowserMenuSheet(
             }
 
             HorizontalDivider(
-                modifier = Modifier.padding(vertical = 4.dp),
+                modifier = Mod.space(y = 4),
                 color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
             )
 
@@ -204,7 +207,7 @@ fun BrowserMenuSheet(
                         onDismiss()
                         onReopenClosedTab()
                     },
-                    modifier = Modifier.testTag("menu_reopen_closed_tab")
+                    modifier = Mod.testTag("menu_reopen_closed_tab")
                 )
             }
 
@@ -257,7 +260,7 @@ fun BrowserMenuSheet(
 
             if (hasActiveUrl) {
                 HorizontalDivider(
-                    modifier = Modifier.padding(vertical = 4.dp),
+                    modifier = Mod.space(y = 4),
                     color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
                 )
 
@@ -290,31 +293,7 @@ fun BrowserMenuSheet(
                             onDismiss()
                             onSharePage()
                         },
-                        modifier = Modifier.testTag("menu_share_page")
-                    )
-                }
-
-                if (onShowQrCode != null) {
-                    MenuItemRow(
-                        icon = Icons.Outlined.QrCode2,
-                        title = "QR Code for Page",
-                        onClick = {
-                            onDismiss()
-                            onShowQrCode()
-                        },
-                        modifier = Modifier.testTag("menu_qr_code")
-                    )
-                }
-
-                if (onPrintPage != null) {
-                    MenuItemRow(
-                        icon = Icons.Outlined.Print,
-                        title = "Print / Save as PDF",
-                        onClick = {
-                            onDismiss()
-                            onPrintPage()
-                        },
-                        modifier = Modifier.testTag("menu_print_pdf")
+                        modifier = Mod.testTag("menu_share_page")
                     )
                 }
 
@@ -367,7 +346,7 @@ fun BrowserMenuSheet(
             )
 
             HorizontalDivider(
-                modifier = Modifier.padding(vertical = 4.dp),
+                modifier = Mod.space(y = 4),
                 color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
             )
 
@@ -381,7 +360,7 @@ fun BrowserMenuSheet(
                 }
             )
 
-            Spacer(modifier = Modifier.height(20.dp))
+            move(20)
         }
     }
 }
@@ -389,28 +368,28 @@ fun BrowserMenuSheet(
 @Composable
 fun QuickMenuActionButton(
     icon: ImageVector,
-    label: String,
+    label: Str,
     tint: Color = MaterialTheme.colorScheme.onSurface,
-    onClick: () -> Unit
+    onClick: Do
 ) {
     Surface(
         shape = RoundedCornerShape(12.dp),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-        modifier = Modifier
+        modifier = Mod
             .clickable { onClick() }
-            .padding(2.dp)
+            .space(2)
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
         ) {
             Icon(
-                imageVector = icon,
-                contentDescription = label,
-                tint = tint,
-                modifier = Modifier.size(22.dp)
+                icon = icon,
+                color = tint,
+                size = 22,
             )
-            Spacer(modifier = Modifier.height(4.dp))
+            move(4)
+            
             Text(
                 text = label,
                 fontSize = 11.sp,
@@ -424,29 +403,28 @@ fun QuickMenuActionButton(
 @Composable
 fun MenuItemRow(
     icon: ImageVector,
-    title: String,
+    title: Str,
     tint: Color = MaterialTheme.colorScheme.onSurface,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    onClick: Do,
+    modifier: Mod = Mod
 ) {
     Surface(
         color = Color.Transparent,
         modifier = modifier
-            .fillMaxWidth()
+            .maxW()
             .clickable { onClick() }
-            .padding(vertical = 10.dp, horizontal = 8.dp)
+            .space(10, 8)
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Mod.maxW()
         ) {
             Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = tint,
-                modifier = Modifier.size(22.dp)
+                icon = icon,
+                color = tint,
+                size = 22
             )
-            Spacer(modifier = Modifier.width(16.dp))
+            move(16)
             Text(
                 text = title,
                 fontSize = 14.sp,

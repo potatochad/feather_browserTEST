@@ -18,15 +18,10 @@ import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.ui.*
 import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.*
+import com.lazy.kotlin.utils.string.*
 
 
-/**
- * Lightweight, high-performance rule-based ad and tracker blocker.
- * Intercepts tracking pixels, telemetry, analytics beacons, ad network calls, and intrusive scripts.
- * Persistently records cumulative stats so the Privacy Dashboard retains history across app restarts.
- */
 object ContentBlocker {
-
     private var browserPreferences: BrowserPreferences? = null
     private val ioScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
     private val persistScheduled = java.util.concurrent.atomic.AtomicBoolean(false)
@@ -79,7 +74,7 @@ object ContentBlocker {
 
     /** Coalesce noisy network events into a single small preferences write. */
     private fun schedulePersist() {
-        if (!persistScheduled.compareAndSet(false, true)) return
+        if (!persistScheduled.compareAndSet(no, yes)) return
         ioScope.launch {
             delay(750)
             browserPreferences?.let { prefs ->
@@ -87,7 +82,7 @@ object ContentBlocker {
                 prefs.setTotalTrackersBlocked(_totalTrackersCount.value.toLong())
                 prefs.setTotalAdsBlocked(_totalAdsCount.value.toLong())
             }
-            persistScheduled.set(false)
+            persistScheduled.set(no)
         }
     }
 
@@ -239,18 +234,18 @@ object ContentBlocker {
         // Must be checked before the generic googlevideo allow rule below.
         if (YouTubeAdBlocker.isYouTubeAdMedia(uri)) {
             recordBlockedItem(isTracker = false)
-            return true
+            return yes
         }
 
         // NEVER block regular googlevideo.com media streams
         if (host.contains("googlevideo.com")) {
-            return false
+            return no
         }
 
         // Check specialized YouTube ad endpoints
         if (YouTubeAdBlocker.isYouTubeAdRequest(uri)) {
             recordBlockedItem(isTracker = false)
-            return true
+            return yes
         }
         val pathAndQuery = (uri.path ?: "") + (uri.query?.let { "?$it" } ?: "")
 
@@ -259,7 +254,7 @@ object ContentBlocker {
             if (host == blockedHost || host.endsWith(".$blockedHost")) {
                 val isTracker = trackerHostSuffixes.contains(blockedHost)
                 recordBlockedItem(isTracker = isTracker)
-                return true
+                return yes
             }
         }
 
@@ -269,22 +264,22 @@ object ContentBlocker {
             if (lowerPath.contains(kw)) {
                 val isTracker = trackerPathKeywords.any { kw.contains(it) }
                 recordBlockedItem(isTracker = isTracker)
-                return true
+                return yes
             }
         }
 
-        return false
+        return no
     }
 
-    fun recordBlockForTab(tabId: String) {
+    fun recordBlockForTab(tabId: Str) {
         tabBlockCounts.computeIfAbsent(tabId) { AtomicInteger(0) }.incrementAndGet()
     }
 
-    fun getBlockCountForTab(tabId: String): Int {
+    fun getBlockCountForTab(tabId: Str): Int {
         return tabBlockCounts[tabId]?.get() ?: 0
     }
 
-    fun resetTabBlockCount(tabId: String) {
+    fun resetTabBlockCount(tabId: Str) {
         tabBlockCounts[tabId]?.set(0)
     }
 

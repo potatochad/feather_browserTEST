@@ -31,7 +31,7 @@ object YouTubeAdBlocker {
         // In particular /youtubei/v1/get_watch and /youtubei/v1/player are REQUIRED:
         // their JSON response is pruned in-JS instead of being blocked here.
         if (path.hasAny("/watch", "/embed", ".js", "/s/player/")) return no
-        }
+        
 
         // Match Google / YouTube dedicated ad and tracking endpoints
         if (host.hasAny("youtube.com", "youtube-nocookie.com")) {

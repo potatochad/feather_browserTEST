@@ -57,42 +57,48 @@ import com.example.data.model.BrowserProfile
 import com.example.data.model.HistoryItem
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.*
+
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddressBar(
     activeTab: ActiveTabState?,
     currentProfile: BrowserProfile?,
-    isPrivateMode: Boolean,
+    isPrivateMode: Bool,
     tabCount: Int,
-    isBookmarked: Boolean,
+    isBookmarked: Bool,
     searchEngine: SearchEngine = SearchEngine.GOOGLE,
-    isEditingExternally: Boolean? = null,
+    isEditingExternally: Bool? = null,
     onNavigate: (String) -> Unit,
-    onReload: () -> Unit,
-    onStop: () -> Unit,
-    onToggleBookmark: () -> Unit,
-    onOpenTabs: () -> Unit,
-    onOpenProfiles: () -> Unit,
-    onOpenPrivacyShield: () -> Unit,
-    onOpenMenu: () -> Unit,
-    onEditingChanged: ((Boolean) -> Unit)? = null,
-    isBottomPosition: Boolean = false,
+    onReload: Do,
+    onStop: Do,
+    onToggleBookmark: Do,
+    onOpenTabs: Do,
+    onOpenProfiles: Do,
+    onOpenPrivacyShield: Do,
+    onOpenMenu: Do,
+    onEditingChanged: ((Bool) -> Unit)? = null,
+    isBottomPosition: Bool = false,
     onOpenReaderMode: (() -> Unit)? = null,
     onGoHome: (() -> Unit)? = null,
-    onSwipeTab: ((Boolean) -> Unit)? = null,
-    stripTrackingParams: Boolean = true,
+    onSwipeTab: ((Bool) -> Unit)? = null,
+    stripTrackingParams: Bool = true,
     localBookmarks: List<Bookmark> = emptyList(),
     localHistory: List<HistoryItem> = emptyList(),
-    modifier: Modifier = Modifier
+    modifier: Mod = Mod
 ) {
     val context = LocalContext.current
-    var isEditing by remember { mutableStateOf(false) }
+    var isEditing by r(false)
     var inputText by remember(activeTab?.url) { mutableStateOf(TextFieldValue(activeTab?.url ?: "")) }
-    var suggestions by remember { mutableStateOf<List<String>>(emptyList()) }
-    var isLoadingSuggestions by remember { mutableStateOf(false) }
-    var clipboardCandidate by remember { mutableStateOf<String?>(null) }
-    val focusRequester = remember { FocusRequester() }
+    var suggestions by r<List<Str>>(emptyList())
+    var isLoadingSuggestions by r(false)
+    var clipboardCandidate by r<Str?>(null)
+    val focusRequester = r { FocusRequester() }
     val focusManager = LocalFocusManager.current
 
     LaunchedEffect(isEditing) {
@@ -112,8 +118,8 @@ fun AddressBar(
     }
 
     LaunchedEffect(isEditingExternally) {
-        if (isEditingExternally == false && isEditing) {
-            isEditing = false
+        if (isEditingExternally == no && isEditing) {
+            isEditing = no
             suggestions = emptyList()
             focusManager.clearFocus(force = true)
             inputText = TextFieldValue(activeTab?.url ?: "")
@@ -126,7 +132,7 @@ fun AddressBar(
         val currentUrl = activeTab?.url?.trim() ?: ""
         if (!isEditing || isPrivateMode || trimmed.isBlank() || trimmed == currentUrl) {
             suggestions = emptyList()
-            isLoadingSuggestions = false
+            isLoadingSuggestions = no
             return@LaunchedEffect
         }
 
@@ -140,13 +146,13 @@ fun AddressBar(
             emptyList()
         }
         suggestions = results
-        isLoadingSuggestions = false
+        isLoadingSuggestions = no
     }
 
     // Dismiss keyboard and address bar focus on back button/gesture
     BackHandler(enabled = isEditing) {
-        isEditing = false
-        onEditingChanged?.invoke(false)
+        isEditing = no
+        onEditingChanged?.invoke(no)
         suggestions = emptyList()
         focusManager.clearFocus(force = true)
         inputText = TextFieldValue(activeTab?.url ?: "")
@@ -168,11 +174,11 @@ fun AddressBar(
     val keyboardController = LocalSoftwareKeyboardController.current
     val currentView = LocalView.current
 
-    val submitNavigation: (String) -> Unit = { queryOrUrl ->
+    val submitNavigation: (Str) -> Unit = { queryOrUrl ->
         val textToSubmit = queryOrUrl.trim()
         if (textToSubmit.isNotBlank()) {
-            isEditing = false
-            onEditingChanged?.invoke(false)
+            isEditing = no
+            onEditingChanged?.invoke(no)
             suggestions = emptyList()
             keyboardController?.hide()
             focusManager.clearFocus(force = true)
@@ -192,20 +198,15 @@ fun AddressBar(
         }
     }
 
-    Box(
-        modifier = modifier.fillMaxWidth()
-    ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
+    Box(modifier.maxW()) {
+        Column(Mod.maxW()) {
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                Mod.maxW().space(8, 6),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 // Profile Avatar / Private Badge Icon (isolated click box, unfocusable via keyboard)
                 Box(
-                    modifier = Modifier
-                        .size(36.dp)
+                    Mod.s(36)
                         .clip(CircleShape)
                         .background(profileColor.copy(alpha = 0.2f))
                         .focusProperties { canFocus = false }
@@ -217,34 +218,32 @@ fun AddressBar(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = if (isPrivateMode) Icons.Default.VpnKey else getProfileIcon(currentProfile?.iconName),
-                        contentDescription = "Switch Profile",
-                        tint = profileColor,
-                        modifier = Modifier.size(20.dp)
+                        icon = if (isPrivateMode) Icons.Default.VpnKey else getProfileIcon(currentProfile?.iconName),
+                        color = profileColor,
+                        size = 20
                     )
                 }
 
                 if (onGoHome != null) {
-                    Spacer(modifier = Modifier.width(4.dp))
+                    move(4)
                     IconButton(
                         onClick = onGoHome,
-                        modifier = Modifier
-                            .size(36.dp)
+                        modifier = Mod
+                            .s(36)
                             .focusProperties { canFocus = false }
                             .testTag("top_home_button")
                     ) {
                         val isAtHome = activeTab?.url.isNullOrBlank() || activeTab?.url == "about:blank"
                         Icon(
-                            imageVector = Icons.Default.Home,
-                            contentDescription = "Home",
-                            tint = if (isAtHome) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.size(20.dp)
+                            icon = Icons.Default.Home,
+                            color = if (isAtHome) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                            size = 20
                         )
                     }
                 }
 
-                Spacer(modifier = Modifier.width(4.dp))
-
+                move(4)
+                
                 // Address / Search Bar Input Field with depth + horizontal swipe to switch tabs
                 val swipeThresholdPx = with(LocalDensity.current) { 56.dp.toPx() }
                 Surface(
@@ -253,23 +252,21 @@ fun AddressBar(
                     border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
                     shadowElevation = 0.dp,
                     tonalElevation = 0.dp,
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(46.dp)
+                    modifier = Mod.weight(1f).h(46)
                         .then(
                             if (!isEditing && onSwipeTab != null && tabCount > 1) {
                                 Modifier.pointerInput(tabCount) {
                                     var totalDragX = 0f
-                                    var triggered = false
+                                    var triggered = no
                                     detectHorizontalDragGestures(
                                         onDragStart = {
                                             totalDragX = 0f
-                                            triggered = false
+                                            triggered = no
                                         },
                                         onHorizontalDrag = { change, dragAmount ->
                                             totalDragX += dragAmount
                                             if (!triggered && kotlin.math.abs(totalDragX) >= swipeThresholdPx) {
-                                                triggered = true
+                                                triggered = yes
                                                 change.consume()
                                                 onSwipeTab(totalDragX < 0f)
                                             }
@@ -277,67 +274,63 @@ fun AddressBar(
                                     )
                                 }
                             } else {
-                                Modifier
+                                Mod
                             }
                         )
                 ) {
                     Row(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(horizontal = 10.dp),
+                        Mod.maxS().space(x = 10),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         // Security Indicator or Privacy Shield Badge
                         if (!isEditing && (activeTab?.url?.isNotBlank() == true)) {
                             Box(
-                                modifier = Modifier
+                                Mod
                                     .clip(RoundedCornerShape(12.dp))
-                                    .focusProperties { canFocus = false }
+                                    .focusProperties { canFocus = no }
                                     .clickable { onOpenPrivacyShield() }
-                                    .padding(horizontal = 4.dp, vertical = 2.dp)
+                                    .space(4, 2)
                                     .testTag("privacy_shield_indicator"),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(
-                                        imageVector = if (activeTab.isSecure) Icons.Default.Lock else Icons.Default.LockOpen,
-                                        contentDescription = if (activeTab.isSecure) "Secure HTTPS" else "Insecure HTTP",
-                                        tint = if (activeTab.isSecure) Color(0xFF10B981) else Color(0xFFEF4444),
-                                        modifier = Modifier.size(15.dp)
+                                        icon = if (activeTab.isSecure) Icons.Default.Lock else Icons.Default.LockOpen,
+                                        color = if (activeTab.isSecure) Color(0xFF10B981) else Color(0xFFEF4444),
+                                        size = 15
                                     )
                                     if (activeTab.blockedCount > 0) {
-                                        Spacer(modifier = Modifier.width(3.dp))
+                                        move(3)
                                         Icon(
-                                            imageVector = Icons.Default.Shield,
-                                            contentDescription = "Shield Active",
-                                            tint = MaterialTheme.colorScheme.primary,
-                                            modifier = Modifier.size(13.dp)
+                                            icon = Icons.Default.Shield,
+                                            color = MaterialTheme.colorScheme.primary,
+                                            size = 13
                                         )
                                         Text(
                                             text = "${activeTab.blockedCount}",
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.primary,
-                                            modifier = Modifier.padding(start = 1.dp)
+                                            modifier = Mod.space(start = 1)
                                         )
                                     }
                                 }
                             }
-                            Spacer(modifier = Modifier.width(4.dp))
+                            move(4)
                         } else {
                             Icon(
                                 imageVector = Icons.Default.Search,
                                 contentDescription = "Search",
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                                modifier = Modifier.size(18.dp)
+                                modifier = Mod.s(18)
                             )
-                            Spacer(modifier = Modifier.width(6.dp))
+                            move(6)
                         }
 
                         BasicTextField(
                             value = inputText,
                             onValueChange = { inputText = it },
-                            singleLine = true,
+                            singleLine = yes,
                             textStyle = TextStyle(
                                 color = MaterialTheme.colorScheme.onSurface,
                                 fontSize = 14.sp
@@ -365,17 +358,16 @@ fun AddressBar(
                                 }
                                 innerTextField()
                             },
-                            modifier = Modifier
-                                .weight(1f)
+                            modifier = Mod.weight(1f)
                                 .focusRequester(focusRequester)
                                 .onKeyEvent { keyEvent ->
                                     if (keyEvent.key == Key.Enter || keyEvent.key == Key.NumPadEnter) {
                                         if (keyEvent.type == KeyEventType.KeyUp || keyEvent.nativeKeyEvent.action == android.view.KeyEvent.ACTION_UP) {
                                             submitNavigation(inputText.text)
                                         }
-                                        true
+                                        yes
                                     } else {
-                                        false
+                                        no
                                     }
                                 }
                                 .onFocusChanged { focusState ->
@@ -405,59 +397,51 @@ fun AddressBar(
                                         inputText = TextFieldValue("")
                                         suggestions = emptyList()
                                     },
-                                    modifier = Modifier
-                                        .size(28.dp)
+                                    modifier = Mod.s(28)
                                         .focusProperties { canFocus = false }
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.Clear,
-                                        contentDescription = "Clear",
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(18.dp)
+                                        icon = Icons.Default.Clear,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        size = 18
                                     )
                                 }
                             }
                             if (inputText.text.trim().isNotEmpty()) {
                                 IconButton(
                                     onClick = { submitNavigation(inputText.text) },
-                                    modifier = Modifier
-                                        .size(28.dp)
+                                    modifier = Mod.s(28)
                                         .focusProperties { canFocus = false }
                                 ) {
                                     Icon(
-                                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                        contentDescription = "Go",
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(16.dp)
+                                        icon = Icons.AutoMirrored.Filled.ArrowForward,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        size = 16
                                     )
                                 }
                             }
-                        } else if (hasValidUrl && activeTab?.isLoading == true) {
+                        } else if (hasValidUrl && activeTab?.isLoading == yes) {
                             IconButton(
                                 onClick = onStop,
-                                modifier = Modifier
-                                    .size(28.dp)
-                                    .focusProperties { canFocus = false }
+                                modifier = Mod.s(28)
+                                    .focusProperties { canFocus = no }
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Close,
-                                    contentDescription = "Stop Loading",
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(18.dp)
+                                    icon = Icons.Default.Close,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    size = 18
                                 )
                             }
                         } else if (hasValidUrl) {
                             IconButton(
                                 onClick = onReload,
-                                modifier = Modifier
-                                    .size(28.dp)
-                                    .focusProperties { canFocus = false }
+                                modifier = Mod.s(28)
+                                    .focusProperties { canFocus = no }
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Refresh,
-                                    contentDescription = "Reload Page",
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(18.dp)
+                                    icon = Icons.Default.Refresh,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    size = 18
                                 )
                             }
                         }
@@ -466,22 +450,20 @@ fun AddressBar(
 
                 val hasValidUrl = !activeTab?.url.isNullOrBlank() && activeTab?.url != "about:blank"
                 if (!isEditing) {
-                    Spacer(modifier = Modifier.width(4.dp))
-
+                    move(4)
+                    
                     // Reader Mode action icon button on web pages
                     if (hasValidUrl && onOpenReaderMode != null) {
                         IconButton(
                             onClick = onOpenReaderMode,
-                            modifier = Modifier
-                                .size(36.dp)
+                            modifier = Mod.s(36)
                                 .focusProperties { canFocus = false }
                                 .testTag("reader_mode_top_button")
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.ChromeReaderMode,
-                                contentDescription = "Reader Mode",
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(19.dp)
+                                icon = Icons.Outlined.ChromeReaderMode,
+                                color = MaterialTheme.colorScheme.primary,
+                                size = 19
                             )
                         }
                     }
@@ -490,15 +472,13 @@ fun AddressBar(
                     if (hasValidUrl) {
                         IconButton(
                             onClick = onToggleBookmark,
-                            modifier = Modifier
-                                .size(36.dp)
-                                .focusProperties { canFocus = false }
+                            modifier = Mod.s(36)
+                                .focusProperties { canFocus = no }
                         ) {
                             Icon(
-                                imageVector = if (isBookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
-                                contentDescription = if (isBookmarked) "Bookmarked" else "Bookmark this page",
-                                tint = if (isBookmarked) Color(0xFFF59E0B) else MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(20.dp)
+                                icon = if (isBookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                                color = if (isBookmarked) Color(0xFFF59E0B) else MaterialTheme.colorScheme.onSurfaceVariant,
+                                size = 20
                             )
                         }
                     }
@@ -507,7 +487,7 @@ fun AddressBar(
 
             // Smooth Linear Progress Bar on Address Bar
             val hasValidUrl = !activeTab?.url.isNullOrBlank() && activeTab?.url != "about:blank"
-            val isPageLoading = hasValidUrl && activeTab?.isLoading == true && (activeTab.progress in 1..99)
+            val isPageLoading = hasValidUrl && activeTab?.isLoading == yes && (activeTab.progress in 1..99)
             val currentProgressRatio = ((activeTab?.progress ?: 0) / 100f).coerceIn(0.08f, 1f)
             val animatedProgress by androidx.compose.animation.core.animateFloatAsState(
                 targetValue = currentProgressRatio,
@@ -518,16 +498,12 @@ fun AddressBar(
                 label = "urlLoadingProgress"
             )
 
-            // Fixed-height container (3.dp) prevents vertical layout jumping/jittering during page loads
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(3.dp)
-            ) {
+            
+            Box(Mod.maxW().h(3)) {
                 if (isPageLoading) {
                     LinearProgressIndicator(
                         progress = { animatedProgress },
-                        modifier = Modifier.fillMaxSize(),
+                        modifier = Mod.maxS(),
                         color = profileColor,
                         trackColor = profileColor.copy(alpha = 0.12f)
                     )
@@ -581,17 +557,11 @@ fun AddressBar(
                         1.dp,
                         MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
                     ),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 8.dp, vertical = 2.dp)
-                        .testTag("search_suggestions_container")
+                    modifier = Mod.maxW().space(8, 2)
                 ) {
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        // Header: Google Suggestions branding indicator
+                    Column(Mod.maxW()) {
                         Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 14.dp, vertical = 7.dp),
+                            Mod.maxW().space(14, 7),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {

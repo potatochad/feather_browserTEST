@@ -1,26 +1,14 @@
 package com.example.privacy
 
 import android.content.Context
-import android.webkit.CookieManager
-import android.webkit.WebStorage
-import android.webkit.WebView
-import androidx.webkit.Profile
-import androidx.webkit.ProfileStore
-import androidx.webkit.WebViewCompat
-import androidx.webkit.WebViewFeature
+import android.webkit.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.*
 
-/**
- * Thin, feature-gated wrapper around WebKit's multi-profile APIs.
- *
- * A named WebKit profile owns its own cookie jar, DOM storage, IndexedDB, cache,
- * geolocation and service workers. That is the only way a WebView-based browser can
- * offer real per-profile isolation; separate Room rows alone only separate history.
- *
- * On older WebView versions the methods quietly fall back to the process-wide profile,
- * preserving the previous behaviour instead of crashing.
- */
+
 object WebViewProfileManager {
-
     const val DEFAULT_PROFILE_ID = "default_personal"
     const val PRIVATE_PROFILE_ID = "private_session"
 
@@ -28,17 +16,17 @@ object WebViewProfileManager {
     private const val KEY_PENDING_DELETIONS = "pending_profile_deletions"
     private const val NAME_PREFIX = "feather_"
 
-    fun isSupported(): Boolean = try {
+    fun isSupported(): Bool = try {
         WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE)
     } catch (t: Throwable) {
         false
     }
 
-    fun isDefaultProfile(profileId: String): Boolean = profileId == DEFAULT_PROFILE_ID
+    fun isDefaultProfile(profileId: Str) = profileId == DEFAULT_PROFILE_ID
 
-    fun isPrivateProfile(profileId: String): Boolean = profileId == PRIVATE_PROFILE_ID
+    fun isPrivateProfile(profileId: Str) = profileId == PRIVATE_PROFILE_ID
 
-    fun profileNameFor(profileId: String): String {
+    fun profileNameFor(profileId: Str): Str {
         val safe = profileId
             .replace(Regex("[^A-Za-z0-9_]"), "_")
             .take(80)
@@ -68,7 +56,7 @@ object WebViewProfileManager {
      * default profile. Falls back to the process-wide CookieManager when isolation is
      * unavailable.
      */
-    fun configureCookies(webView: WebView, profileId: String, blockThirdPartyCookies: Boolean) {
+    fun configureCookies(webView: WebView, profileId: Str, blockThirdPartyCookies: Boolean) {
         try {
             // Ask the WebView which profile it actually has. If setProfile failed and the
             // WebView fell back to the default profile, this still configures the jar that
@@ -79,15 +67,15 @@ object WebViewProfileManager {
             } else {
                 CookieManager.getInstance()
             }
-            manager.setAcceptCookie(true)
+            manager.setAcceptCookie(yes)
             manager.setAcceptThirdPartyCookies(webView, !blockThirdPartyCookies)
             manager.flush()
         } catch (t: Throwable) {
-            android.util.Log.w("FeatherProfiles", "Unable to configure cookies for $profileId", t)
+            log("Unable to configure cookies for $profileId")
         }
     }
 
-    fun cookieForUrl(profileId: String, url: String): String? {
+    fun cookieForUrl(profileId: Str, url: Str): Str? {
         return try {
             cookieManagerFor(profileId).getCookie(url)
         } catch (t: Throwable) {
@@ -112,12 +100,12 @@ object WebViewProfileManager {
                 clearProfileObject(profile)
             }
         } catch (t: Throwable) {
-            android.util.Log.w("FeatherProfiles", "Unable to clear data for $profileId", t)
+            log("Unable to clear data for $profileId")
         }
     }
 
     /** Clears cookies for a single profile without touching other profiles. */
-    fun clearProfileCookies(profileId: String) {
+    fun clearProfileCookies(profileId: Str) {
         try {
             if (isDefaultProfile(profileId)) {
                 clearDefaultCookies()
@@ -129,12 +117,11 @@ object WebViewProfileManager {
             profile.cookieManager.removeAllCookies(null)
             profile.cookieManager.flush()
         } catch (t: Throwable) {
-            android.util.Log.w("FeatherProfiles", "Unable to clear cookies for $profileId", t)
+            log("Unable to clear cookies for $profileId")
         }
     }
 
-    /** Clears site storage (localStorage, IndexedDB, service workers) for a single profile. */
-    fun clearProfileSiteData(profileId: String) {
+    fun clearProfileSiteData(profileId: Str) {
         try {
             if (isDefaultProfile(profileId)) {
                 clearDefaultSiteData()
@@ -145,11 +132,10 @@ object WebViewProfileManager {
             val profile = runCatching { ProfileStore.getInstance().getProfile(name) }.getOrNull() ?: return
             profile.webStorage.deleteAllData()
         } catch (t: Throwable) {
-            android.util.Log.w("FeatherProfiles", "Unable to clear site data for $profileId", t)
+            log("Unable to clear site data for $profileId")
         }
     }
 
-    /** Clears cookies for every profile, used by "Clear browsing data (All profiles)". */
     fun clearAllCookies() {
         try {
             clearDefaultCookies()
@@ -163,11 +149,10 @@ object WebViewProfileManager {
                 }
             }
         } catch (t: Throwable) {
-            android.util.Log.w("FeatherProfiles", "Unable to clear all profile cookies", t)
+            log("Unable to clear all profile cookies")
         }
     }
 
-    /** Clears site storage (localStorage, IndexedDB, service workers, ...) for every profile. */
     fun clearAllSiteData() {
         try {
             clearDefaultSiteData()
@@ -177,22 +162,16 @@ object WebViewProfileManager {
                 runCatching { store.getProfile(name)?.webStorage?.deleteAllData() }
             }
         } catch (t: Throwable) {
-            android.util.Log.w("FeatherProfiles", "Unable to clear all profile site data", t)
+            log("Unable to clear all profile site data")
         }
     }
 
-    /** Clears cookies/site data for every profile, used by profile deletion fallbacks. */
     fun clearAllProfileData() {
         clearAllCookies()
         clearAllSiteData()
     }
 
-    /**
-     * Deletes a profile. WebKit refuses to delete a profile that is still open; in that
-     * case the cookies/storage are cleared immediately and deletion is retried at the
-     * next process start, before any WebView has opened a profile.
-     */
-    fun deleteProfile(context: Context, profileId: String) {
+    fun deleteProfile(context: Context, profileId: Str) {
         if (isDefaultProfile(profileId)) {
             clearDefaultProfileData()
             return
@@ -215,7 +194,7 @@ object WebViewProfileManager {
                 return
             }
         } catch (t: Throwable) {
-            android.util.Log.d("FeatherProfiles", "Profile $name still open; deferring deletion")
+            log("Profile $name still open; deferring deletion")
         }
         // The WebViews that used it may still be tearing down. Clear their private data
         // now and finish the deletion on the next launch.
@@ -249,7 +228,7 @@ object WebViewProfileManager {
         }
     }
 
-    private fun cookieManagerFor(profileId: String): CookieManager {
+    private fun cookieManagerFor(profileId: Str): CookieManager {
         if (isDefaultProfile(profileId) || !isSupported()) {
             return CookieManager.getInstance()
         }

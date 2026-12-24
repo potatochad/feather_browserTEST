@@ -9,6 +9,8 @@ import com.lazy.kotlin.ui.*
 import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.*
 
+
+
 /**
  * Lightweight, zero-dependency URL Tracking Parameter Sanitizer.
  *
@@ -105,7 +107,7 @@ object UrlSanitizer {
     )
 
     // Domain-specific tracking parameters (host suffix -> parameter names)
-    private val DOMAIN_SPECIFIC_PARAMS: Map<String, Set<String>> = mapOf(
+    private val DOMAIN_SPECIFIC_PARAMS: Map<Str, Set<Str>> = mapOf(
         "youtube.com" to setOf("si", "pp", "feature"),
         "youtu.be" to setOf("si", "feature"),
         "spotify.com" to setOf("si", "nd"),
@@ -133,7 +135,7 @@ object UrlSanitizer {
     )
 
     data class SanitizeResult(
-        val url: String,
+        val url: Str,
         val removedCount: Int
     )
 
@@ -145,11 +147,11 @@ object UrlSanitizer {
      * Cleans tracking query parameters from [rawUrl] when [enabled] is true.
      * Safe on both Android (with `android.net.Uri`) and pure JVM unit tests.
      */
-    fun sanitize(rawUrl: String, enabled: Boolean = true): String {
+    fun sanitize(rawUrl: Str, enabled: Bool = yes): Str {
         return sanitizeDetailed(rawUrl, enabled).url
     }
 
-    fun sanitizeDetailed(rawUrl: String, enabled: Boolean = true): SanitizeResult {
+    fun sanitizeDetailed(rawUrl: Str, enabled: Bool = yes): SanitizeResult {
         if (!enabled || rawUrl.isBlank()) return SanitizeResult(rawUrl, 0)
         val trimmed = rawUrl.trim()
         if (!trimmed.startsWith("http://", ignoreCase = true) &&
@@ -163,22 +165,22 @@ object UrlSanitizer {
 
         return try {
             val hashIndex = trimmed.indexOf('#', startIndex = qIndex + 1)
-            val basePart = trimmed.substring(0, qIndex)
+            val basePart = trimmed.fromTo(0, qIndex)
             val queryPart = if (hashIndex >= 0) {
-                trimmed.substring(qIndex + 1, hashIndex)
+                trimmed.fromTo(qIndex + 1, hashIndex)
             } else {
-                trimmed.substring(qIndex + 1)
+                trimmed.fromTo(qIndex + 1)
             }
             val fragmentPart = if (hashIndex >= 0) trimmed.substring(hashIndex) else ""
 
-            if (queryPart.isEmpty()) return SanitizeResult(rawUrl, 0)
+            if (queryPart.empty) return SanitizeResult(rawUrl, 0)
 
             val host = extractHost(basePart)
             val rawPairs = queryPart.split('&')
 
             // Check if URL is signed (e.g. AWS S3 presigned download, OAuth callback) — leave untouched
             for (pair in rawPairs) {
-                if (pair.isEmpty()) continue
+                if (pair.empty) continue
                 val eqIdx = pair.indexOf('=')
                 val rawKey = if (eqIdx >= 0) pair.substring(0, eqIdx) else pair
                 val decodedKey = decodeComponentSafe(rawKey).lowercase()
@@ -192,7 +194,7 @@ object UrlSanitizer {
             var removed = 0
 
             for (pair in rawPairs) {
-                if (pair.isEmpty()) continue
+                if (pair.empty) continue
                 val eqIdx = pair.indexOf('=')
                 val rawKey = if (eqIdx >= 0) pair.substring(0, eqIdx) else pair
                 val decodedKey = decodeComponentSafe(rawKey).lowercase()
@@ -223,15 +225,15 @@ object UrlSanitizer {
         }
     }
 
-    private fun shouldStripParam(lowerKey: String, domainParams: Set<String>): Boolean {
-        if (lowerKey.isBlank()) return false
-        if (lowerKey.startsWith("utm_")) return true
-        if (GLOBAL_TRACKING_PARAMS.contains(lowerKey)) return true
-        if (domainParams.contains(lowerKey)) return true
-        return false
+    private fun shouldStripParam(lowerKey: Str, domainParams: Set<Str>): Bool {
+        if (lowerKey.isBlank()) return no
+        if (lowerKey.startsWith("utm_")) return yes
+        if (GLOBAL_TRACKING_PARAMS.has(lowerKey)) return yes
+        if (domainParams.has(lowerKey)) return yes
+        return no
     }
 
-    private fun resolveDomainSpecificParams(host: String): Set<String> {
+    private fun resolveDomainSpecificParams(host: Str): Set<Str> {
         if (host.isBlank()) return emptySet()
         val normalized = host.lowercase().removePrefix("www.").removePrefix("m.")
         for ((domain, params) in DOMAIN_SPECIFIC_PARAMS) {
@@ -242,7 +244,7 @@ object UrlSanitizer {
         return emptySet()
     }
 
-    private fun extractHost(baseUrl: String): String {
+    private fun extractHost(baseUrl: Str): Str {
         return try {
             URI(baseUrl).host?.lowercase().orEmpty()
         } catch (_: Throwable) {
@@ -255,7 +257,7 @@ object UrlSanitizer {
         }
     }
 
-    private fun decodeComponentSafe(value: String): String {
+    private fun decodeComponentSafe(value: Str): Str {
         return try {
             URLDecoder.decode(value, "UTF-8")
         } catch (_: Throwable) {

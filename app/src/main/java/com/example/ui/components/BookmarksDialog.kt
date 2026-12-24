@@ -337,7 +337,7 @@ fun BookmarksScreen(
                                                 fontWeight = FontWeight.SemiBold,
                                                 color = MaterialTheme.colorScheme.primary,
                                                 maxLines = 1,
-                                                modifier = Mod.space(horizo5.dp, vertical = 1.dp)
+                                                modifier = Mod.space(5, 1)
                                             )
                                         }
                                         move(6)
@@ -356,28 +356,25 @@ fun BookmarksScreen(
                             if (onUpdateBookmark != null) {
                                 IconButton(
                                     onClick = { bookmarkToEdit = bm },
-                                    modifier = Modifier
-                                        .size(32.dp)
+                                    modifier = Mod.s(32)
                                         .testTag("edit_bookmark_${bm.id}")
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Outlined.Edit,
-                                        contentDescription = "Edit bookmark",
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(17.dp)
+                                        icon = Icons.Outlined.Edit,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        size = 17
                                     )
                                 }
                             }
 
                             IconButton(
                                 onClick = { onDeleteBookmark(bm) },
-                                modifier = Modifier.size(32.dp)
+                                modifier = Mod.s(32)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Outlined.Delete,
-                                    contentDescription = "Delete bookmark",
-                                    tint = MaterialTheme.colorScheme.error.copy(alpha = 0.7f),
-                                    modifier = Modifier.size(18.dp)
+                                    icon = Icons.Outlined.Delete,
+                                    color = MaterialTheme.colorScheme.error.copy(alpha = 0.7f),
+                                    size = 18
                                 )
                             }
                         }
@@ -403,9 +400,9 @@ fun BookmarksScreen(
 @Composable
 private fun EditBookmarkDialog(
     bookmark: Bookmark,
-    existingFolders: List<String>,
+    existingFolders: List<Str>,
     onSave: (Bookmark) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: Do
 ) {
     var title by remember(bookmark.id) { mutableStateOf(bookmark.title) }
     var url by remember(bookmark.id) { mutableStateOf(bookmark.url) }
@@ -453,7 +450,7 @@ private fun EditBookmarkDialog(
 
                 LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Mod.maxW()
                 ) {
                     items(suggestedFolders, key = { it }) { presetFolder ->
                         SuggestionChip(
@@ -491,22 +488,3 @@ private fun EditBookmarkDialog(
     )
 }
 
-// Backward-compatible alias
-@Composable
-fun BookmarksDialog(
-    bookmarks: List<Bookmark>,
-    profileName: String,
-    onNavigate: (String) -> Unit,
-    onDeleteBookmark: (Bookmark) -> Unit,
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    BookmarksScreen(
-        bookmarks = bookmarks,
-        profileName = profileName,
-        onNavigate = onNavigate,
-        onDeleteBookmark = onDeleteBookmark,
-        onDismiss = onDismiss,
-        modifier = modifier
-    )
-}

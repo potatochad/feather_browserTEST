@@ -1,76 +1,73 @@
 package com.example.privacy
 
 import android.net.Uri
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.*
 
-/**
- * Specialized YouTube Ad Blocker that strips YouTube video prerolls, midrolls,
- * banner promos, and promoted video items, and dynamically fast-forwards/skips
- * unskippable ads using techniques aligned with Brave Browser & uBlock Origin.
- */
+
 object YouTubeAdBlocker {
-
-    fun isYouTube(url: String?): Boolean {
-        if (url.isNullOrBlank()) return false
+    fun isYouTube(url: Str?): Bool {
+        if (url.isNullOrBlank()) return no
         val lower = url.lowercase()
-        return lower.contains("youtube.com") || lower.contains("youtube-nocookie.com") ||
-            lower.contains("youtu.be")
+        return lower.hasAny("youtube.com", "youtube-nocookie.com", "youtu.be")
     }
 
-    fun isYouTubeAdRequest(uri: Uri): Boolean {
-        val host = uri.host?.lowercase() ?: return false
+    fun isYouTubeAdRequest(uri: Uri): Bool {
+        val host = uri.host?.lowercase() ?: return no
 
         // CRITICAL: NEVER block googlevideo.com in general! It carries the actual video
         // stream media chunks. Blocking regular googlevideo requests breaks playback and
         // triggers infinite buffering or playback errors. Ad-only media streams are
         // handled separately by isYouTubeAdMedia() before the caller reaches the generic
         // "never block googlevideo" guard.
-        if (host.contains("googlevideo.com")) {
-            return false
+        if (host.has("googlevideo.com")) {
+            return no
         }
 
         val path = uri.path?.lowercase() ?: ""
         // Never block core watch, embed, or player javascript endpoints.
         // In particular /youtubei/v1/get_watch and /youtubei/v1/player are REQUIRED:
         // their JSON response is pruned in-JS instead of being blocked here.
-        if (path.contains("/watch") || path.contains("/embed") || path.endsWith(".js") || path.contains("/s/player/")) {
-            return false
+        if (path.hasAny("/watch", "/embed", ".js", "/s/player/")) return no
         }
 
         // Match Google / YouTube dedicated ad and tracking endpoints
-        if (host.contains("youtube.com") || host.contains("youtube-nocookie.com")) {
-            if (path.contains("/pagead/") ||
-                path.contains("/api/stats/ads")) {
-                return true
+        if (host.hasAny("youtube.com", "youtube-nocookie.com")) {
+            if (path.hasAny("/pagead/", "/api/stats/ads")) {
+                return yes
             }
         }
 
-        if (host == "googleads.g.doubleclick.net" ||
-            host == "pubads.g.doubleclick.net" ||
-            host == "securepubads.g.doubleclick.net" ||
-            host == "static.doubleclick.net" ||
-            host == "ad.youtube.com" ||
-            host == "ads.youtube.com" ||
-            host.endsWith(".doubleclick.net")) {
-            return true
+        if (host.hasAny(
+            "googleads.g.doubleclick.net",
+            "pubads.g.doubleclick.net",
+            "securepubads.g.doubleclick.net",
+            "static.doubleclick.net",
+            "ad.youtube.com",
+            "ads.youtube.com",
+            ".doubleclick.net")) {
+            return yes
         }
 
-        return false
+        return no
     }
 
-    /**
+    /*
      * True for the ad-only chunks inside a googlevideo media stream.
      *
      * Regular video/audio segments never carry an `adformat` query parameter; only the
      * preroll/midroll segments do. Blocking them removes the ad without touching the
      * content stream. This must be checked BEFORE the generic googlevideo allow rule.
      */
-    fun isYouTubeAdMedia(uri: Uri): Boolean {
-        val host = uri.host?.lowercase() ?: return false
-        if (!host.contains("googlevideo.com")) return false
+    fun isYouTubeAdMedia(uri: Uri): Bool {
+        val host = uri.host?.lowercase() ?: return no
+        if (!host.has("googlevideo.com")) return no
 
-        val query = uri.query?.lowercase() ?: return false
+        val query = uri.query?.lowercase() ?: return no
         val adFormat = uri.getQueryParameter("adformat")
-        if (!adFormat.isNullOrBlank() && adFormat != "0") return true
+        if (!adFormat.isNullOrBlank() && adFormat != "0") return yes
 
         // TV/embedded clients request ad init playback through a dedicated endpoint.
         val path = uri.path?.lowercase() ?: ""
@@ -95,7 +92,7 @@ object YouTubeAdBlocker {
      * 5. MutationObserver + interval skip engine that clicks real skip buttons and, as a
      *    last resort, mutes and repeatedly seeks unskippable ads to their end.
      */
-    fun getYouTubeAdBlockScript(): String {
+    fun getYouTubeAdBlockScript(): Str {
         return """
         (function() {
             if (window.__feather_yt_adblock_active) return;

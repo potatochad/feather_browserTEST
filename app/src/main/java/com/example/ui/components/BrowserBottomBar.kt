@@ -31,19 +31,24 @@ import com.example.data.model.BrowserProfile
 import com.example.ui.theme.FeatherDimensions
 import com.example.ui.theme.FeatherShapes
 import com.example.ui.theme.PrivateModePurple
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.*
+
 
 @Composable
 fun BrowserBottomBar(
-    canGoBack: Boolean,
-    canGoForward: Boolean,
+    canGoBack: Bool,
+    canGoForward: Bool,
     tabCount: Int,
-    onGoBack: () -> Unit,
-    onGoForward: () -> Unit,
-    onGoHome: () -> Unit,
-    onOpenTabs: () -> Unit,
-    onOpenMenu: () -> Unit,
-    modifier: Modifier = Modifier,
-    isPrivateMode: Boolean = false,
+    onGoBack: Do,
+    onGoForward: Do,
+    onGoHome: Do,
+    onOpenTabs: Do,
+    onOpenMenu: Do,
+    modifier: Mod = Mod,
+    isPrivateMode: Bool = no,
     currentProfile: BrowserProfile? = null,
     onOpenProfiles: (() -> Unit)? = null,
     onNextProfile: (() -> Unit)? = null,
@@ -62,10 +67,10 @@ fun BrowserBottomBar(
     }
 
     Box(
-        modifier = modifier
-            .fillMaxWidth()
+        modifier
+            .maxW()
             .windowInsetsPadding(WindowInsets.navigationBars)
-            .padding(horizontal = 16.dp, vertical = 6.dp),
+            .space(16, 6),
         contentAlignment = Alignment.Center
     ) {
         // Floating Ergonomic Command Dock Pill
@@ -82,9 +87,9 @@ fun BrowserBottomBar(
                     MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.85f)
                 }
             ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(FeatherDimensions.BottomBarHeight)
+            modifier = Mod
+                .maxW()
+                .h(FeatherDimensions.BottomBarHeight)
                 .shadow(
                     elevation = 10.dp,
                     shape = FeatherShapes.FloatingDock,
@@ -93,9 +98,9 @@ fun BrowserBottomBar(
                 )
         ) {
             Row(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 10.dp),
+                modifier = Mod
+                    .maxS()
+                    .space(x = 10),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -106,15 +111,14 @@ fun BrowserBottomBar(
                         onGoBack()
                     },
                     enabled = canGoBack,
-                    modifier = Modifier
-                        .size(42.dp)
+                    modifier = Mod
+                        .s(42)
                         .testTag("bottom_back_button")
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Back",
-                        tint = if (canGoBack) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
-                        modifier = Modifier.size(20.dp)
+                        icon = Icons.AutoMirrored.Filled.ArrowBack,
+                        color = if (canGoBack) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
+                        size = 20
                     )
                 }
 
@@ -125,15 +129,14 @@ fun BrowserBottomBar(
                         onGoForward()
                     },
                     enabled = canGoForward,
-                    modifier = Modifier
-                        .size(42.dp)
+                    modifier = Mod
+                        .s(42)
                         .testTag("bottom_forward_button")
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                        contentDescription = "Forward",
-                        tint = if (canGoForward) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
-                        modifier = Modifier.size(20.dp)
+                        icon = Icons.AutoMirrored.Filled.ArrowForward,
+                        color = if (canGoForward) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
+                        size = 20
                     )
                 }
 
@@ -143,22 +146,19 @@ fun BrowserBottomBar(
                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onGoHome()
                     },
-                    modifier = Modifier
-                        .size(42.dp)
+                    modifier = Mod.s(42)
                         .testTag("bottom_home_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Home,
-                        contentDescription = "Home",
-                        tint = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.size(22.dp)
+                        icon = Icons.Default.Home,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        size = 22
                     )
                 }
 
                 // Tabs Switcher Pill with Profile Color Pip Indicator
                 Box(
-                    modifier = Modifier
-                        .size(44.dp)
+                    Mod.s(44)
                         .clip(RoundedCornerShape(14.dp))
                         .clickable {
                             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -174,11 +174,11 @@ fun BrowserBottomBar(
                             1.5.dp,
                             if (isPrivateMode) PrivateModePurple.copy(alpha = 0.8f) else MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)
                         ),
-                        modifier = Modifier.defaultMinSize(minWidth = 28.dp, minHeight = 28.dp)
+                        modifier = Mod.defaultMinSize(minWidth = 28.dp, minHeight = 28.dp)
                     ) {
                         Box(
                             contentAlignment = Alignment.Center,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp)
+                            modifier = Mod.space(6, 3)
                         ) {
                             Text(
                                 text = "$tabCount",
@@ -190,8 +190,7 @@ fun BrowserBottomBar(
                             // Profile signature dot indicator at top-right
                             if (!isPrivateMode && currentProfile != null) {
                                 Box(
-                                    modifier = Modifier
-                                        .size(6.dp)
+                                    Mod.s(6)
                                         .align(Alignment.TopEnd)
                                         .offset(x = 3.dp, y = (-2).dp)
                                         .clip(CircleShape)
@@ -208,15 +207,14 @@ fun BrowserBottomBar(
                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onOpenMenu()
                     },
-                    modifier = Modifier
-                        .size(42.dp)
+                    modifier = Mod
+                        .s(42)
                         .testTag("bottom_menu_button")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.MoreVert,
-                        contentDescription = "Menu",
-                        tint = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.size(22.dp)
+                        icon = Icons.Default.MoreVert,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        size = 22
                     )
                 }
             }

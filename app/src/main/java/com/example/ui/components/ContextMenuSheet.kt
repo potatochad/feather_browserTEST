@@ -23,7 +23,10 @@ import androidx.compose.ui.unit.sp
 import com.example.browser.ContextMenuData
 import com.example.browser.ContextMenuType
 import com.example.browser.UrlUtils
-
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.*
 
 
 
@@ -31,19 +34,18 @@ import com.example.browser.UrlUtils
 @Composable
 fun ContextMenuSheet(
     data: ContextMenuData,
-    onOpenInNewTab: (String) -> Unit,
-    onOpenInBackground: (String) -> Unit,
-    onOpenInPrivateTab: (String) -> Unit,
-    onCopyLinkAddress: (String) -> Unit,
-    onCopyLinkText: (String) -> Unit,
-    onShareLink: (String) -> Unit,
-    onOpenImageInNewTab: (String) -> Unit,
-    onDownloadImage: (String) -> Unit,
-    onCopyImageAddress: (String) -> Unit,
-    onShareImage: (String) -> Unit,
-    onDismiss: () -> Unit,
-    onShowQrCode: ((String, String) -> Unit)? = null,
-    modifier: Modifier = Modifier
+    onOpenInNewTab: (Str) -> Unit,
+    onOpenInBackground: (Str) -> Unit,
+    onOpenInPrivateTab: (Str) -> Unit,
+    onCopyLinkAddress: (Str) -> Unit,
+    onCopyLinkText: (Str) -> Unit,
+    onShareLink: (Str) -> Unit,
+    onOpenImageInNewTab: (Str) -> Unit,
+    onDownloadImage: (Str) -> Unit,
+    onCopyImageAddress: (Str) -> Unit,
+    onShareImage: (Str) -> Unit,
+    onDismiss: Do,
+    modifier: Mod = Mod
 ) {
     val modalBottomSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val hasLink = !data.url.isNullOrBlank()

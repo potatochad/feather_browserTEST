@@ -13,14 +13,7 @@ import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.*
 import com.lazy.kotlin.utils.string.*
 
-/**
- * Per-Profile Network Routing & Proxy Manager.
- *
- * Bridges AndroidX WebKit's [ProxyController] (for WebView HTTP/HTTPS/WebSocket + DNS traffic)
- * and standard `java.net.Proxy` (for browser-side connections such as search suggestions
- * and first-party favicons) so each profile can route either directly or through its own
- * SOCKS5 / HTTP proxy (e.g., Orbot/Tor `socks5://127.0.0.1:9050` or a corporate HTTP proxy).
- */
+
 object ProfileProxyManager {
 
     data class ParsedProxy(

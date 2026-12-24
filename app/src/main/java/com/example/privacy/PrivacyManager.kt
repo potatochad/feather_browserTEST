@@ -16,10 +16,12 @@ import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.ui.*
 import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.*
+import com.lazy.kotlin.utils.string.*
+
 
 class PrivacyManager(private val context: Context, private val database: AppDatabase) {
 
-    private fun removeDownloadFile(fileUri: String?) {
+    private fun removeDownloadFile(fileUri: Str?) {
         val uri = fileUri?.let { runCatching { Uri.parse(it) }.getOrNull() } ?: return
         if (uri.scheme == "file") {
             val path = uri.path
@@ -43,12 +45,12 @@ class PrivacyManager(private val context: Context, private val database: AppData
      * Pass `targetProfileId = null` to wipe across ALL profiles.
      */
     suspend fun clearBrowsingData(
-        clearHistory: Boolean = true,
-        clearCookies: Boolean = true,
-        clearCache: Boolean = true,
-        clearSiteData: Boolean = true,
-        clearDownloads: Boolean = false,
-        targetProfileId: String? = null
+        clearHistory: Bool = yes,
+        clearCookies: Bool = yes,
+        clearCache: Bool = yes,
+        clearSiteData: Bool = yes,
+        clearDownloads: Bool = no,
+        targetProfileId: Str? = null
     ) = withContext(Dispatchers.IO) {
         if (clearHistory) {
             if (targetProfileId != null) {
@@ -109,7 +111,7 @@ class PrivacyManager(private val context: Context, private val database: AppData
                             override fun onRenderProcessGone(v: WebView?, detail: RenderProcessGoneDetail?): Boolean = true
                         }
                     }
-                    dummyWebView.clearCache(true)
+                    dummyWebView.clearCache(yes)
                     try {
                         dummyWebView.destroy()
                     } catch (_: Throwable) { }

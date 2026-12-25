@@ -18,7 +18,6 @@ import com.lazy.kotlin.utils.save.*
  
 
 class BrowserPreferences(context: Context) {
-    private val prefs: SharedPreferences = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     val PREFS_NAME = "feather_browser_preferences"
 
@@ -43,6 +42,9 @@ class BrowserPreferences(context: Context) {
     val SEND_PRIVACY_SIGNALS = "pref_send_privacy_signals"
     val HIDE_COOKIE_BANNERS = "pref_hide_cookie_banners"
     val DEFAULT_TEXT_ZOOM = "pref_default_text_zoom"
+
+
+    private val prefs: SharedPreferences = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     fun getTotalBlockedCount(): Long {
         return AppData(TOTAL_BLOCKED_COUNT, 0L)

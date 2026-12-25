@@ -93,11 +93,11 @@ class BrowserPreferences(context: Context) {
         prefs.getStringSet(INITIALIZED_SHORTCUT_PROFILES, emptySet())?.contains(profileId) == true
 
     fun markDefaultShortcutsSeeded(profileId: Str) {
-        val seeded = prefs.getStringSet(KEY_INITIALIZED_SHORTCUT_PROFILES, emptySet())
+        val seeded = prefs.getStringSet(INITIALIZED_SHORTCUT_PROFILES, emptySet())
             ?.toMutableSet()
             ?: mutableSetOf()
         seeded += profileId
-        prefs.edit().putStringSet(KEY_INITIALIZED_SHORTCUT_PROFILES, seeded)
+        prefs.edit().putStringSet(INITIALIZED_SHORTCUT_PROFILES, seeded)
     }
 
     fun isWeatherOnNewTab(): Bool {

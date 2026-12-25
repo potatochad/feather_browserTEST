@@ -13,7 +13,7 @@ import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.*
 import com.lazy.kotlin.utils.string.*
 
-
+ 
 
 class BrowserPreferences(context: Context) {
     private val prefs: SharedPreferences = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)

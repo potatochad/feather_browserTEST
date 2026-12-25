@@ -46,9 +46,8 @@ class BrowserPreferences(context: Context) {
 
     private val prefs: SharedPreferences = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
-    fun getTotalBlockedCount(): Long {
-        return AppData(TOTAL_BLOCKED_COUNT, 0L)
-    }
+    fun getTotalBlockedCount() =
+        AppData(TOTAL_BLOCKED_COUNT, 0L)
 
     fun setTotalBlockedCount(count: Long) {
         AppData.put(TOTAL_BLOCKED_COUNT, count)

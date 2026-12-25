@@ -49,40 +49,20 @@ class BrowserPreferences(context: Context) {
     fun getTotalBlockedCount() =
         AppData(TOTAL_BLOCKED_COUNT, 0L)
 
-    fun setTotalBlockedCount(count: Long) {
+    fun setTotalBlockedCount(count: Long) =
         AppData.put(TOTAL_BLOCKED_COUNT, count)
-    }
 
-    fun getTotalTrackersBlocked(): Long {
-        return AppData(TOTAL_TRACKERS_BLOCKED, 0L)
-    }
+    fun getTotalTrackersBlocked() =
+        AppData(TOTAL_TRACKERS_BLOCKED, 0L)
 
-    fun setTotalTrackersBlocked(count: Long) {
+    fun setTotalTrackersBlocked(count: Long) =
         AppData.put(TOTAL_TRACKERS_BLOCKED, count)
-    }
 
-    fun getTotalAdsBlocked(): Long {
-        return AppData(TOTAL_ADS_BLOCKED, 0L)
-    }
+    fun getTotalAdsBlocked() =
+        AppData(TOTAL_ADS_BLOCKED, 0L)
 
-    fun setTotalAdsBlocked(count: Long) {
+    fun setTotalAdsBlocked(count: Long) =
         AppData.put(TOTAL_ADS_BLOCKED, count)
-    }
-
-    fun resetPrivacyStats() {
-        AppData.put(TOTAL_BLOCKED_COUNT, 0L)
-        AppData.put(TOTAL_TRACKERS_BLOCKED, 0L)
-        AppData.put(TOTAL_ADS_BLOCKED, 0L)
-    }
-
-    fun getToolbarPosition(): com.example.browser.ToolbarPosition {
-        val name = AppData(TOOLBAR_POSITION, com.example.browser.ToolbarPosition.BOTTOM.name)
-        return try {
-            com.example.browser.ToolbarPosition.valueOf(name ?: com.example.browser.ToolbarPosition.BOTTOM.name)
-        } catch (e: Exception) {
-            com.example.browser.ToolbarPosition.BOTTOM
-        }
-    }
 
     fun setToolbarPosition(pos: com.example.browser.ToolbarPosition) {
         AppData.put(TOOLBAR_POSITION, pos.name)
@@ -242,6 +222,23 @@ class BrowserPreferences(context: Context) {
 
     fun setDefaultTextZoom(zoomPercent: Int) {
         AppData.put(DEFAULT_TEXT_ZOOM, zoomPercent.coerceIn(50, 200))
+    }
+
+
+
+    fun resetPrivacyStats() {
+        AppData.put(TOTAL_BLOCKED_COUNT, 0L)
+        AppData.put(TOTAL_TRACKERS_BLOCKED, 0L)
+        AppData.put(TOTAL_ADS_BLOCKED, 0L)
+    }
+
+    fun getToolbarPosition(): com.example.browser.ToolbarPosition {
+        val name = AppData(TOOLBAR_POSITION, com.example.browser.ToolbarPosition.BOTTOM.name)
+        return try {
+            com.example.browser.ToolbarPosition.valueOf(name ?: com.example.browser.ToolbarPosition.BOTTOM.name)
+        } catch (e: Exception) {
+            com.example.browser.ToolbarPosition.BOTTOM
+        }
     }
 }
 

@@ -7,6 +7,13 @@ import com.example.browser.DownloadProvider
 import com.example.browser.HttpsMode
 import com.example.browser.NewTabStyle
 import com.example.browser.SearchEngine
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.*
+import com.lazy.kotlin.utils.string.*
+
+
 
 class BrowserPreferences(context: Context) {
     private val prefs: SharedPreferences = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -91,19 +98,19 @@ class BrowserPreferences(context: Context) {
         prefs.edit().putStringSet(KEY_INITIALIZED_SHORTCUT_PROFILES, seeded).apply()
     }
 
-    fun isWeatherOnNewTab(): Boolean {
+    fun isWeatherOnNewTab(): Bool {
         return prefs.getBoolean(KEY_WEATHER_ON_NEW_TAB, true)
     }
 
-    fun setWeatherOnNewTab(enabled: Boolean) {
+    fun setWeatherOnNewTab(enabled: Bool) {
         prefs.edit().putBoolean(KEY_WEATHER_ON_NEW_TAB, enabled).apply()
     }
 
-    fun isWeatherFahrenheit(): Boolean {
+    fun isWeatherFahrenheit(): Bool {
         return prefs.getBoolean(KEY_WEATHER_FAHRENHEIT, false)
     }
 
-    fun setWeatherFahrenheit(fahrenheit: Boolean) {
+    fun setWeatherFahrenheit(fahrenheit: Bool) {
         prefs.edit().putBoolean(KEY_WEATHER_FAHRENHEIT, fahrenheit).apply()
     }
 
@@ -133,11 +140,11 @@ class BrowserPreferences(context: Context) {
         prefs.edit().putString(KEY_THEME_MODE, mode.name).apply()
     }
 
-    fun getUseMaterialYou(): Boolean {
+    fun getUseMaterialYou(): Bool {
         return prefs.getBoolean(KEY_USE_MATERIAL_YOU, true)
     }
 
-    fun setUseMaterialYou(enabled: Boolean) {
+    fun setUseMaterialYou(enabled: Bool) {
         prefs.edit().putBoolean(KEY_USE_MATERIAL_YOU, enabled).apply()
     }
 
@@ -154,19 +161,19 @@ class BrowserPreferences(context: Context) {
         prefs.edit().putString(KEY_NEW_TAB_STYLE, style.name).apply()
     }
 
-    fun isAdBlockEnabled(): Boolean {
+    fun isAdBlockEnabled(): Bool {
         return prefs.getBoolean(KEY_AD_BLOCK_ENABLED, true)
     }
 
-    fun setAdBlockEnabled(enabled: Boolean) {
+    fun setAdBlockEnabled(enabled: Bool) {
         prefs.edit().putBoolean(KEY_AD_BLOCK_ENABLED, enabled).apply()
     }
 
-    fun isBlockThirdPartyCookies(): Boolean {
-        return prefs.getBoolean(KEY_BLOCK_COOKIES, true)
+    fun isBlockThirdPartyCookies(): Bool {
+        return prefs.getBoolean(KEY_BLOCK_COOKIES, yes)
     }
 
-    fun setBlockThirdPartyCookies(enabled: Boolean) {
+    fun setBlockThirdPartyCookies(enabled: Bool) {
         prefs.edit().putBoolean(KEY_BLOCK_COOKIES, enabled).apply()
     }
 
@@ -183,11 +190,11 @@ class BrowserPreferences(context: Context) {
         prefs.edit().putString(KEY_HTTPS_MODE, mode.name).apply()
     }
 
-    fun isEnableBackgroundPlay(): Boolean {
-        return prefs.getBoolean(KEY_BACKGROUND_PLAY, true)
+    fun isEnableBackgroundPlay(): Bool {
+        return prefs.getBoolean(KEY_BACKGROUND_PLAY, yes)
     }
 
-    fun setEnableBackgroundPlay(enabled: Boolean) {
+    fun setEnableBackgroundPlay(enabled: Bool) {
         prefs.edit().putBoolean(KEY_BACKGROUND_PLAY, enabled).apply()
     }
 
@@ -204,27 +211,27 @@ class BrowserPreferences(context: Context) {
         prefs.edit().putString(KEY_DOWNLOAD_PROVIDER, provider.name).apply()
     }
 
-    fun isStripTrackingParamsEnabled(): Boolean {
-        return prefs.getBoolean(KEY_STRIP_TRACKING_PARAMS, true)
+    fun isStripTrackingParamsEnabled(): Bool {
+        return prefs.getBoolean(KEY_STRIP_TRACKING_PARAMS, yes)
     }
 
-    fun setStripTrackingParamsEnabled(enabled: Boolean) {
+    fun setStripTrackingParamsEnabled(enabled: Bool) {
         prefs.edit().putBoolean(KEY_STRIP_TRACKING_PARAMS, enabled).apply()
     }
 
     fun isSendPrivacySignalsEnabled(): Boolean {
-        return prefs.getBoolean(KEY_SEND_PRIVACY_SIGNALS, true)
+        return prefs.getBoolean(KEY_SEND_PRIVACY_SIGNALS, yes)
     }
 
-    fun setSendPrivacySignalsEnabled(enabled: Boolean) {
+    fun setSendPrivacySignalsEnabled(enabled: Bool) {
         prefs.edit().putBoolean(KEY_SEND_PRIVACY_SIGNALS, enabled).apply()
     }
 
-    fun isHideCookieBannersEnabled(): Boolean {
-        return prefs.getBoolean(KEY_HIDE_COOKIE_BANNERS, true)
+    fun isHideCookieBannersEnabled(): Bool {
+        return prefs.getBoolean(KEY_HIDE_COOKIE_BANNERS, yes)
     }
 
-    fun setHideCookieBannersEnabled(enabled: Boolean) {
+    fun setHideCookieBannersEnabled(enabled: Bool) {
         prefs.edit().putBoolean(KEY_HIDE_COOKIE_BANNERS, enabled).apply()
     }
 

@@ -14,6 +14,7 @@ import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.*
 import com.lazy.kotlin.utils.string.*
 import com.lazy.kotlin.utils.save.*
+import com.example.browser.ToolbarPosition
 
  
 
@@ -64,165 +65,86 @@ class BrowserPreferences(context: Context) {
     fun setTotalAdsBlocked(count: Long) =
         AppData.put(TOTAL_ADS_BLOCKED, count)
 
-    fun setToolbarPosition(pos: com.example.browser.ToolbarPosition) {
+    fun setToolbarPosition(pos: ToolbarPosition) =
         AppData.put(TOOLBAR_POSITION, pos.name)
-    }
 
-    fun wereDefaultShortcutsSeeded(profileId: Str): Bool =
+    fun wereDefaultShortcutsSeeded(profileId: Str) =
         prefs.getStringSet(INITIALIZED_SHORTCUT_PROFILES, emptySet())?.contains(profileId) == true
 
-    fun markDefaultShortcutsSeeded(profileId: Str) {
-        val seeded = prefs.getStringSet(INITIALIZED_SHORTCUT_PROFILES, emptySet())
-            ?.toMutableSet()
-            ?: mutableSetOf()
-        seeded += profileId
-        prefs.edit().putStringSet(INITIALIZED_SHORTCUT_PROFILES, seeded)
-    }
+    fun isWeatherOnNewTab() =
+        AppData(WEATHER_ON_NEW_TAB, yes)
 
-    fun isWeatherOnNewTab(): Bool {
-        return AppData(WEATHER_ON_NEW_TAB, true)
-    }
-
-    fun setWeatherOnNewTab(enabled: Bool) {
+    fun setWeatherOnNewTab(enabled: Bool) =
         AppData.put(WEATHER_ON_NEW_TAB, enabled)
-    }
 
-    fun isWeatherFahrenheit(): Bool {
-        return AppData(WEATHER_FAHRENHEIT, false)
-    }
+    fun isWeatherFahrenheit() =
+        AppData(WEATHER_FAHRENHEIT, no)
 
-    fun setWeatherFahrenheit(fahrenheit: Bool) {
+    fun setWeatherFahrenheit(fahrenheit: Bool) =
         AppData(WEATHER_FAHRENHEIT, fahrenheit)
-    }
 
-    fun getSearchEngine(): SearchEngine {
-        val name = AppData(SEARCH_ENGINE, SearchEngine.GOOGLE.name)
-        return try {
-            SearchEngine.valueOf(name ?: SearchEngine.GOOGLE.name)
-        } catch (e: Exception) {
-            SearchEngine.GOOGLE
-        }
-    }
-
-    fun setSearchEngine(engine: SearchEngine) {
+    fun setSearchEngine(engine: SearchEngine) =
         AppData.put(SEARCH_ENGINE, engine.name)
-    }
 
-    fun getThemeMode(): AppThemeMode {
-        val name = AppData(THEME_MODE, AppThemeMode.SYSTEM.name)
-        return try {
-            AppThemeMode.valueOf(name ?: AppThemeMode.SYSTEM.name)
-        } catch (e: Exception) {
-            AppThemeMode.SYSTEM
-        }
-    }
-
-    fun setThemeMode(mode: AppThemeMode) {
+    fun setThemeMode(mode: AppThemeMode) =
         AppData.put(THEME_MODE, mode.name)
-    }
 
-    fun getUseMaterialYou(): Bool {
-        return AppData(USE_MATERIAL_YOU, true)
-    }
+    fun getUseMaterialYou() =
+        AppData(USE_MATERIAL_YOU, yes)
 
-    fun setUseMaterialYou(enabled: Bool) {
+    fun setUseMaterialYou(enabled: Bool) =
         AppData.put(USE_MATERIAL_YOU, enabled)
-    }
 
-    fun getNewTabStyle(): NewTabStyle {
-        val name = AppData(NEW_TAB_STYLE, NewTabStyle.PRODUCTIVITY.name)
-        return try {
-            NewTabStyle.valueOf(name ?: NewTabStyle.PRODUCTIVITY.name)
-        } catch (e: Exception) {
-            NewTabStyle.PRODUCTIVITY
-        }
-    }
-
-    fun setNewTabStyle(style: NewTabStyle) {
+    fun setNewTabStyle(style: NewTabStyle) =
         AppData.put(NEW_TAB_STYLE, style.name)
-    }
 
-    fun isAdBlockEnabled(): Bool {
-        return AppData(AD_BLOCK_ENABLED, true)
-    }
+    fun isAdBlockEnabled() =
+        AppData(AD_BLOCK_ENABLED, yes)
 
-    fun setAdBlockEnabled(enabled: Bool) {
+    fun setAdBlockEnabled(enabled: Bool) =
         AppData.put(AD_BLOCK_ENABLED, enabled)
-    }
 
-    fun isBlockThirdPartyCookies(): Bool {
-        return AppData(BLOCK_COOKIES, yes)
-    }
+    fun isBlockThirdPartyCookies() =
+        AppData(BLOCK_COOKIES, yes)
 
-    fun setBlockThirdPartyCookies(enabled: Bool) {
+    fun setBlockThirdPartyCookies(enabled: Bool) =
         AppData.put(BLOCK_COOKIES, enabled)
-    }
 
-    fun getHttpsMode(): HttpsMode {
-        val name = AppData(HTTPS_MODE, HttpsMode.PREFER_HTTPS.name)
-        return try {
-            HttpsMode.valueOf(name ?: HttpsMode.PREFER_HTTPS.name)
-        } catch (e: Exception) {
-            HttpsMode.PREFER_HTTPS
-        }
-    }
-
-    fun setHttpsMode(mode: HttpsMode) {
+    fun setHttpsMode(mode: HttpsMode) =
         AppData(HTTPS_MODE, mode.name)
-    }
 
-    fun isEnableBackgroundPlay(): Bool {
-        return AppData(BACKGROUND_PLAY, yes)
-    }
+    fun isEnableBackgroundPlay() =
+        AppData(BACKGROUND_PLAY, yes)
 
-    fun setEnableBackgroundPlay(enabled: Bool) {
+    fun setEnableBackgroundPlay(enabled: Bool) =
         AppData.put(BACKGROUND_PLAY, enabled)
-    }
 
-    fun getDownloadProvider(): DownloadProvider {
-        val name = AppData(DOWNLOAD_PROVIDER, DownloadProvider.BUILT_IN.name)
-        return try {
-            DownloadProvider.valueOf(name ?: DownloadProvider.BUILT_IN.name)
-        } catch (e: Exception) {
-            DownloadProvider.BUILT_IN
-        }
-    }
-
-    fun setDownloadProvider(provider: DownloadProvider) {
+    fun setDownloadProvider(provider: DownloadProvider) =
         AppData.put(DOWNLOAD_PROVIDER, provider.name)
-    }
 
-    fun isStripTrackingParamsEnabled(): Bool {
-        return AppData(STRIP_TRACKING_PARAMS, yes)
-    }
+    fun isStripTrackingParamsEnabled() =
+        AppData(STRIP_TRACKING_PARAMS, yes)
 
-    fun setStripTrackingParamsEnabled(enabled: Bool) {
+    fun setStripTrackingParamsEnabled(enabled: Bool) =
         AppData.put(STRIP_TRACKING_PARAMS, enabled)
-    }
 
-    fun isSendPrivacySignalsEnabled(): Boolean {
-        return AppData(SEND_PRIVACY_SIGNALS, yes)
-    }
+    fun isSendPrivacySignalsEnabled() =
+        AppData(SEND_PRIVACY_SIGNALS, yes)
 
-    fun setSendPrivacySignalsEnabled(enabled: Bool) {
+    fun setSendPrivacySignalsEnabled(enabled: Bool) =
         AppData.put(SEND_PRIVACY_SIGNALS, enabled)
-    }
 
-    fun isHideCookieBannersEnabled(): Bool {
-        return AppData(HIDE_COOKIE_BANNERS, yes)
-    }
+    fun isHideCookieBannersEnabled() =
+        AppData(HIDE_COOKIE_BANNERS, yes)
 
-    fun setHideCookieBannersEnabled(enabled: Bool) {
+    fun setHideCookieBannersEnabled(enabled: Bool) =
         AppData.put(HIDE_COOKIE_BANNERS, enabled)
-    }
 
-    fun getDefaultTextZoom(): Int {
-        return AppData(DEFAULT_TEXT_ZOOM, 100).coerceIn(50, 200)
-    }
+    fun getDefaultTextZoom() =
+        AppData(DEFAULT_TEXT_ZOOM, 100).coerceIn(50, 200)
 
-    fun setDefaultTextZoom(zoomPercent: Int) {
+    fun setDefaultTextZoom(zoomPercent: Int) =
         AppData.put(DEFAULT_TEXT_ZOOM, zoomPercent.coerceIn(50, 200))
-    }
 
 
 
@@ -231,13 +153,66 @@ class BrowserPreferences(context: Context) {
         AppData.put(TOTAL_TRACKERS_BLOCKED, 0L)
         AppData.put(TOTAL_ADS_BLOCKED, 0L)
     }
-
+    
     fun getToolbarPosition(): com.example.browser.ToolbarPosition {
         val name = AppData(TOOLBAR_POSITION, com.example.browser.ToolbarPosition.BOTTOM.name)
         return try {
             com.example.browser.ToolbarPosition.valueOf(name ?: com.example.browser.ToolbarPosition.BOTTOM.name)
         } catch (e: Exception) {
             com.example.browser.ToolbarPosition.BOTTOM
+        }
+    }
+    
+    fun markDefaultShortcutsSeeded(profileId: Str) {
+        val seeded = prefs.getStringSet(INITIALIZED_SHORTCUT_PROFILES, emptySet())
+            ?.toMutableSet()
+            ?: mutableSetOf()
+        seeded += profileId
+        prefs.edit().putStringSet(INITIALIZED_SHORTCUT_PROFILES, seeded)
+    }
+    
+    fun getSearchEngine(): SearchEngine {
+        val name = AppData(SEARCH_ENGINE, SearchEngine.GOOGLE.name)
+        return try {
+            SearchEngine.valueOf(name ?: SearchEngine.GOOGLE.name)
+        } catch (e: Exception) {
+            SearchEngine.GOOGLE
+        }
+    }
+    
+    fun getThemeMode(): AppThemeMode {
+        val name = AppData(THEME_MODE, AppThemeMode.SYSTEM.name)
+        return try {
+            AppThemeMode.valueOf(name ?: AppThemeMode.SYSTEM.name)
+        } catch (e: Exception) {
+            AppThemeMode.SYSTEM
+        }
+    }
+    
+    fun getNewTabStyle(): NewTabStyle {
+        val name = AppData(NEW_TAB_STYLE, NewTabStyle.PRODUCTIVITY.name)
+        return try {
+            NewTabStyle.valueOf(name ?: NewTabStyle.PRODUCTIVITY.name)
+        } catch (e: Exception) {
+            NewTabStyle.PRODUCTIVITY
+        }
+    }
+    
+    fun getHttpsMode(): HttpsMode {
+        val name = AppData(HTTPS_MODE, HttpsMode.PREFER_HTTPS.name)
+        return try {
+            HttpsMode.valueOf(name ?: HttpsMode.PREFER_HTTPS.name)
+        } catch (e: Exception) {
+            HttpsMode.PREFER_HTTPS
+        }
+    }
+    
+    fun getDownloadProvider(): DownloadProvider {
+        val name = AppData(DOWNLOAD_PROVIDER, DownloadProvider.BUILT_IN.name)
+        return try {
+            DownloadProvider.valueOf(name ?: DownloadProvider.BUILT_IN.name)
+        } catch (e: Exception) {
+            DownloadProvider.BUILT_IN
         }
     }
 }

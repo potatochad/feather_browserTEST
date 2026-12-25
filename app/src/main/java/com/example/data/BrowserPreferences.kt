@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import com.example.browser.AppThemeMode
 import com.example.browser.DownloadProvider
 import com.example.browser.HttpsMode
+import com.example.browser.ToolbarPosition
 import com.example.browser.NewTabStyle
 import com.example.browser.SearchEngine
 import com.lazy.kotlin.utils.*
@@ -43,39 +44,37 @@ class BrowserPreferences(context: Context) {
     }
 
     fun getTotalBlockedCount(): Long {
-        return prefs.getLong(KEY_TOTAL_BLOCKED_COUNT, 0L)
+        return AppData(KEY_TOTAL_BLOCKED_COUNT, 0L)
     }
 
     fun setTotalBlockedCount(count: Long) {
-        prefs.edit().putLong(KEY_TOTAL_BLOCKED_COUNT, count).apply()
+        AppData.put(KEY_TOTAL_BLOCKED_COUNT, count)
     }
 
     fun getTotalTrackersBlocked(): Long {
-        return prefs.getLong(KEY_TOTAL_TRACKERS_BLOCKED, 0L)
+        return AppData(KEY_TOTAL_TRACKERS_BLOCKED, 0L)
     }
 
     fun setTotalTrackersBlocked(count: Long) {
-        prefs.edit().putLong(KEY_TOTAL_TRACKERS_BLOCKED, count).apply()
+        AppData.put(KEY_TOTAL_TRACKERS_BLOCKED, count)
     }
 
     fun getTotalAdsBlocked(): Long {
-        return prefs.getLong(KEY_TOTAL_ADS_BLOCKED, 0L)
+        return AppData(KEY_TOTAL_ADS_BLOCKED, 0L)
     }
 
     fun setTotalAdsBlocked(count: Long) {
-        prefs.edit().putLong(KEY_TOTAL_ADS_BLOCKED, count).apply()
+        AppData.put(KEY_TOTAL_ADS_BLOCKED, count)
     }
 
     fun resetPrivacyStats() {
-        prefs.edit()
-            .putLong(KEY_TOTAL_BLOCKED_COUNT, 0L)
-            .putLong(KEY_TOTAL_TRACKERS_BLOCKED, 0L)
-            .putLong(KEY_TOTAL_ADS_BLOCKED, 0L)
-            .apply()
+        AppData.put(KEY_TOTAL_BLOCKED_COUNT, 0L)
+        AppData.put(KEY_TOTAL_TRACKERS_BLOCKED, 0L)
+        AppData.put(KEY_TOTAL_ADS_BLOCKED, 0L)
     }
 
     fun getToolbarPosition(): com.example.browser.ToolbarPosition {
-        val name = prefs.getString(KEY_TOOLBAR_POSITION, com.example.browser.ToolbarPosition.BOTTOM.name)
+        val name = AppData(KEY_TOOLBAR_POSITION, com.example.browser.ToolbarPosition.BOTTOM.name)
         return try {
             com.example.browser.ToolbarPosition.valueOf(name ?: com.example.browser.ToolbarPosition.BOTTOM.name)
         } catch (e: Exception) {
@@ -84,38 +83,38 @@ class BrowserPreferences(context: Context) {
     }
 
     fun setToolbarPosition(pos: com.example.browser.ToolbarPosition) {
-        prefs.edit().putString(KEY_TOOLBAR_POSITION, pos.name).apply()
+        AppData.put(KEY_TOOLBAR_POSITION, pos.name)
     }
 
-    fun wereDefaultShortcutsSeeded(profileId: String): Boolean =
+    fun wereDefaultShortcutsSeeded(profileId: Str): Bool =
         prefs.getStringSet(KEY_INITIALIZED_SHORTCUT_PROFILES, emptySet())?.contains(profileId) == true
 
-    fun markDefaultShortcutsSeeded(profileId: String) {
+    fun markDefaultShortcutsSeeded(profileId: Str) {
         val seeded = prefs.getStringSet(KEY_INITIALIZED_SHORTCUT_PROFILES, emptySet())
             ?.toMutableSet()
             ?: mutableSetOf()
         seeded += profileId
-        prefs.edit().putStringSet(KEY_INITIALIZED_SHORTCUT_PROFILES, seeded).apply()
+        prefs.edit().putStringSet(KEY_INITIALIZED_SHORTCUT_PROFILES, seeded)
     }
 
     fun isWeatherOnNewTab(): Bool {
-        return prefs.getBoolean(KEY_WEATHER_ON_NEW_TAB, true)
+        return AppData(KEY_WEATHER_ON_NEW_TAB, true)
     }
 
     fun setWeatherOnNewTab(enabled: Bool) {
-        prefs.edit().putBoolean(KEY_WEATHER_ON_NEW_TAB, enabled).apply()
+        AppData.put(KEY_WEATHER_ON_NEW_TAB, enabled)
     }
 
     fun isWeatherFahrenheit(): Bool {
-        return prefs.getBoolean(KEY_WEATHER_FAHRENHEIT, false)
+        return AppData(KEY_WEATHER_FAHRENHEIT, false)
     }
 
     fun setWeatherFahrenheit(fahrenheit: Bool) {
-        prefs.edit().putBoolean(KEY_WEATHER_FAHRENHEIT, fahrenheit).apply()
+        AppData(KEY_WEATHER_FAHRENHEIT, fahrenheit)
     }
 
     fun getSearchEngine(): SearchEngine {
-        val name = prefs.getString(KEY_SEARCH_ENGINE, SearchEngine.GOOGLE.name)
+        val name = AppData(KEY_SEARCH_ENGINE, SearchEngine.GOOGLE.name)
         return try {
             SearchEngine.valueOf(name ?: SearchEngine.GOOGLE.name)
         } catch (e: Exception) {
@@ -124,11 +123,11 @@ class BrowserPreferences(context: Context) {
     }
 
     fun setSearchEngine(engine: SearchEngine) {
-        prefs.edit().putString(KEY_SEARCH_ENGINE, engine.name).apply()
+        AppData.put(KEY_SEARCH_ENGINE, engine.name)
     }
 
     fun getThemeMode(): AppThemeMode {
-        val name = prefs.getString(KEY_THEME_MODE, AppThemeMode.SYSTEM.name)
+        val name = AppData(KEY_THEME_MODE, AppThemeMode.SYSTEM.name)
         return try {
             AppThemeMode.valueOf(name ?: AppThemeMode.SYSTEM.name)
         } catch (e: Exception) {
@@ -137,19 +136,19 @@ class BrowserPreferences(context: Context) {
     }
 
     fun setThemeMode(mode: AppThemeMode) {
-        prefs.edit().putString(KEY_THEME_MODE, mode.name).apply()
+        AppData.put(KEY_THEME_MODE, mode.name)
     }
 
     fun getUseMaterialYou(): Bool {
-        return prefs.getBoolean(KEY_USE_MATERIAL_YOU, true)
+        return AppData(KEY_USE_MATERIAL_YOU, true)
     }
 
     fun setUseMaterialYou(enabled: Bool) {
-        prefs.edit().putBoolean(KEY_USE_MATERIAL_YOU, enabled).apply()
+        AppData.put(KEY_USE_MATERIAL_YOU, enabled)
     }
 
     fun getNewTabStyle(): NewTabStyle {
-        val name = prefs.getString(KEY_NEW_TAB_STYLE, NewTabStyle.PRODUCTIVITY.name)
+        val name = AppData(KEY_NEW_TAB_STYLE, NewTabStyle.PRODUCTIVITY.name)
         return try {
             NewTabStyle.valueOf(name ?: NewTabStyle.PRODUCTIVITY.name)
         } catch (e: Exception) {
@@ -158,27 +157,27 @@ class BrowserPreferences(context: Context) {
     }
 
     fun setNewTabStyle(style: NewTabStyle) {
-        prefs.edit().putString(KEY_NEW_TAB_STYLE, style.name).apply()
+        AppData.put(KEY_NEW_TAB_STYLE, style.name)
     }
 
     fun isAdBlockEnabled(): Bool {
-        return prefs.getBoolean(KEY_AD_BLOCK_ENABLED, true)
+        return AppData(KEY_AD_BLOCK_ENABLED, true)
     }
 
     fun setAdBlockEnabled(enabled: Bool) {
-        prefs.edit().putBoolean(KEY_AD_BLOCK_ENABLED, enabled).apply()
+        AppData.put(KEY_AD_BLOCK_ENABLED, enabled)
     }
 
     fun isBlockThirdPartyCookies(): Bool {
-        return prefs.getBoolean(KEY_BLOCK_COOKIES, yes)
+        return AppData(KEY_BLOCK_COOKIES, yes)
     }
 
     fun setBlockThirdPartyCookies(enabled: Bool) {
-        prefs.edit().putBoolean(KEY_BLOCK_COOKIES, enabled).apply()
+        AppData.put(KEY_BLOCK_COOKIES, enabled)
     }
 
     fun getHttpsMode(): HttpsMode {
-        val name = prefs.getString(KEY_HTTPS_MODE, HttpsMode.PREFER_HTTPS.name)
+        val name = AppData(KEY_HTTPS_MODE, HttpsMode.PREFER_HTTPS.name)
         return try {
             HttpsMode.valueOf(name ?: HttpsMode.PREFER_HTTPS.name)
         } catch (e: Exception) {
@@ -187,19 +186,19 @@ class BrowserPreferences(context: Context) {
     }
 
     fun setHttpsMode(mode: HttpsMode) {
-        prefs.edit().putString(KEY_HTTPS_MODE, mode.name).apply()
+        AppData(KEY_HTTPS_MODE, mode.name)
     }
 
     fun isEnableBackgroundPlay(): Bool {
-        return prefs.getBoolean(KEY_BACKGROUND_PLAY, yes)
+        return AppData(KEY_BACKGROUND_PLAY, yes)
     }
 
     fun setEnableBackgroundPlay(enabled: Bool) {
-        prefs.edit().putBoolean(KEY_BACKGROUND_PLAY, enabled).apply()
+        AppData.put(KEY_BACKGROUND_PLAY, enabled)
     }
 
     fun getDownloadProvider(): DownloadProvider {
-        val name = prefs.getString(KEY_DOWNLOAD_PROVIDER, DownloadProvider.BUILT_IN.name)
+        val name = AppData(KEY_DOWNLOAD_PROVIDER, DownloadProvider.BUILT_IN.name)
         return try {
             DownloadProvider.valueOf(name ?: DownloadProvider.BUILT_IN.name)
         } catch (e: Exception) {
@@ -208,38 +207,42 @@ class BrowserPreferences(context: Context) {
     }
 
     fun setDownloadProvider(provider: DownloadProvider) {
-        prefs.edit().putString(KEY_DOWNLOAD_PROVIDER, provider.name).apply()
+        AppData.put(KEY_DOWNLOAD_PROVIDER, provider.name)
     }
 
     fun isStripTrackingParamsEnabled(): Bool {
-        return prefs.getBoolean(KEY_STRIP_TRACKING_PARAMS, yes)
+        return AppData(KEY_STRIP_TRACKING_PARAMS, yes)
     }
 
     fun setStripTrackingParamsEnabled(enabled: Bool) {
-        prefs.edit().putBoolean(KEY_STRIP_TRACKING_PARAMS, enabled).apply()
+        AppData.put(KEY_STRIP_TRACKING_PARAMS, enabled)
     }
 
     fun isSendPrivacySignalsEnabled(): Boolean {
-        return prefs.getBoolean(KEY_SEND_PRIVACY_SIGNALS, yes)
+        return AppData(KEY_SEND_PRIVACY_SIGNALS, yes)
     }
 
     fun setSendPrivacySignalsEnabled(enabled: Bool) {
-        prefs.edit().putBoolean(KEY_SEND_PRIVACY_SIGNALS, enabled).apply()
+        AppData.put(KEY_SEND_PRIVACY_SIGNALS, enabled)
     }
 
     fun isHideCookieBannersEnabled(): Bool {
-        return prefs.getBoolean(KEY_HIDE_COOKIE_BANNERS, yes)
+        return AppData(KEY_HIDE_COOKIE_BANNERS, yes)
     }
 
     fun setHideCookieBannersEnabled(enabled: Bool) {
-        prefs.edit().putBoolean(KEY_HIDE_COOKIE_BANNERS, enabled).apply()
+        AppData.put(KEY_HIDE_COOKIE_BANNERS, enabled)
     }
 
     fun getDefaultTextZoom(): Int {
-        return prefs.getInt(KEY_DEFAULT_TEXT_ZOOM, 100).coerceIn(50, 200)
+        return AppData(KEY_DEFAULT_TEXT_ZOOM, 100).coerceIn(50, 200)
     }
 
     fun setDefaultTextZoom(zoomPercent: Int) {
-        prefs.edit().putInt(KEY_DEFAULT_TEXT_ZOOM, zoomPercent.coerceIn(50, 200)).apply()
+        AppData.put(KEY_DEFAULT_TEXT_ZOOM, zoomPercent.coerceIn(50, 200))
     }
 }
+
+
+
+

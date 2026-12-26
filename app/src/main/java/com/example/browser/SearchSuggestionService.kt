@@ -37,17 +37,18 @@ object SearchSuggestions {
             var connection: HttpURLConnection? = null
             try {
                 val encodedQuery = URLEncoder.encode(trimmedQuery, "UTF-8")
-                val endpoint = when (searchEngine) {
-                    SearchEngine.GOOGLE -> GOOGLE_SUGGEST_URL + encodedQuery
-                }
+                
+                val endpoint = GOOGLE_SUGGEST_URL + encodedQuery
+                
                 val proxy = ProfileProxyManager.getActiveJavaNetProxy()
+                
                 connection = (URL(endpoint).openConnection(proxy) as HttpURLConnection).apply {
                     requestMethod = "GET"
                     connectTimeout = 2500
                     readTimeout = 2500
                     setRequestProperty("User-Agent", "Mozilla/5.0 (Android; Mobile)")
                     setRequestProperty("Accept", "application/json")
-                    instanceFollowRedirects = true
+                    instanceFollowRedirects = yes
                 }
 
                 if (connection.responseCode != HttpURLConnection.HTTP_OK) {
@@ -56,6 +57,11 @@ object SearchSuggestions {
 
                 val response = connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
                 parseSuggestionsResponse(response, searchEngine, maxResults)
+
+                if (maxResults < 1) return emptyList()
+                parseSuggestionsJson(jsonString, maxResults)
+           
+                
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -63,20 +69,6 @@ object SearchSuggestions {
             } finally {
                 connection?.disconnect()
             }
-        }
-    }
-
-    /** Parses the response format used by the selected provider. */
-    fun parseSuggestionsResponse(
-        jsonString: String,
-        searchEngine: SearchEngine,
-        maxResults: Int
-    ): List<String> {
-        if (maxResults <= 0) return emptyList()
-        return when (searchEngine) {
-            SearchEngine.GOOGLE, SearchEngine.BING -> parseSuggestionsJson(jsonString, maxResults)
-            SearchEngine.DUCKDUCKGO -> parsePhraseObjects(jsonString, maxResults)
-            SearchEngine.BRAVE -> parseBraveSuggestions(jsonString, maxResults)
         }
     }
 

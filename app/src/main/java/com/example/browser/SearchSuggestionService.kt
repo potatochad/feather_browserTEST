@@ -57,8 +57,8 @@ object SearchSuggestions {
 
                 val response = connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
 
-                if (maxResults < 1) return emptyList()
-                parseSuggestionsJson(response, maxResults)
+                if (maxResults < 1) emptyList()
+                else parseSuggestionsJson(response, maxResults)
            
             } catch (e: CancellationException) {
                 throw e

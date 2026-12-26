@@ -295,7 +295,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
 
     fun setReaderTheme(theme: ReaderTheme) { _readerTheme.value = theme }
     fun setReaderFontSize(size: Int) { _readerFontSize.value = size.coerceIn(12, 28) }
-    fun setReaderIsSerif(isSerif: Boolean) { _readerIsSerif.value = isSerif }
+    fun setReaderIsSerif(isSerif: Bool) { _readerIsSerif.value = isSerif }
     fun setReaderArticle(article: ReaderArticle?) { _readerArticle.value = article }
 
     fun openReaderMode() {
@@ -337,7 +337,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         preferences.setThemeMode(mode)
     }
 
-    fun setUseMaterialYou(enabled: Boolean) {
+    fun setUseMaterialYou(enabled: Bool) {
         useMaterialYou.value = enabled
         preferences.setUseMaterialYou(enabled)
     }
@@ -437,7 +437,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         repository.getTopVisitedSites(profileId)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    val dismissedShortcuts: StateFlow<List<String>> = currentProfileId.flatMapLatest { profileId ->
+    val dismissedShortcuts: StateFlow<List<Str>> = currentProfileId.flatMapLatest { profileId ->
         repository.getDismissedShortcuts(profileId)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
@@ -540,7 +540,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     }
 
     /** Clears cookies and site storage for one isolated profile. */
-    fun clearProfileData(profileId: String) {
+    fun clearProfileData(profileId: Str) {
         WebViewProfileManager.clearProfileData(context, profileId)
         FaviconLoader.clearForProfile(profileId)
         Toast.makeText(context, "Cookies and site data cleared", Toast.LENGTH_SHORT).show()
@@ -559,7 +559,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
 
     private var tabsJob: kotlinx.coroutines.Job? = null
 
-    private fun loadTabsForProfile(profileId: String) {
+    private fun loadTabsForProfile(profileId: Str) {
         tabsJob?.cancel()
         tabsJob = viewModelScope.launch {
             repository.getTabsForProfile(profileId).collect { tabs ->
@@ -585,7 +585,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    fun switchProfile(profileId: String) {
+    fun switchProfile(profileId: Str) {
         if (_currentProfileId.value == profileId && !_isPrivateMode.value) {
             dismissSheet()
             return
@@ -598,7 +598,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         performSwitchProfile(profileId)
     }
 
-    fun onProfileUnlockResult(profileId: String, authenticated: Boolean) {
+    fun onProfileUnlockResult(profileId: Str, authenticated: Bool) {
         _pendingUnlockProfile.value = null
         if (authenticated) {
             unlockedProfileIds.add(profileId)
@@ -608,9 +608,9 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    private fun performSwitchProfile(profileId: String) {
+    private fun performSwitchProfile(profileId: Str) {
         val wasPrivate = _isPrivateMode.value
-        _isPrivateMode.value = false
+        _isPrivateMode.value = no
         _currentProfileId.value = profileId
         profiles.value.firstOrNull { it.id == profileId }?.let(::applyProfileSettings)
         _activeTabId.value = ""
@@ -620,10 +620,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         dismissSheet()
     }
 
-    /**
-     * Ends a private session: removes its tab rows, then clears the isolated WebKit
-     * profile once Compose has detached the private WebViews.
-     */
+    
     private fun clearPrivateSessionAsync() {
         viewModelScope.launch {
             repository.clearTabsForProfile(WebViewProfileManager.PRIVATE_PROFILE_ID, true)
@@ -682,10 +679,10 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun createNewProfile(
-        displayName: String,
-        iconName: String,
-        colorHex: String,
-        fingerprintPreset: String = "DEFAULT"
+        displayName: Str,
+        iconName: Str,
+        colorHex: Str,
+        fingerprintPreset: Str = "DEFAULT"
     ) {
         viewModelScope.launch {
             val newProfile = repository.createProfile(
@@ -728,7 +725,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    fun deleteProfile(profileId: String) {
+    fun deleteProfile(profileId: Str) {
         if (profileId == WebViewProfileManager.DEFAULT_PROFILE_ID) return // Protect default profile
         _recentlyClosedTabs.update { list -> list.filterNot { it.profileId == profileId } }
         viewModelScope.launch {
@@ -765,10 +762,10 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun createNewTab(
-        url: String = "",
-        profileId: String = if (_isPrivateMode.value) "private_session" else _currentProfileId.value,
-        isPrivate: Boolean = _isPrivateMode.value,
-        autoDismiss: Boolean = true
+        url: Str = "",
+        profileId: Str = if (_isPrivateMode.value) "private_session" else _currentProfileId.value,
+        isPrivate: Bool = _isPrivateMode.value,
+        autoDismiss: Bool = yes
     ) {
         viewModelScope.launch {
             val tabId = UUID.randomUUID().toString()
@@ -786,7 +783,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    fun selectTab(tabId: String, autoDismiss: Boolean = true) {
+    fun selectTab(tabId: Str, autoDismiss: Bool = yes) {
         val tab = currentTabs.value.find { it.id == tabId }
             ?: BrowserTab(
                 id = tabId,
@@ -827,14 +824,14 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
             val restoredTab = candidate.copy(
                 id = UUID.randomUUID().toString(),
                 lastAccessedAt = System.currentTimeMillis(),
-                isPrivate = false
+                isPrivate = no
             )
             repository.saveTab(restoredTab)
-            activateTab(restoredTab, autoDismiss = false)
+            activateTab(restoredTab, autoDismiss = no)
         }
     }
 
-    fun closeTab(tabId: String) {
+    fun closeTab(tabId: Str) {
         viewModelScope.launch {
             val allTabs = currentTabs.value
             val closedIndex = allTabs.indexOfFirst { it.id == tabId }
@@ -900,8 +897,8 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    fun navigateTo(input: String) {
-        setBarsVisible(true)
+    fun navigateTo(input: Str) {
+        setBarsVisible(yes)
         val rawParsedUrl = UrlUtils.parseInputToUrl(input, searchEngine.value)
         val parsedUrl = UrlSanitizer.sanitize(rawParsedUrl, stripTrackingParams.value)
         val secureUrl = UrlUtils.applyHttpsMode(parsedUrl, httpsMode.value)
@@ -940,10 +937,10 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
                     isSecure = UrlUtils.isHttps(secureUrl),
                     blockedCount = 0,
                     isPrivate = _isPrivateMode.value,
-                    isLoading = true,
+                    isLoading = yes,
                     progress = 10,
-                    canGoBack = false,
-                    canGoForward = false
+                    canGoBack = no,
+                    canGoForward = no
                 )
             } else {
                 _activeTabState.update {
@@ -953,9 +950,9 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
                         isSecure = UrlUtils.isHttps(secureUrl),
                         blockedCount = 0,
                         progress = 10,
-                        isLoading = true,
-                        canGoBack = false,
-                        canGoForward = false,
+                        isLoading = yes,
+                        canGoBack = no,
+                        canGoForward = no,
                         searchMatchCurrent = 0,
                         searchMatchCount = 0
                     )
@@ -982,7 +979,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun reload() {
-        setBarsVisible(true)
+        setBarsVisible(yes)
         val tabId = _activeTabId.value
         if (tabId.isNotBlank()) {
             viewModelScope.launch {
@@ -1005,7 +1002,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun goBack() {
-        setBarsVisible(true)
+        setBarsVisible(yes)
         val tabId = _activeTabId.value
         if (tabId.isNotBlank()) {
             viewModelScope.launch { _webViewActionEvent.emit(WebViewAction.GoBack(targetTabId = tabId)) }
@@ -1013,7 +1010,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun goForward() {
-        setBarsVisible(true)
+        setBarsVisible(yes)
         val tabId = _activeTabId.value
         if (tabId.isNotBlank()) {
             viewModelScope.launch { _webViewActionEvent.emit(WebViewAction.GoForward(targetTabId = tabId)) }
@@ -1021,7 +1018,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun goHome() {
-        setBarsVisible(true)
+        setBarsVisible(yes)
         val tabId = _activeTabId.value
         recordedHistoryUrls.remove(tabId)
         failedMainFrameUrls.remove(tabId)
@@ -1053,8 +1050,8 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun startFindInPage() {
-        setBarsVisible(true)
-        _isFindInPageActive.value = true
+        setBarsVisible(yes)
+        _isFindInPageActive.value = yes
         _findQuery.value = ""
         _activeTabState.update {
             it?.copy(
@@ -1066,7 +1063,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
 
     fun closeFindInPage() {
         val tabId = _activeTabId.value
-        _isFindInPageActive.value = false
+        _isFindInPageActive.value = no
         _findQuery.value = ""
         _activeTabState.update {
             it?.copy(
@@ -1077,7 +1074,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         viewModelScope.launch { _webViewActionEvent.emit(WebViewAction.ClearFindMatches(targetTabId = tabId)) }
     }
 
-    fun setFindQuery(query: String) {
+    fun setFindQuery(query: Str) {
         val tabId = _activeTabId.value
         _findQuery.value = query
         if (query.isBlank()) {
@@ -1093,7 +1090,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    fun findNext(forward: Boolean) {
+    fun findNext(forward: Bool) {
         val tabId = _activeTabId.value
         viewModelScope.launch { _webViewActionEvent.emit(WebViewAction.FindNext(forward, targetTabId = tabId)) }
     }

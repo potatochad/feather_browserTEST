@@ -139,7 +139,7 @@ fun AddressBar(
         isLoadingSuggestions = yes
         delay(150) // rapid typping
         val results = try {
-            SearchSuggestions.ask(trimmed, searchEngine, maxResults = 8, isPrivateMode = isPrivateMode)
+            SearchSuggestions.ask(trimmed, maxResults = 8, isPrivateMode = isPrivateMode)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

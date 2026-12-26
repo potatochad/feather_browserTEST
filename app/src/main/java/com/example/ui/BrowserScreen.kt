@@ -590,16 +590,8 @@ fun BrowserScreen(
                 },
                 onDeleteBookmark = { viewModel.deleteBookmark(it) },
                 onUpdateBookmark = { viewModel.updateBookmark(it) },
-                onExportBookmarks = {
-                    viewModel.exportBookmarksHtml(currentProfile?.displayName ?: "Feather")
-                },
-                onImportBookmarks = { content ->
-                    viewModel.importBookmarks(content) { count ->
-                        Toast.makeText(ctx, "Imported $count bookmarks successfully", Toast.LENGTH_SHORT).show()
-                    }
-                },
                 onDismiss = { viewModel.dismissSheet() },
-                modifier = Modifier.fillMaxSize()
+                modifier = Mod.maxS()
             )
         }
 
@@ -608,7 +600,7 @@ fun BrowserScreen(
             enter = fadeIn(tween(200)) + slideInVertically(tween(250)) { it / 4 },
             exit = fadeOut(tween(150)) + slideOutVertically(tween(200)) { it / 4 }
         ) {
-            BackHandler(enabled = true) {
+            BackHandler {
                 viewModel.dismissSheet()
             }
             HistoryScreen(
@@ -630,7 +622,7 @@ fun BrowserScreen(
             enter = fadeIn(tween(200)) + slideInVertically(tween(250)) { it / 4 },
             exit = fadeOut(tween(150)) + slideOutVertically(tween(200)) { it / 4 }
         ) {
-            BackHandler(enabled = true) {
+            BackHandler {
                 viewModel.dismissSheet()
             }
             DownloadsScreen(
@@ -647,7 +639,7 @@ fun BrowserScreen(
             enter = fadeIn(tween(200)) + slideInVertically(tween(250)) { it / 4 },
             exit = fadeOut(tween(150)) + slideOutVertically(tween(200)) { it / 4 }
         ) {
-            BackHandler(enabled = true) {
+            BackHandler {
                 viewModel.dismissSheet()
             }
             ReaderModeSheet(

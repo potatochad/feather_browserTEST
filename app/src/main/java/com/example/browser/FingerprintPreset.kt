@@ -1,25 +1,30 @@
 package com.example.browser
 
-/**
- * Built-in fingerprint presets that profile identities can impersonate.
- * All presets use authentic Chromium/Chrome device identities to ensure 100%
- * consistency between the browser engine (Blink/V8) and the User-Agent / Client Hints,
- * preventing bot-detection and security checks on modern web platforms (like Reddit, Cloudflare).
- */
+//It just an IDENTITY, like for acccount
+
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.*
+import com.lazy.kotlin.utils.string.*
+import com.lazy.kotlin.utils.save.*
+
+
+
 enum class FingerprintPreset(
-    val displayName: String,
-    val description: String,
-    val userAgent: String,
-    val platform: String,
-    val vendor: String,
+    val displayName: Str,
+    val description: Str,
+    val userAgent: Str,
+    val platform: Str,
+    val vendor: Str,
     val hardwareConcurrency: Int,
     val deviceMemory: Int,
-    val isMobile: Boolean = false
+    val isMobile: Bool = no
 ) {
     DEFAULT(
         displayName = "Native Mobile (Android)",
         description = "Standard Android Chromium mobile browser identity",
-        userAgent = "", // Handled by default WebView UA
+        userAgent = "",
         platform = "Linux armv8l",
         vendor = "Google Inc.",
         hardwareConcurrency = 8,

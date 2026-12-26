@@ -41,36 +41,8 @@ enum class FingerprintPreset(
         deviceMemory = 16,
         isMobile = false
     ),
-    MAC_DESKTOP(
-        displayName = "macOS Sequoia (Chrome)",
-        description = "Apple Silicon Mac running Google Chrome desktop",
-        userAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        platform = "MacIntel",
-        vendor = "Google Inc.",
-        hardwareConcurrency = 12,
-        deviceMemory = 16,
-        isMobile = false
-    ),
-    IPHONE_SAFARI(
-        displayName = "Samsung Galaxy S24 Ultra",
-        description = "Modern flagship Samsung mobile Chrome identity",
-        userAgent = "Mozilla/5.0 (Linux; Android 14; SM-S928B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
-        platform = "Linux armv8l",
-        vendor = "Google Inc.",
-        hardwareConcurrency = 8,
-        deviceMemory = 12,
-        isMobile = true
-    ),
-    LINUX_WORKSTATION(
-        displayName = "Linux Workstation (Chrome)",
-        description = "Clean Linux x86_64 desktop running Google Chrome",
-        userAgent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        platform = "Linux x86_64",
-        vendor = "Google Inc.",
-        hardwareConcurrency = 8,
-        deviceMemory = 8,
-        isMobile = false
-    ),
+
+    //pretends to be X
     ANONYMOUS_STEALTH(
         displayName = "Google Pixel 9 Pro",
         description = "Pure Google Pixel Android 15 mobile Chrome identity",
@@ -83,7 +55,7 @@ enum class FingerprintPreset(
     );
 
     companion object {
-        fun fromString(name: String?): FingerprintPreset {
+        fun fromString(name: Str?): FingerprintPreset {
             if (name.isNullOrBlank()) return DEFAULT
             return try {
                 valueOf(name)

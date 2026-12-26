@@ -9,40 +9,27 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
 import kotlin.coroutines.cancellation.CancellationException
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.*
+import com.lazy.kotlin.utils.string.*
+import com.lazy.kotlin.utils.save.*
 
-/**
- * Fetches query predictions from the search engine selected by the user.
- *
- * Suggestions are deliberately best-effort: the address bar still works when a
- * provider is unavailable, and a provider never gets a query for another
- * provider just because its response format is easier to parse.
- */
-object SearchSuggestionService {
 
-    private const val GOOGLE_SUGGEST_URL =
-        "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&q="
-    private const val DUCKDUCKGO_SUGGEST_URL =
-        "https://duckduckgo.com/ac/?type=list&q="
-    private const val BING_SUGGEST_URL =
-        "https://api.bing.com/osjson.aspx?query="
-    private const val BRAVE_SUGGEST_URL =
-        "https://search.brave.com/api/suggest?q="
 
-    /**
-     * Backwards-compatible Google-only entry point used by older callers/tests.
-     */
-    suspend fun getGoogleSuggestions(query: String, maxResults: Int = 7): List<String> =
-        getSuggestions(query, SearchEngine.GOOGLE, maxResults)
-
-    /** Fetches suggestions from the selected search provider. */
-    suspend fun getSuggestions(
-        query: String,
-        searchEngine: SearchEngine,
+object SearchSuggestions {
+    val GOOGLE_SUGGEST_URL = "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&q="
+    
+    suspend fun ask(
+        query: Str,
         maxResults: Int = 7,
-        isPrivateMode: Boolean = false
-    ): List<String> {
-        // Never leak keystroke-by-keystroke queries to remote autocomplete servers in Private Mode
+        isPrivateMode: Bool = no
+    ): ListStr {
+        val searchEngine = SearchEngine.GOOGLE
+        // Privacy
         if (isPrivateMode) return emptyList()
+        
         val trimmedQuery = query.trim()
         if (trimmedQuery.isBlank() || maxResults <= 0) return emptyList()
 
@@ -52,9 +39,6 @@ object SearchSuggestionService {
                 val encodedQuery = URLEncoder.encode(trimmedQuery, "UTF-8")
                 val endpoint = when (searchEngine) {
                     SearchEngine.GOOGLE -> GOOGLE_SUGGEST_URL + encodedQuery
-                    SearchEngine.DUCKDUCKGO -> DUCKDUCKGO_SUGGEST_URL + encodedQuery
-                    SearchEngine.BING -> BING_SUGGEST_URL + encodedQuery
-                    SearchEngine.BRAVE -> BRAVE_SUGGEST_URL + encodedQuery
                 }
                 val proxy = ProfileProxyManager.getActiveJavaNetProxy()
                 connection = (URL(endpoint).openConnection(proxy) as HttpURLConnection).apply {

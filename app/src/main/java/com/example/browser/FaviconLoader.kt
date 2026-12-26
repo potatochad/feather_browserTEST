@@ -12,24 +12,22 @@ import java.io.InputStream
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.ConcurrentHashMap
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.*
+import com.lazy.kotlin.utils.string.*
+import com.lazy.kotlin.utils.save.*
 
-/**
- * Profile-partitioned, privacy-respecting Favicon Loader.
- *
- * - Partitioned by `(profileId, domain)` so cached favicons never cross-pollinate or reveal
- *   visited domains across isolated profiles.
- * - Fetches directly from the origin site (`https://<domain>/favicon.ico`) routed through the
- *   active profile's proxy (`ProfileProxyManager`) — NEVER sending browsing domains to Google S2
- *   or DuckDuckGo third-party favicon servers!
- * - Suppressed completely in Private Mode (`isPrivate = true`).
- */
+
+
 object FaviconLoader {
-    private val memoryCache = ConcurrentHashMap<String, ImageBitmap>()
-    private val failedKeys = ConcurrentHashMap.newKeySet<String>()
+    private val memoryCache = ConcurrentHashMap<Str, ImageBitmap>()
+    private val failedKeys = ConcurrentHashMap.newKeySet<Str>()
 
-    private fun cacheKey(profileId: String, domain: String): String = "${profileId.ifBlank { "default_personal" }}|$domain"
+    private fun cacheKey(profileId: String, domain: String) = "${profileId.ifBlank { "default_personal" }}|$domain"
 
-    fun clearForProfile(profileId: String) {
+    fun clearForProfile(profileId: Str) {
         val prefix = "${profileId}|"
         memoryCache.keys.removeIf { it.startsWith(prefix) }
         failedKeys.removeIf { it.startsWith(prefix) }
@@ -40,7 +38,7 @@ object FaviconLoader {
         failedKeys.clear()
     }
 
-    fun cacheFromWebViewIcon(profileId: String, url: String?, icon: Bitmap?, isPrivate: Boolean = false) {
+    fun cacheFromWebViewIcon(profileId: Str, url: Str?, icon: Bitmap?, isPrivate: Bool = no) {
         if (isPrivate || url.isNullOrBlank() || icon == null) return
         val domain = UrlUtils.extractDomain(url).trim().lowercase()
         if (domain.isBlank() || domain == "about:blank" || domain == "localhost") return
@@ -50,9 +48,9 @@ object FaviconLoader {
     }
 
     suspend fun loadFavicon(
-        url: String,
-        profileId: String = "default_personal",
-        isPrivate: Boolean = false
+        url: Str,
+        profileId: Str = "default_personal",
+        isPrivate: Bool = false
     ): ImageBitmap? {
         if (isPrivate) return null
         val domain = UrlUtils.extractDomain(url).trim().lowercase()
@@ -80,7 +78,7 @@ object FaviconLoader {
         }
     }
 
-    private fun fetchDirectOriginFavicon(domain: String): Bitmap? {
+    private fun fetchDirectOriginFavicon(domain: Str): Bitmap? {
         val endpoints = listOf(
             "https://$domain/favicon.ico",
             "https://$domain/apple-touch-icon.png"
@@ -95,7 +93,7 @@ object FaviconLoader {
                 connection = url.openConnection(proxy) as HttpURLConnection
                 connection.connectTimeout = 3000
                 connection.readTimeout = 3000
-                connection.instanceFollowRedirects = true
+                connection.instanceFollowRedirects = yes
                 connection.setRequestProperty("User-Agent", "Mozilla/5.0 (Android; Mobile)")
                 connection.connect()
 
@@ -121,9 +119,9 @@ object FaviconLoader {
 
 @Composable
 fun rememberFavicon(
-    url: String,
-    profileId: String = "default_personal",
-    isPrivate: Boolean = false
+    url: Str,
+    profileId: Str = "default_personal",
+    isPrivate: Bool = no
 ): State<ImageBitmap?> {
     val faviconState = remember(url, profileId, isPrivate) { mutableStateOf<ImageBitmap?>(null) }
     LaunchedEffect(url, profileId, isPrivate) {

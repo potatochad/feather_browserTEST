@@ -14,7 +14,6 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.AppDatabase
 import com.example.data.BrowserPreferences
-import com.example.data.BookmarkExportHelper
 import com.example.data.BrowserRepository
 import com.example.data.model.*
 import com.example.privacy.ContentBlocker
@@ -1443,18 +1442,6 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
             }
         } catch (e: Exception) {
             Toast.makeText(context, "Unable to add shortcut: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    fun exportBookmarksHtml(profileName: String = "Feather"): String {
-        return BookmarkExportHelper.exportToNetscapeHtml(bookmarks.value, profileName)
-    }
-
-    fun importBookmarks(rawContent: String, targetProfileId: String = _currentProfileId.value, onComplete: (Int) -> Unit) {
-        viewModelScope.launch {
-            val parsed = BookmarkExportHelper.parseBookmarks(rawContent, targetProfileId)
-            val count = repository.importBookmarks(parsed)
-            onComplete(count)
         }
     }
 

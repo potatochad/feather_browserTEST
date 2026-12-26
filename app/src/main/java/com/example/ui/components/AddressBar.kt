@@ -136,10 +136,10 @@ fun AddressBar(
             return@LaunchedEffect
         }
 
-        isLoadingSuggestions = true
-        delay(150) // Debounce rapid keystrokes
+        isLoadingSuggestions = yes
+        delay(150) // rapid typping
         val results = try {
-            SearchSuggestionService.getSuggestions(trimmed, searchEngine, maxResults = 8, isPrivateMode = isPrivateMode)
+            SearchSuggestions.ask(trimmed, searchEngine, maxResults = 8, isPrivateMode = isPrivateMode)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

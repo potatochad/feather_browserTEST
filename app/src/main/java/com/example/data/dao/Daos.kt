@@ -18,7 +18,7 @@ interface ProfileDao {
     fun getAllProfiles(): Flow<List<BrowserProfile>>
 
     @Query("SELECT * FROM browser_profiles WHERE id = :id LIMIT 1")
-    suspend fun getProfileById(id: String): BrowserProfile?
+    suspend fun getProfileById(id: Str): BrowserProfile?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertProfile(profile: BrowserProfile)

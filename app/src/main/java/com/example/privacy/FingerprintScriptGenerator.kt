@@ -45,24 +45,6 @@ object FingerprintScriptGenerator {
                 )
                 options[gpuVariantIdx % options.size]
             }
-            FingerprintPreset.MAC_DESKTOP -> {
-                val options = arrayOf(
-                    "Google Inc. (Apple)" to "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
-                    "Google Inc. (Apple)" to "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)",
-                    "Google Inc. (Apple)" to "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)"
-                )
-                options[gpuVariantIdx % options.size]
-            }
-            FingerprintPreset.LINUX_WORKSTATION -> {
-                val options = arrayOf(
-                    "Google Inc. (Intel)" to "ANGLE (Intel, Mesa Intel(R) UHD Graphics 770 (ADL-S GT1), OpenGL 4.6)",
-                    "Google Inc. (AMD)" to "ANGLE (AMD, AMD Radeon Graphics (radeonsi, rembrandt, LLVM 17.0.6), OpenGL 4.6)"
-                )
-                options[gpuVariantIdx % options.size]
-            }
-            FingerprintPreset.IPHONE_SAFARI -> {
-                "Qualcomm" to "Adreno (TM) 750"
-            }
             FingerprintPreset.ANONYMOUS_STEALTH -> {
                 "ARM" to "Mali-G715 MC7"
             }

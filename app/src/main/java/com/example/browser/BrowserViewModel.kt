@@ -125,7 +125,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     private var accumulatedScrollY = 0
     private var lastVisibilityToggleTime = 0L
 
-    fun setBarsVisible(visible: Boolean) {
+    fun setBarsVisible(visible: Bool) {
         if (_isBarsVisible.value != visible) {
             _isBarsVisible.value = visible
             lastVisibilityToggleTime = System.currentTimeMillis()
@@ -140,7 +140,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         if (scrollY <= 35) {
             accumulatedScrollY = 0
             if (!_isBarsVisible.value) {
-                _isBarsVisible.value = true
+                _isBarsVisible.value = yes
                 lastVisibilityToggleTime = now
             }
             return
@@ -159,14 +159,14 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         if (accumulatedScrollY > 60) {
             // Scrolling down: hide bars with light debounce to prevent flapping
             if (_isBarsVisible.value && now - lastVisibilityToggleTime > 120) {
-                _isBarsVisible.value = false
+                _isBarsVisible.value = no
                 lastVisibilityToggleTime = now
             }
             accumulatedScrollY = 0
         } else if (accumulatedScrollY < -25) {
             // Scrolling up: show bars promptly without artificial lag or dropped touch frames
             if (!_isBarsVisible.value) {
-                _isBarsVisible.value = true
+                _isBarsVisible.value = yes
                 lastVisibilityToggleTime = now
             }
             accumulatedScrollY = 0
@@ -187,7 +187,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
 
     fun openLinkInNewTab(
         url: String,
-        openInBackground: Boolean = false,
+        openInBackground: Bool = no,
         isPrivate: Boolean = _isPrivateMode.value
     ) {
         val cleanedUrl = UrlSanitizer.sanitize(url, stripTrackingParams.value)
@@ -217,25 +217,25 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
             }
             if (!openInBackground) {
                 if (isPrivate && !_isPrivateMode.value) {
-                    _isPrivateMode.value = true
+                    _isPrivateMode.value = yes
                 } else if (!isPrivate && _isPrivateMode.value) {
-                    _isPrivateMode.value = false
+                    _isPrivateMode.value = no
                 }
                 // The tab Flow may not have emitted the just-inserted tab yet. Activate
                 // it directly so opening a link never shows a blank tab first.
                 activateTab(
                     tab = newTab,
-                    autoDismiss = true
+                    autoDismiss = yes
                 )
             }
         }
     }
 
     // Find in Page state
-    private val _isFindInPageActive = MutableStateFlow(false)
+    private val _isFindInPageActive = MutableStateFlow(no)
     val isFindInPageActive: StateFlow<Boolean> = _isFindInPageActive.asStateFlow()
     private val _findQuery = MutableStateFlow("")
-    val findQuery: StateFlow<String> = _findQuery.asStateFlow()
+    val findQuery: StateFlow<Str> = _findQuery.asStateFlow()
 
     // Settings Preferences
     val preferences = BrowserPreferences(application)
@@ -262,7 +262,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     private val _recentlyClosedTabs = MutableStateFlow<List<BrowserTab>>(emptyList())
     val recentlyClosedTabs: StateFlow<List<BrowserTab>> = _recentlyClosedTabs.asStateFlow()
 
-    val canReopenClosedTab: StateFlow<Boolean> = combine(
+    val canReopenClosedTab: StateFlow<Bool> = combine(
         _recentlyClosedTabs,
         _currentProfileId,
         _isPrivateMode
@@ -285,7 +285,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     private val _readerFontSize = MutableStateFlow(18)
     val readerFontSize: StateFlow<Int> = _readerFontSize.asStateFlow()
 
-    private val _readerIsSerif = MutableStateFlow(true)
+    private val _readerIsSerif = MutableStateFlow(yes)
     val readerIsSerif: StateFlow<Boolean> = _readerIsSerif.asStateFlow()
 
     fun setToolbarPosition(position: ToolbarPosition) {
@@ -347,13 +347,13 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         preferences.setNewTabStyle(style)
     }
 
-    fun setAdBlockEnabled(enabled: Boolean) {
+    fun setAdBlockEnabled(enabled: Bool) {
         isAdBlockEnabled.value = enabled
         preferences.setAdBlockEnabled(enabled)
         updateActiveProfile { it.copy(adBlockEnabled = enabled) }
     }
 
-    fun setBlockThirdPartyCookies(enabled: Boolean) {
+    fun setBlockThirdPartyCookies(enabled: Bool) {
         blockThirdPartyCookies.value = enabled
         preferences.setBlockThirdPartyCookies(enabled)
         updateActiveProfile { it.copy(blockThirdPartyCookies = enabled) }
@@ -364,7 +364,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         preferences.setHttpsMode(mode)
     }
 
-    fun setBackgroundPlay(enabled: Boolean) {
+    fun setBackgroundPlay(enabled: Bool) {
         enableBackgroundPlay.value = enabled
         preferences.setEnableBackgroundPlay(enabled)
         updateActiveProfile { it.copy(backgroundPlayEnabled = enabled) }
@@ -375,17 +375,17 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         preferences.setDownloadProvider(provider)
     }
 
-    fun setStripTrackingParams(enabled: Boolean) {
+    fun setStripTrackingParams(enabled: Bool) {
         stripTrackingParams.value = enabled
         preferences.setStripTrackingParamsEnabled(enabled)
     }
 
-    fun setSendPrivacySignals(enabled: Boolean) {
+    fun setSendPrivacySignals(enabled: Bool) {
         sendPrivacySignals.value = enabled
         preferences.setSendPrivacySignalsEnabled(enabled)
     }
 
-    fun setHideCookieBanners(enabled: Boolean) {
+    fun setHideCookieBanners(enabled: Bool) {
         hideCookieBanners.value = enabled
         preferences.setHideCookieBannersEnabled(enabled)
     }
@@ -396,7 +396,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         preferences.setDefaultTextZoom(clamped)
     }
 
-    fun switchAdjacentTab(next: Boolean) {
+    fun switchAdjacentTab(next: Bool) {
         val tabs = currentTabs.value
         if (tabs.size <= 1) return
         val currentIdx = tabs.indexOfFirst { it.id == _activeTabId.value }
@@ -406,7 +406,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         } else {
             (baseIdx - 1 + tabs.size) % tabs.size
         }
-        selectTab(tabs[targetIdx].id, autoDismiss = false)
+        selectTab(tabs[targetIdx].id, autoDismiss = no)
     }
 
     // Whitelisted domains flow
@@ -468,7 +468,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    fun editQuickShortcut(id: String, title: String, url: String) {
+    fun editQuickShortcut(id: Str, title: Str, url: Str) {
         val parsedUrl = UrlUtils.parseInputToUrl(url)
         viewModelScope.launch {
             if (id.startsWith("auto_")) {
@@ -483,7 +483,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    fun removeQuickShortcut(id: String) {
+    fun removeQuickShortcut(id: Str) {
         viewModelScope.launch {
             if (id.startsWith("auto_")) {
                 val item = quickShortcuts.value.firstOrNull { it.id == id }
@@ -497,10 +497,10 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     }
 
     // Is Current URL Bookmarked
-    val isCurrentUrlBookmarked: StateFlow<Boolean> = combine(bookmarks, _activeTabState) { bList, tab ->
+    val isCurrentUrlBookmarked: StateFlow<Bool> = combine(bookmarks, _activeTabState) { bList, tab ->
         val url = tab?.url ?: ""
-        if (url.isBlank()) false else bList.any { it.url == url }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
+        if (url.isBlank()) no else bList.any { it.url == url }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), no)
 
     init {
         // Initialize ContentBlocker with persistent preferences so blocked statistics survive app restarts

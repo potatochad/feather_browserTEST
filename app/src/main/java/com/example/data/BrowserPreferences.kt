@@ -14,8 +14,6 @@ import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.*
 import com.lazy.kotlin.utils.string.*
 import com.lazy.kotlin.utils.save.*
-import com.example.browser.ToolbarPosition
-
  
 
 class BrowserPreferences(context: Context) {

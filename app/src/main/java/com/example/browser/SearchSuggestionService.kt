@@ -56,12 +56,10 @@ object SearchSuggestions {
                 }
 
                 val response = connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
-                parseSuggestionsResponse(response, searchEngine, maxResults)
 
                 if (maxResults < 1) return emptyList()
-                parseSuggestionsJson(jsonString, maxResults)
+                parseSuggestionsJson(response, maxResults)
            
-                
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -72,11 +70,7 @@ object SearchSuggestions {
         }
     }
 
-    /**
-     * Parses the Google/Bing OpenSearch response format:
-     * ["query", ["suggestion 1", "suggestion 2", ...]]
-     */
-    fun parseSuggestionsJson(jsonString: String, maxResults: Int): List<String> {
+    fun parseSuggestionsJson(jsonString: Str, maxResults: Int): ListStr {
         return try {
             val rootArray = JSONArray(jsonString)
             if (rootArray.length() < 2) return emptyList()
@@ -87,61 +81,8 @@ object SearchSuggestions {
         }
     }
 
-    /** DuckDuckGo returns [{"phrase":"..."}, ...]. */
-    private fun parsePhraseObjects(jsonString: String, maxResults: Int): List<String> {
-        return try {
-            val rootArray = JSONArray(jsonString)
-            val result = mutableListOf<String>()
-            for (i in 0 until rootArray.length()) {
-                val phrase = rootArray.optJSONObject(i)?.optString("phrase", "")?.trim().orEmpty()
-                if (phrase.isNotBlank() && !result.contains(phrase)) result += phrase
-                if (result.size >= maxResults) break
-            }
-            result
-        } catch (e: Exception) {
-            emptyList()
-        }
-    }
-
-    /** Supports the current Brave object shape and its simple array fallback. */
-    private fun parseBraveSuggestions(jsonString: String, maxResults: Int): List<String> {
-        return try {
-            val trimmed = jsonString.trim()
-            if (trimmed.startsWith("[")) {
-                val array = JSONArray(trimmed)
-                val result = mutableListOf<String>()
-                for (i in 0 until array.length()) {
-                    val value = when (val item = array.opt(i)) {
-                        is JSONObject -> item.optString("query", item.optString("phrase", ""))
-                        else -> item?.toString().orEmpty()
-                    }.trim()
-                    if (value.isNotBlank() && !result.contains(value)) result += value
-                    if (result.size >= maxResults) break
-                }
-                result
-            } else {
-                val root = JSONObject(trimmed)
-                val suggestions = root.optJSONArray("suggestions")
-                    ?: root.optJSONArray("results")
-                    ?: return emptyList()
-                val result = mutableListOf<String>()
-                for (i in 0 until suggestions.length()) {
-                    val value = when (val item = suggestions.opt(i)) {
-                        is JSONObject -> item.optString("query", item.optString("phrase", ""))
-                        else -> item?.toString().orEmpty()
-                    }.trim()
-                    if (value.isNotBlank() && !result.contains(value)) result += value
-                    if (result.size >= maxResults) break
-                }
-                result
-            }
-        } catch (e: Exception) {
-            emptyList()
-        }
-    }
-
-    private fun JSONArray.toDistinctStrings(maxResults: Int): List<String> {
-        val result = mutableListOf<String>()
+    private fun JSONArray.toDistinctStrings(maxResults: Int): ListStr {
+        val result = mutableListOf<Str>()
         for (i in 0 until length()) {
             val suggestion = optString(i, "").trim()
             if (suggestion.isNotBlank() && !result.contains(suggestion)) result += suggestion

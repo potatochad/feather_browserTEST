@@ -52,7 +52,6 @@ fun BrowserBottomBar(
     onNextProfile: (() -> Unit)? = null,
     onPrevProfile: (() -> Unit)? = null
 ) {
-    val haptic = LocalHapticFeedback.current
     val profileColor = gray
 
     Box(
@@ -65,7 +64,7 @@ fun BrowserBottomBar(
             shape = FeatherShapes.FloatingDock,
             color = black,
             tonalElevation = 4.dp,
-            border = androidx.compose.foundation.BorderStroke(
+            border = BorderStroke(
                 width = 1.dp,
                 color = lightGray,
             ),
@@ -78,63 +77,15 @@ fun BrowserBottomBar(
             ) {
                 IconButton(
                     onClick = {
-                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onGoHome()
                     },
                     modifier = Mod.s(42)
-                        .testTag("bottom_home_button")
                 ) {
                     Icon(
                         icon = Icons.Default.Home,
-                        color = MaterialTheme.colorScheme.onSurface,
                         size = 22
                     )
-                }
-
-                // Tabs Switcher Pill with Profile Color Pip Indicator
-                Box(
-                    Mod.s(44)
-                        .clip(RoundedCornerShape(14.dp))
-                        .clickable {
-                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                            onOpenTabs()
-                        }
-                        .testTag("bottom_tabs_button"),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Surface(
-                        shape = RoundedCornerShape(10.dp),
-                        color = if (isPrivateMode) PrivateModePurple.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceVariant,
-                        border = androidx.compose.foundation.BorderStroke(
-                            1.5.dp,
-                            if (isPrivateMode) PrivateModePurple.copy(alpha = 0.8f) else MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)
-                        ),
-                        modifier = Mod.defaultMinSize(minWidth = 28.dp, minHeight = 28.dp)
-                    ) {
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Mod.space(6, 3)
-                        ) {
-                            Text(
-                                text = "$tabCount",
-                                fontSize = 12.5.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = if (isPrivateMode) PrivateModePurple else MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-
-                            // Profile signature dot indicator at top-right
-                            if (!isPrivateMode && currentProfile != null) {
-                                Box(
-                                    Mod.s(6)
-                                        .align(Alignment.TopEnd)
-                                        .offset(x = 3.dp, y = (-2).dp)
-                                        .clip(CircleShape)
-                                        .background(profileColor)
-                                )
-                            }
-                        }
-                    }
-                }
+                }   
 
                 // Menu 3-dots Button
                 IconButton(

@@ -69,6 +69,7 @@ import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.ui.*
 import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.string.*
 
 
 
@@ -313,7 +314,7 @@ fun BottomWebBar(
                                         .clickable {
                                             submitNavigation(effectiveClip)
                                         }
-                                        .space(14, 10)
+                                        .space(14, 10),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Icon(
@@ -352,12 +353,11 @@ fun BottomWebBar(
                         if (bangMatch != null) {
                             item(key = "dock_bang_shortcut_item") {
                                 Row(
-                                    Mod
-                                        .maxW()
+                                    Mod.maxW()
                                         .clickable {
                                             submitNavigation(trimmedQuery)
                                         }
-                                        .space(14, 10)
+                                        .space(14, 10),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Icon(
@@ -567,7 +567,6 @@ fun BottomWebBar(
                                 Mod
                                     .maxW()
                                     .clickable {
-                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                         submitNavigation(item)
                                     }
                                     .space(14, 10),
@@ -638,9 +637,7 @@ fun BottomWebBar(
                 }
 
                 Row(
-                    Mod
-                        .maxW()
-                        .weight(1f)
+                    Mod.maxW().weight(1f),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     if (isEditing) {
@@ -840,7 +837,6 @@ fun BottomWebBar(
                             Mod.s(36)
                                 .clip(RoundedCornerShape(12.dp))
                                 .clickable {
-                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                     onOpenTabs()
                                 },
                             contentAlignment = Alignment.Center

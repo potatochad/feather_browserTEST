@@ -337,8 +337,6 @@ fun BrowserScreen(
                             tabCount = currentTabs.size,
                             isPrivateMode = isPrivateMode,
                             currentProfile = currentProfile,
-                            onGoBack = { viewModel.goBack() },
-                            onGoForward = { viewModel.goForward() },
                             onGoHome = { dismissAddressBar(); viewModel.goHome() },
                             onOpenTabs = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.TABS) },
                             onOpenProfiles = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.PROFILES) },

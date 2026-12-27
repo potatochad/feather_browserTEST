@@ -86,23 +86,6 @@ fun BrowserBottomBar(
                         size = 22
                     )
                 }   
-
-                // Menu 3-dots Button
-                IconButton(
-                    onClick = {
-                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onOpenMenu()
-                    },
-                    modifier = Mod
-                        .s(42)
-                        .testTag("bottom_menu_button")
-                ) {
-                    Icon(
-                        icon = Icons.Default.MoreVert,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        size = 22
-                    )
-                }
             }
         }
     }

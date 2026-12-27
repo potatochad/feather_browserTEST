@@ -73,7 +73,7 @@ import com.lazy.kotlin.ui.*
 
 
 @Composable
-fun UnifiedBottomCommandBar(
+fun BottomWebBar(
     activeTab: ActiveTabState?,
     currentProfile: BrowserProfile?,
     isPrivateMode: Bool,

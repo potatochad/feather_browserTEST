@@ -298,8 +298,7 @@ fun BrowserScreen(
                         animationSpec = tween(durationMillis = 180, easing = FastOutSlowInEasing)
                     )
                 ) {
-                    if (toolbarPosition == ToolbarPosition.BOTTOM) {
-                        UnifiedBottomCommandBar(
+                        BottomWebBar(
                             activeTab = activeTabState,
                             currentProfile = currentProfile,
                             isPrivateMode = isPrivateMode,
@@ -330,25 +329,11 @@ fun BrowserScreen(
                             localBookmarks = bookmarks,
                             localHistory = history
                         )
-                    } else {
-                        BrowserBottomBar(
-                            canGoBack = activeTabState?.canGoBack == true,
-                            canGoForward = activeTabState?.canGoForward == true,
-                            tabCount = currentTabs.size,
-                            isPrivateMode = isPrivateMode,
-                            currentProfile = currentProfile,
-                            onGoHome = { dismissAddressBar(); viewModel.goHome() },
-                            onOpenTabs = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.TABS) },
-                            onOpenProfiles = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.PROFILES) },
-                            onNextProfile = { viewModel.switchToNextProfile() },
-                            onPrevProfile = { viewModel.switchToPrevProfile() },
-                            onOpenMenu = { dismissAddressBar(); showMenuSheet = true }
-                        )
-                    }
+                    
                 }
             },
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
-            modifier = Modifier.fillMaxSize()
+            modifier = Mod.maxS()
         ) { innerPadding ->
             val activeTabId = activeTabState?.id ?: ""
             val activeTabProfileId = activeTabState?.profileId

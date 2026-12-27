@@ -621,15 +621,9 @@ fun BottomWebBar(
             shadowElevation = 8.dp,
             border = BorderStroke(
                 width = 1.dp,
-                color = if (isPrivateMode) {
-                    PrivateModePurple.copy(alpha = 0.55f)
-                } else {
-                    MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.85f)
-                }
+                color = gray
             ),
-            modifier = Mod
-                .maxW()
-                .h(56)
+            modifier = Mod.maxW().h(56)
         ) {
             Column(Mod.maxS()) {
                 // Slim Progress Indicator along the top edge of the floating bar
@@ -648,51 +642,21 @@ fun BottomWebBar(
                     Mod
                         .maxW()
                         .weight(1f)
-                        .padding(horizontal = 6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     if (isEditing) {
                         // Full-Width Search Input Mode
-                        IconButton(
-                            onClick = {
-                                isEditing = no
-                                onEditingChanged?.invoke(no)
-                                keyboardController?.hide()
-                                focusManager.clearFocus(force = true)
-                            },
-                            modifier = Mod.s(38)
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Close search",
-                                tint = MaterialTheme.colorScheme.onSurface,
-                                modifier = Mod.s(20)
-                            )
-                        }
 
                         // Search Input Field
                         Surface(
                             shape = RoundedCornerShape(20.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f),
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
-                            modifier = Mod
-                                .weight(1f)
-                                .h(40)
+                            modifier = Mod.weight(1f).h(40)
                         ) {
                             Row(
-                                Mod
-                                    .maxS()
-                                    .padding(horizontal = 10.dp),
+                                Mod.maxS().space(x = 10),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Icon(
-                                    imageVector = Icons.Default.Search,
-                                    contentDescription = "Search",
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Mod.s(18)
-                                )
-                                move(6)
-
                                 BasicTextField(
                                     value = inputText,
                                     onValueChange = { inputText = it },
@@ -746,10 +710,9 @@ fun BottomWebBar(
                                         modifier = Mod.s(36)
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Default.Clear,
-                                            contentDescription = "Clear",
-                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            modifier = Mod.s(16)
+                                            icon = Icons.Default.Clear,
+                                            color = white,
+                                            size = 16
                                         )
                                     }
                                 }
@@ -760,10 +723,9 @@ fun BottomWebBar(
                                         modifier = Mod.s(36)
                                     ) {
                                         Icon(
-                                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                            contentDescription = "Go",
-                                            tint = MaterialTheme.colorScheme.primary,
-                                            modifier = Mod.s(18)
+                                            icon = Icons.AutoMirrored.Filled.ArrowForward,
+                                            color = white,
+                                            size = 18
                                         )
                                     }
                                 }
@@ -775,55 +737,13 @@ fun BottomWebBar(
                             keyboardController?.show()
                         }
                     } else {
-                        // Normal Browsing Mode: Back + Forward + Home + Address Pill + Tabs + Menu
-                        // Back Button
-                        IconButton(
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                onGoBack()
-                            },
-                            enabled = canGoBack,
-                            modifier = Mod
-                                .s(36)
-                                .testTag("bottom_back_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Back",
-                                tint = if (canGoBack) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
-                                modifier = Mod.s(19)
-                            )
-                        }
-
-                        // Forward Button
-                        IconButton(
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                onGoForward()
-                            },
-                            enabled = canGoForward,
-                            modifier = Mod
-                                .s(36)
-                                .testTag("bottom_forward_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                contentDescription = "Forward",
-                                tint = if (canGoForward) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
-                                modifier = Mod.s(19)
-                            )
-                        }
-
                         // Home Button (Shortened URL bar enables always-accessible Home)
                         val isAtHome = activeTab?.url.isNullOrBlank() || activeTab?.url == "about:blank"
                         IconButton(
                             onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 onGoHome()
                             },
-                            modifier = Mod
-                                .s(36)
-                                .testTag("bottom_home_button")
+                            modifier = Mod.s(36)
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Home,

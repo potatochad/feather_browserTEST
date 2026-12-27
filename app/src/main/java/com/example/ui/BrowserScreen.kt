@@ -308,11 +308,8 @@ fun BrowserScreen(
                             isBookmarked = isBookmarked,
                             searchEngine = searchEngine,
                             isEditingExternally = isAddressBarEditing,
-                            onGoBack = { viewModel.goBack() },
-                            onGoForward = { viewModel.goForward() },
                             onGoHome = { dismissAddressBar(); viewModel.goHome() },
                             onOpenTabs = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.TABS) },
-                            onOpenMenu = { dismissAddressBar(); showMenuSheet = true },
                             onOpenPrivacyShield = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.PRIVACY_SHIELD) },
                             onOpenProfiles = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.PROFILES) },
                             onNavigate = {

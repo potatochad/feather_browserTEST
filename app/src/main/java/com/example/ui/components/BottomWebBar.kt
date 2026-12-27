@@ -498,7 +498,7 @@ fun BottomWebBar(
                                     .clickable {
                                         submitNavigation(match.url)
                                     }
-                                    .space(14, 10)
+                                    .space(14, 10),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Icon(

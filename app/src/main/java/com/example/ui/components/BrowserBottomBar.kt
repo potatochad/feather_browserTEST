@@ -3,7 +3,7 @@ package com.example.ui.components
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.*
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
@@ -42,8 +42,6 @@ fun BrowserBottomBar(
     canGoBack: Bool,
     canGoForward: Bool,
     tabCount: Int,
-    onGoBack: Do,
-    onGoForward: Do,
     onGoHome: Do,
     onOpenTabs: Do,
     onOpenMenu: Do,
@@ -55,20 +53,10 @@ fun BrowserBottomBar(
     onPrevProfile: (() -> Unit)? = null
 ) {
     val haptic = LocalHapticFeedback.current
-
-    val profileColor = if (isPrivateMode) {
-        PrivateModePurple
-    } else {
-        try {
-            Color(android.graphics.Color.parseColor(currentProfile?.colorHex ?: "#3B82F6"))
-        } catch (e: Exception) {
-            MaterialTheme.colorScheme.primary
-        }
-    }
+    val profileColor = gray
 
     Box(
-        modifier
-            .maxW()
+        modifier.maxW()
             .windowInsetsPadding(WindowInsets.navigationBars)
             .space(16, 6),
         contentAlignment = Alignment.Center
@@ -88,43 +76,6 @@ fun BrowserBottomBar(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Back Button with tactile feedback
-                IconButton(
-                    onClick = {
-                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onGoBack()
-                    },
-                    enabled = canGoBack,
-                    modifier = Mod
-                        .s(42)
-                        .testTag("bottom_back_button")
-                ) {
-                    Icon(
-                        icon = Icons.AutoMirrored.Filled.ArrowBack,
-                        color = if (canGoBack) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
-                        size = 20
-                    )
-                }
-
-                // Forward Button
-                IconButton(
-                    onClick = {
-                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onGoForward()
-                    },
-                    enabled = canGoForward,
-                    modifier = Mod
-                        .s(42)
-                        .testTag("bottom_forward_button")
-                ) {
-                    Icon(
-                        icon = Icons.AutoMirrored.Filled.ArrowForward,
-                        color = if (canGoForward) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
-                        size = 20
-                    )
-                }
-
-                // Home Button
                 IconButton(
                     onClick = {
                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)

@@ -83,8 +83,6 @@ fun BottomWebBar(
     isBookmarked: Bool,
     searchEngine: SearchEngine = SearchEngine.GOOGLE,
     isEditingExternally: Bool? = null,
-    onGoBack: Do,
-    onGoForward: Do,
     onGoHome: Do,
     onOpenTabs: Do,
     onOpenMenu: Do,
@@ -97,7 +95,7 @@ fun BottomWebBar(
     modifier: Mod = Mod,
     onEditingChanged: ((Bool) -> Unit)? = null,
     onOpenReaderMode: (() -> Unit)? = null,
-    onSwipeTab: ((Boolean) -> Unit)? = null,
+    onSwipeTab: ((Bool) -> Unit)? = null,
     stripTrackingParams: Bool = yes,
     localBookmarks: List<Bookmark> = emptyList(),
     localHistory: List<HistoryItem> = emptyList()
@@ -129,8 +127,7 @@ fun BottomWebBar(
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val currentView = LocalView.current
-    val haptic = LocalHapticFeedback.current
-
+    
     LaunchedEffect(isEditingExternally) {
         if (isEditingExternally == no && isEditing) {
             isEditing = no
@@ -141,16 +138,8 @@ fun BottomWebBar(
         }
     }
 
-    val profileColor = if (isPrivateMode) {
-        PrivateModePurple
-    } else {
-        try {
-            Color(android.graphics.Color.parseColor(currentProfile?.colorHex ?: "#3B82F6"))
-        } catch (e: Exception) {
-            MaterialTheme.colorScheme.primary
-        }
-    }
-
+    val profileColor = gray
+    
     // Intercept back button while editing search/address
     BackHandler(enabled = isEditing) {
         isEditing = no

@@ -85,7 +85,6 @@ fun BottomWebBar(
     isEditingExternally: Bool? = null,
     onGoHome: Do,
     onOpenTabs: Do,
-    onOpenMenu: Do,
     onOpenPrivacyShield: Do,
     onOpenProfiles: Do,
     onNavigate: (Str) -> Unit,
@@ -739,103 +738,46 @@ fun BottomWebBar(
                     } else {
                         // Home Button (Shortened URL bar enables always-accessible Home)
                         val isAtHome = activeTab?.url.isNullOrBlank() || activeTab?.url == "about:blank"
-                        IconButton(
-                            onClick = {
-                                onGoHome()
-                            },
-                            modifier = Mod.s(36)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Home,
-                                contentDescription = "Home",
-                                tint = if (isAtHome) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                                modifier = Mod.s(20)
-                            )
+                        Icon(
+                            icon = Icons.Default.Home,
+                            color = if (isAtHome) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                            size = 20
+                        ){
+                            onGoHome()
                         }
 
-                        // Center Address & Search Pill (Click to activate edit mode, swipe horizontally to switch tabs)
+                        
                         val swipeThresholdPx = with(density) { 56.dp.toPx() }
                         Surface(
                             shape = RoundedCornerShape(20.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f),
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
-                            modifier = Mod
-                                .weight(1f)
-                                .h(40)
+                            modifier = Mod.weight(1f).h(40)
                                 .clip(RoundedCornerShape(20.dp))
-                                .then(
-                                    if (onSwipeTab != null && tabCount > 1) {
-                                        Modifier.pointerInput(tabCount) {
-                                            var totalDragX = 0f
-                                            var triggered = no
-                                            detectHorizontalDragGestures(
-                                                onDragStart = {
-                                                    totalDragX = 0f
-                                                    triggered = no
-                                                },
-                                                onHorizontalDrag = { change, dragAmount ->
-                                                    totalDragX += dragAmount
-                                                    if (!triggered && kotlin.math.abs(totalDragX) >= swipeThresholdPx) {
-                                                        triggered = yes
-                                                        change.consume()
-                                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                                        onSwipeTab(totalDragX < 0f)
-                                                    }
-                                                }
-                                            )
-                                        }
-                                    } else {
-                                        Mod
-                                    }
-                                )
                                 .clickable {
-                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                     isEditing = yes
                                     onEditingChanged?.invoke(yes)
                                     inputText = if (activeTab?.url == "about:blank") TextFieldValue("") else TextFieldValue(activeTab?.url ?: "", TextRange(0, activeTab?.url?.length ?: 0))
                                 }
-                                .testTag("bottom_address_pill")
                         ) {
                             Row(
-                                Mod
-                                    .maxS()
-                                    .padding(horizontal = 8.dp),
+                                Mod.maxS().space(x = 8),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 // Security Lock or Privacy Shield Indicator
                                 if (hasValidUrl) {
                                     Box(
-                                        Mod
-                                            .clip(RoundedCornerShape(8.dp))
+                                        Mod.clip(RoundedCornerShape(8.dp))
                                             .clickable { onOpenPrivacyShield() }
-                                            .padding(2.dp)
+                                            .space(2)
                                     ) {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             Icon(
-                                                imageVector = if (activeTab?.isSecure == true) Icons.Default.Lock else Icons.Default.LockOpen,
-                                                contentDescription = if (activeTab?.isSecure == true) "Secure HTTPS" else "Insecure HTTP",
-                                                tint = if (activeTab?.isSecure == true) Color(0xFF10B981) else Color(0xFFEF4444),
-                                                modifier = Mod.s(14)
+                                                icon = if (activeTab?.isSecure == yes) Icons.Default.Lock else Icons.Default.LockOpen,
+                                                color = if (activeTab?.isSecure == yes) Color(0xFF10B981) else Color(0xFFEF4444),
+                                                size = 14
                                             )
-                                            if ((activeTab?.blockedCount ?: 0) > 0) {
-                                                Spacer(modifier = Modifier.width(2.dp))
-                                                Text(
-                                                    text = "${activeTab?.blockedCount}",
-                                                    fontSize = 10.sp,
-                                                    fontWeight = FontWeight.Bold,
-                                                    color = MaterialTheme.colorScheme.primary
-                                                )
-                                            }
                                         }
                                     }
-                                    move(4)
-                                } else {
-                                    Icon(
-                                        imageVector = Icons.Default.Search,
-                                        contentDescription = "Search",
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                                        modifier = Mod.s(15)
-                                    )
                                     move(4)
                                 }
 
@@ -872,10 +814,9 @@ fun BottomWebBar(
                                             modifier = Mod.s(36)
                                         ) {
                                             Icon(
-                                                imageVector = Icons.Default.Close,
-                                                contentDescription = "Stop",
-                                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                modifier = Mod.s(16)
+                                                icon = Icons.Default.Close,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                size = 16
                                             )
                                         }
                                     } else {
@@ -884,10 +825,9 @@ fun BottomWebBar(
                                             modifier = Mod.s(36)
                                         ) {
                                             Icon(
-                                                imageVector = Icons.Default.Refresh,
-                                                contentDescription = "Reload",
-                                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                modifier = Mod.s(16)
+                                                icon = Icons.Default.Refresh,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                size = 16
                                             )
                                         }
                                     }
@@ -897,65 +837,30 @@ fun BottomWebBar(
 
                         // Tab Switcher Button with Badge
                         Box(
-                            Mod
-                                .s(36)
+                            Mod.s(36)
                                 .clip(RoundedCornerShape(12.dp))
                                 .clickable {
                                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                     onOpenTabs()
-                                }
-                                .testTag("bottom_tabs_button"),
+                                },
                             contentAlignment = Alignment.Center
                         ) {
                             Surface(
                                 shape = RoundedCornerShape(8.dp),
-                                color = if (isPrivateMode) PrivateModePurple.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceVariant,
+                                color = gray,
                                 border = BorderStroke(
                                     1.5.dp,
-                                    if (isPrivateMode) PrivateModePurple.copy(alpha = 0.8f) else MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
+                                    lightGray
                                 ),
-                                modifier = Modifier.defaultMinSize(minWidth = 24.dp, minHeight = 24.dp)
+                                modifier = Mod.defaultMinSize(minWidth = 24.dp, minHeight = 24.dp)
                             ) {
                                 Box(
                                     contentAlignment = Alignment.Center,
-                                    modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
+                                    modifier = Mod.space(5, 2)
                                 ) {
-                                    Text(
-                                        text = "$tabCount",
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = if (isPrivateMode) PrivateModePurple else MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-
-                                    if (!isPrivateMode && currentProfile != null) {
-                                        Box(
-                                            Mod
-                                                .s(5)
-                                                .align(Alignment.TopEnd)
-                                                .offset(x = 2.dp, y = (-2).dp)
-                                                .clip(CircleShape)
-                                                .background(profileColor)
-                                        )
-                                    }
+                                    Text("$tabCount".size(12).bold())
                                 }
                             }
-                        }
-
-                        // Menu Button
-                        IconButton(
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                onOpenMenu()
-                            },
-                            modifier = Mod.s(36)
-                                .testTag("bottom_menu_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.MoreVert,
-                                contentDescription = "Menu",
-                                tint = MaterialTheme.colorScheme.onSurface,
-                                modifier = Mod.s(20)
-                            )
                         }
                     }
                 }

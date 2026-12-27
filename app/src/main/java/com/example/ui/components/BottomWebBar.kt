@@ -221,10 +221,8 @@ fun BottomWebBar(
         modifier = modifier.maxW()
     ) {
         Column(
-            Mod
-                .maxW()
-                .padding(bottom = effectiveBottomInset)
-                .padding(horizontal = 10.dp, vertical = 6.dp)
+            Mod.maxW().space(bottom = effectiveBottomInset)
+                .space(10, 6)
         ) {
             // Search, Bangs, Clipboard & Local Omnibox Suggestions Overlay above the bottom dock
         val trimmedQuery = inputText.text.trim()

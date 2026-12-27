@@ -300,15 +300,14 @@ fun BottomWebBar(
                     }
 
                     LazyColumn(
-                        Mod.maxW()
-                            .heightIn(max = suggestionsMaxHeight - 34.dp)
+                        Mod.maxW().heightIn(max = suggestionsMaxHeight - 34.dp)
                     ) {
                         // Clipboard Paste & Go / Paste & Search action
                         if (effectiveClip != null) {
                             val clipIsUrl = effectiveClip.startsWith("http://", ignoreCase = true) ||
                                 effectiveClip.startsWith("https://", ignoreCase = true) ||
                                 (!effectiveClip.contains(" ") && effectiveClip.contains("."))
-                            item(key = "dock_clipboard_paste_item") {
+                            item(key = "search1") {
                                 Row(
                                     Mod.maxW()
                                         .clickable {
@@ -351,7 +350,7 @@ fun BottomWebBar(
 
                         // Instant !bang shortcut indicator
                         if (bangMatch != null) {
-                            item(key = "dock_bang_shortcut_item") {
+                            item(key = "search2") {
                                 Row(
                                     Mod.maxW()
                                         .clickable {
@@ -398,7 +397,7 @@ fun BottomWebBar(
 
                         // If user typed a direct URL, provide direct navigation option
                         if (trimmedQuery.isNotBlank() && looksLikeUrl) {
-                            item(key = "dock_direct_url_item") {
+                            item(key = "search3") {
                                 Row(
                                     Mod.maxW()
                                         .clickable {
@@ -441,7 +440,7 @@ fun BottomWebBar(
 
                         // Direct search query item
                         if (trimmedQuery.isNotBlank() && bangMatch == null) {
-                            item(key = "dock_direct_search_item") {
+                            item(key = "search4") {
                                 Row(
                                     Mod
                                         .maxW()
@@ -493,8 +492,7 @@ fun BottomWebBar(
                             val isBm = match.kind == OmniboxMatchKind.BOOKMARK
                             val domainLabel = remember(match.url) { UrlUtils.extractDomain(match.url) }
                             Row(
-                                Mod
-                                    .maxW()
+                                Mod.maxW()
                                     .clickable {
                                         submitNavigation(match.url)
                                     }
@@ -564,8 +562,7 @@ fun BottomWebBar(
                             }
 
                             Row(
-                                Mod
-                                    .maxW()
+                                Mod.maxW()
                                     .clickable {
                                         submitNavigation(item)
                                     }
@@ -611,12 +608,11 @@ fun BottomWebBar(
             }
         }
 
-        // Floating Unified Dock Pill
+        // Tabs
         Surface(
             shape = RoundedCornerShape(24.dp),
             color = MaterialTheme.colorScheme.surface.copy(alpha = 0.98f),
             tonalElevation = 4.dp,
-            shadowElevation = 8.dp,
             border = BorderStroke(
                 width = 1.dp,
                 color = gray
@@ -681,8 +677,7 @@ fun BottomWebBar(
                                         }
                                         innerTextField()
                                     },
-                                    modifier = Mod
-                                        .weight(1f)
+                                    modifier = Mod.weight(1f)
                                         .focusRequester(focusRequester)
                                         .onFocusChanged { focusState ->
                                             if (focusState.isFocused && !isEditing) {
@@ -725,6 +720,8 @@ fun BottomWebBar(
                                         )
                                     }
                                 }
+
+                                
                             }
                         }
 
@@ -802,61 +799,25 @@ fun BottomWebBar(
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Mod.weight(1f)
                                 )
-
-                                // Quick Reload / Stop Icon inside the pill
-                                if (hasValidUrl) {
-                                    if (activeTab?.isLoading == true) {
-                                        IconButton(
-                                            onClick = onStop,
-                                            modifier = Mod.s(36)
-                                        ) {
-                                            Icon(
-                                                icon = Icons.Default.Close,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                size = 16
-                                            )
-                                        }
-                                    } else {
-                                        IconButton(
-                                            onClick = onReload,
-                                            modifier = Mod.s(36)
-                                        ) {
-                                            Icon(
-                                                icon = Icons.Default.Refresh,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                size = 16
-                                            )
-                                        }
-                                    }
-                                }
                             }
                         }
 
                         // Tab Switcher Button with Badge
                         Box(
-                            Mod.s(36)
+                            Mod.s(36).transparent()
                                 .clip(RoundedCornerShape(12.dp))
                                 .clickable {
                                     onOpenTabs()
-                                },
+                                }.space(x=5),
                             contentAlignment = Alignment.Center
                         ) {
-                            Surface(
-                                shape = RoundedCornerShape(8.dp),
-                                color = gray,
-                                border = BorderStroke(
-                                    1.5.dp,
-                                    lightGray
-                                ),
-                                modifier = Mod.defaultMinSize(minWidth = 24.dp, minHeight = 24.dp)
-                            ) {
                                 Box(
                                     contentAlignment = Alignment.Center,
                                     modifier = Mod.space(5, 2)
                                 ) {
                                     Text("$tabCount".size(12).bold())
                                 }
-                            }
+                            
                         }
                     }
                 }

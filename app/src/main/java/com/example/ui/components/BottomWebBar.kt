@@ -250,17 +250,14 @@ fun BottomWebBar(
         ) {
             Surface(
                 shape = RoundedCornerShape(18.dp),
-                color = MaterialTheme.colorScheme.surface,
+                color = gray,
                 tonalElevation = 6.dp,
-                shadowElevation = 8.dp,
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.8f)),
-                modifier = Mod
-                    .maxW()
-                    .padding(bottom = 8.dp)
+                modifier = Mod.maxW().space(bottom = 8.dp)
                     .heightIn(max = suggestionsMaxHeight)
             ) {
                 Column(Mod.maxW()) {
-                    // Header for suggestions from the selected search provider
+                    // Header for suggestions
                     Row(
                         Mod
                             .maxW()
@@ -271,7 +268,7 @@ fun BottomWebBar(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 icon = Icons.Default.Search,
-                                color = MaterialTheme.colorScheme.primary,
+                                color = lightGray,
                                 size = 14
                             )
                             move(6)
@@ -286,13 +283,13 @@ fun BottomWebBar(
                             CircularProgressIndicator(
                                 modifier = Mod.s(12),
                                 strokeWidth = 1.5.dp,
-                                color = MaterialTheme.colorScheme.primary
+                                color = lightGray
                             )
                         }
                     }
 
                     HorizontalDivider(
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+                        color = lightGray,
                         thickness = 0.5.dp
                     )
 
@@ -303,8 +300,7 @@ fun BottomWebBar(
                     }
 
                     LazyColumn(
-                        Mod
-                            .maxW()
+                        Mod.maxW()
                             .heightIn(max = suggestionsMaxHeight - 34.dp)
                     ) {
                         // Clipboard Paste & Go / Paste & Search action
@@ -314,14 +310,11 @@ fun BottomWebBar(
                                 (!effectiveClip.contains(" ") && effectiveClip.contains("."))
                             item(key = "dock_clipboard_paste_item") {
                                 Row(
-                                    Mod
-                                        .maxW()
+                                    Mod.maxW()
                                         .clickable {
-                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                             submitNavigation(effectiveClip)
                                         }
-                                        .padding(horizontal = 14.dp, vertical = 10.dp)
-                                        .testTag("dock_suggestion_paste_and_go"),
+                                        .space(14, 10)
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Icon(
@@ -363,11 +356,9 @@ fun BottomWebBar(
                                     Mod
                                         .maxW()
                                         .clickable {
-                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                             submitNavigation(trimmedQuery)
                                         }
-                                        .padding(horizontal = 14.dp, vertical = 10.dp)
-                                        .testTag("dock_suggestion_bang_shortcut"),
+                                        .space(14, 10)
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Icon(
@@ -400,7 +391,7 @@ fun BottomWebBar(
                                     )
                                 }
                                 HorizontalDivider(
-                                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
+                                    color = lightGray,
                                     thickness = 0.5.dp
                                 )
                             }
@@ -410,13 +401,11 @@ fun BottomWebBar(
                         if (trimmedQuery.isNotBlank() && looksLikeUrl) {
                             item(key = "dock_direct_url_item") {
                                 Row(
-                                    Mod
-                                        .maxW()
+                                    Mod.maxW()
                                         .clickable {
-                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                             submitNavigation(trimmedQuery)
                                         }
-                                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                                        .space(14, 10),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Icon(
@@ -445,7 +434,7 @@ fun BottomWebBar(
                                     )
                                 }
                                 HorizontalDivider(
-                                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
+                                    color = lightGray,
                                     thickness = 0.5.dp
                                 )
                             }
@@ -458,10 +447,9 @@ fun BottomWebBar(
                                     Mod
                                         .maxW()
                                         .clickable {
-                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                             submitNavigation(trimmedQuery)
                                         }
-                                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                                        .space(14, 10),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Icon(
@@ -484,15 +472,14 @@ fun BottomWebBar(
                                         modifier = Modifier.weight(1f)
                                     )
                                     Icon(
-                                        imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                                        modifier = Mod.s(16)
+                                        icon = Icons.AutoMirrored.Filled.ArrowForward,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                                        size = 16
                                     )
                                 }
-                                if (localMatches.isNotEmpty() || suggestions.isNotEmpty()) {
+                                if (localMatches.notEmpty || suggestions.notEmpty) {
                                     HorizontalDivider(
-                                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
+                                        color = lightGray,
                                         thickness = 0.5.dp
                                     )
                                 }
@@ -510,18 +497,15 @@ fun BottomWebBar(
                                 Mod
                                     .maxW()
                                     .clickable {
-                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                         submitNavigation(match.url)
                                     }
-                                    .padding(horizontal = 14.dp, vertical = 10.dp)
-                                    .testTag("dock_local_omnibox_suggestion_$index"),
+                                    .space(14, 10)
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Icon(
-                                    imageVector = if (isBm) Icons.Default.Bookmark else Icons.Default.History,
-                                    contentDescription = null,
-                                    tint = if (isBm) Color(0xFFF59E0B) else MaterialTheme.colorScheme.primary,
-                                    modifier = Mod.s(16)
+                                    icon = if (isBm) Icons.Default.Bookmark else Icons.Default.History,
+                                    color = if (isBm) Color(0xFFF59E0B) else MaterialTheme.colorScheme.primary,
+                                    size = 16
                                 )
                                 move(10)
                                 
@@ -543,15 +527,14 @@ fun BottomWebBar(
                                     )
                                 }
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Mod.s(15)
+                                    icon = Icons.AutoMirrored.Filled.ArrowForward,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    size = 15
                                 )
                             }
                             if (index < localMatches.lastIndex || suggestions.isNotEmpty()) {
                                 HorizontalDivider(
-                                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
+                                    color = lightGray,
                                     thickness = 0.5.dp
                                 )
                             }
@@ -571,7 +554,7 @@ fun BottomWebBar(
                             val annotatedText = remember(trimmedQuery, item) {
                                 buildAnnotatedString {
                                     if (lowerSug.startsWith(lowerTrimmed)) {
-                                        append(item.substring(0, lowerTrimmed.length))
+                                        append(item.fromTo(0, lowerTrimmed.length))
                                         pushStyle(SpanStyle(fontWeight = FontWeight.Bold))
                                         append(item.substring(lowerTrimmed.length))
                                         pop()
@@ -588,14 +571,13 @@ fun BottomWebBar(
                                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                         submitNavigation(item)
                                     }
-                                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                                    .space(14, 10),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.TrendingUp,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                                    modifier = Mod.s(16)
+                                    icon = Icons.Default.TrendingUp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                                    size = 16
                                 )
                                 move(10)
                                 Text(
@@ -613,16 +595,15 @@ fun BottomWebBar(
                                     modifier = Mod.s(36)
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.NorthWest,
-                                        contentDescription = "Insert query into search",
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                                        modifier = Mod.s(14)
+                                        icon = Icons.Default.NorthWest,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                                        size = 14
                                     )
                                 }
                             }
                             if (index < filteredSuggestions.lastIndex) {
                                 HorizontalDivider(
-                                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
+                                    color = lightGray,
                                     thickness = 0.5.dp
                                 )
                             }

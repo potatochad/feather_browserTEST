@@ -73,34 +73,18 @@ fun BrowserBottomBar(
             .space(16, 6),
         contentAlignment = Alignment.Center
     ) {
-        // Floating Ergonomic Command Dock Pill
         Surface(
             shape = FeatherShapes.FloatingDock,
-            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.98f),
+            color = black,
             tonalElevation = 4.dp,
-            shadowElevation = 8.dp,
             border = androidx.compose.foundation.BorderStroke(
                 width = 1.dp,
-                color = if (isPrivateMode) {
-                    PrivateModePurple.copy(alpha = 0.55f)
-                } else {
-                    MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.85f)
-                }
+                color = lightGray,
             ),
-            modifier = Mod
-                .maxW()
-                .h(FeatherDimensions.BottomBarHeight)
-                .shadow(
-                    elevation = 10.dp,
-                    shape = FeatherShapes.FloatingDock,
-                    ambientColor = Color(0x33000000),
-                    spotColor = Color(0x40000000)
-                )
+            modifier = Mod.maxW().h(FeatherDimensions.BottomBarHeight)
         ) {
             Row(
-                modifier = Mod
-                    .maxS()
-                    .space(x = 10),
+                modifier = Mod.maxS().space(x = 10),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {

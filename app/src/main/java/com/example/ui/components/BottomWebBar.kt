@@ -165,7 +165,7 @@ fun BottomWebBar(
     
     if (isEditing) {
         Row(
-            Mod.weight(1f).h(40).background(gray, RoundedCornerShape(20.dp)).space(x = 10),
+            Mod.h(40).background(gray, RoundedCornerShape(20.dp)).space(x = 10),
             verticalAlignment = Alignment.CenterVertically
         ) {
             BasicTextField(
@@ -234,7 +234,7 @@ fun BottomWebBar(
         Surface(
             shape = RoundedCornerShape(20.dp),
             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f),
-            modifier = Mod.weight(1f).h(40)
+            modifier = Mod.h(40)
                 .clip(RoundedCornerShape(20.dp))
                 .clickable {
                     isEditing = yes                    

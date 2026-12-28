@@ -183,8 +183,8 @@ fun BrowserScreen(
 
 
         LazyScreen(
-         top = { 
-             BottomWebBar(
+            top = { 
+                BottomWebBar(
                             activeTab = activeTabState,
                             currentProfile = currentProfile,
                             isPrivateMode = isPrivateMode,

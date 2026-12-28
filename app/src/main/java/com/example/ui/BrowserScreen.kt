@@ -207,8 +207,6 @@ fun BrowserScreen(
                             onOpenReaderMode = { viewModel.openReaderMode() },
                             onSwipeTab = { next -> viewModel.switchAdjacentTab(next) },
                             stripTrackingParams = stripTrackingParams,
-                            localBookmarks = bookmarks,
-                            localHistory = history
                         )
                     
                 

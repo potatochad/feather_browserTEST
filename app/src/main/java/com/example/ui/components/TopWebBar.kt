@@ -75,7 +75,7 @@ import androidx.compose.foundation.layout.RowScope
 
 
 @Composable
-fun RowScope.BottomWebBar(
+fun RowScope.TopWebBar(
     activeTab: ActiveTabState?,
     currentProfile: BrowserProfile?,
     isPrivateMode: Bool,
@@ -262,7 +262,7 @@ fun RowScope.BottomWebBar(
                 }
                 
                 Text(
-                    text = displayText,
+                    text = displayText.white(),
                     fontSize = 13.sp,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Mod.weight(1f)                

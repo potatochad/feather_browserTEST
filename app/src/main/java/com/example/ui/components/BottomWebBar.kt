@@ -97,8 +97,6 @@ fun BottomWebBar(
     onOpenReaderMode: (() -> Unit)? = null,
     onSwipeTab: ((Bool) -> Unit)? = null,
     stripTrackingParams: Bool = yes,
-    localBookmarks: List<Bookmark> = emptyList(),
-    localHistory: List<HistoryItem> = emptyList()
 ) {
     val context = LocalContext.current
     var isEditing by r(no)
@@ -117,8 +115,6 @@ fun BottomWebBar(
             inputText = TextFieldValue(activeTab?.url ?: "")
         }
     }
-
-    val profileColor = gray
     
     // Intercept back button while editing search/address
     BackHandler(enabled = isEditing) {
@@ -232,16 +228,6 @@ fun BottomWebBar(
                                         }
                                 )
 
-                                if (inputText.text.isNotEmpty()) {
-                                        Icon(
-                                            icon = Icons.Default.Clear,
-                                            color = white,
-                                            size = 16
-                                        ){
-                                            inputText = TextFieldValue("")
-                                        }
-                                }
-
                                 if (inputText.text.isNotBlank()) {
                                         Icon(
                                             icon = Icons.AutoMirrored.Filled.ArrowForward,
@@ -257,7 +243,7 @@ fun BottomWebBar(
                             }
                         }
 
-                        LaunchedEffect(Unit) {
+                        RunOnce {
                             focusRequester.requestFocus()
                             keyboardController?.show()
                         }

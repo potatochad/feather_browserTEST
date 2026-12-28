@@ -170,15 +170,8 @@ fun BottomWebBar(
             
         Surface(
             shape = RoundedCornerShape(24.dp),
-            border = BorderStroke(
-                width = 1.dp,
-                color = lightGray
-            ),
             modifier = Mod.maxW().h(56).space(5)
         ) {
-            Column(Mod.maxS()) {
-                move(40)
-
                 Row(
                     Mod.maxW().weight(1f),
                     verticalAlignment = Alignment.CenterVertically
@@ -317,7 +310,7 @@ fun BottomWebBar(
                         }
                     }
                 }
-            }
+            
         }
     }
 }

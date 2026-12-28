@@ -215,15 +215,10 @@ fun BottomWebBar(
         .coerceIn(160.dp, 440.dp)
 
     Surface(
-        color = MaterialTheme.colorScheme.surface,
-        tonalElevation = 3.dp,
-        border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+        color = black,
         modifier = modifier.maxW()
     ) {
-        Column(
-            Mod.maxW().space(bottom = effectiveBottomInset)
-                .space(10, 6)
-        ) {
+        Column(Mod.maxW().space(10, 6)) {
             // Search, Bangs, Clipboard & Local Omnibox Suggestions Overlay above the bottom dock
         val trimmedQuery = inputText.text.trim()
         val bangMatch = remember(trimmedQuery) { OmniboxBangs.resolve(trimmedQuery) }
@@ -252,16 +247,12 @@ fun BottomWebBar(
                 shape = RoundedCornerShape(18.dp),
                 color = gray,
                 tonalElevation = 6.dp,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.8f)),
                 modifier = Mod.maxW().space(bottom = 8.dp)
                     .heightIn(max = suggestionsMaxHeight)
             ) {
                 Column(Mod.maxW()) {
-                    // Header for suggestions
                     Row(
-                        Mod
-                            .maxW()
-                            .padding(horizontal = 14.dp, vertical = 7.dp),
+                        Mod.maxW().space(14, 7),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
@@ -342,7 +333,7 @@ fun BottomWebBar(
                                     )
                                 }
                                 HorizontalDivider(
-                                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
+                                    color = lightGray,
                                     thickness = 0.5.dp
                                 )
                             }
@@ -442,8 +433,7 @@ fun BottomWebBar(
                         if (trimmedQuery.isNotBlank() && bangMatch == null) {
                             item(key = "search4") {
                                 Row(
-                                    Mod
-                                        .maxW()
+                                    Mod.maxW()
                                         .clickable {
                                             submitNavigation(trimmedQuery)
                                         }
@@ -608,16 +598,13 @@ fun BottomWebBar(
             }
         }
 
-        // Tabs
         Surface(
             shape = RoundedCornerShape(24.dp),
-            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.98f),
-            tonalElevation = 4.dp,
             border = BorderStroke(
                 width = 1.dp,
-                color = gray
+                color = lightGray
             ),
-            modifier = Mod.maxW().h(56)
+            modifier = Mod.maxW().h(56).space(5)
         ) {
             Column(Mod.maxS()) {
                 // Slim Progress Indicator along the top edge of the floating bar
@@ -808,7 +795,7 @@ fun BottomWebBar(
                                 .clip(RoundedCornerShape(12.dp))
                                 .clickable {
                                     onOpenTabs()
-                                }.space(x=5),
+                                }.space(7),
                             contentAlignment = Alignment.Center
                         ) {
                                 Box(

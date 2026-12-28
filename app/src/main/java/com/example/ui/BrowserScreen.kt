@@ -216,7 +216,7 @@ fun BrowserScreen(
          scroll = no,
          divider = yes,
          dividerP = no,
-         topH = 100,
+         topH = 50,
         ) {
             val activeTabId = activeTabState?.id ?: ""
             val activeTabProfileId = activeTabState?.profileId

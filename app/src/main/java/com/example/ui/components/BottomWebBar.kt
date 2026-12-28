@@ -112,7 +112,6 @@ fun BottomWebBar(
     LaunchedEffect(isEditingExternally) {
         if (isEditingExternally == no && isEditing) {
             isEditing = no
-            suggestions = emptyList()
             keyboardController?.hide()
             focusManager.clearFocus(force = yes)
             inputText = TextFieldValue(activeTab?.url ?: "")
@@ -134,7 +133,6 @@ fun BottomWebBar(
         if (textToSubmit.isNotBlank()) {
             isEditing = no
             onEditingChanged?.invoke(no)
-            suggestions = emptyList()
             keyboardController?.hide()
             focusManager.clearFocus(force = yes)
             try {
@@ -229,7 +227,6 @@ fun BottomWebBar(
                                                 onEditingChanged?.invoke(yes)
                                             } else if (!focusState.isFocused && isEditing) {
                                                 isEditing = no
-                                                suggestions = emptyList()
                                                 onEditingChanged?.invoke(no)
                                             }
                                         }
@@ -242,7 +239,6 @@ fun BottomWebBar(
                                             size = 16
                                         ){
                                             inputText = TextFieldValue("")
-                                            suggestions = emptyList()
                                         }
                                 }
 

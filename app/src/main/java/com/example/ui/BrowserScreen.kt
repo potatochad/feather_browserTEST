@@ -162,7 +162,7 @@ fun BrowserScreen(
         AppThemeMode.SYSTEM -> systemInDark
     }
 
-    Box(modifier = modifier.fillMaxSize()) {
+    Box(modifier.maxS) {
         // Hardware back press handling for main browser
         BackHandler(enabled = activeSheet == ActiveSheet.NONE) {
             if (isAddressBarEditing) {
@@ -328,8 +328,7 @@ fun BrowserScreen(
 
                 if (isHome) {
                     Box(
-                        Mod
-                            .maxS()
+                        Mod.maxS()
                             .zIndex(10f)
                             .background(MaterialTheme.colorScheme.background)
                     ) {
@@ -361,7 +360,7 @@ fun BrowserScreen(
             enter = fadeIn(tween(200)) + slideInVertically(tween(250)) { it / 4 },
             exit = fadeOut(tween(150)) + slideOutVertically(tween(200)) { it / 4 }
         ) {
-            BackHandler(enabled = true) {
+            BackHandler {
                 viewModel.dismissSheet()
             }
             TabsManagerScreen(

@@ -180,9 +180,11 @@ fun BrowserScreen(
             }
         }
 
-        Scaffold(
-            topBar = {
-                        BottomWebBar(
+
+
+        LazyScreen(
+         top = { 
+             BottomWebBar(
                             activeTab = activeTabState,
                             currentProfile = currentProfile,
                             isPrivateMode = isPrivateMode,
@@ -208,12 +210,13 @@ fun BrowserScreen(
                             onSwipeTab = { next -> viewModel.switchAdjacentTab(next) },
                             stripTrackingParams = stripTrackingParams,
                         )
-                    
-                
-            },
-            contentWindowInsets = WindowInsets(0, 0, 0, 0),
-            modifier = Mod.maxS()
-        ) { innerPadding ->
+         },
+         backIcon = no,
+         scroll = no,
+         divider = yes,
+         dividerP = no,
+         topH: Int = 200,
+        ) {
             val activeTabId = activeTabState?.id ?: ""
             val activeTabProfileId = activeTabState?.profileId
             val activeTabUrl = activeTabState?.url

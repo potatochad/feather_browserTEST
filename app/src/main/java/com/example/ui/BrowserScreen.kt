@@ -162,7 +162,7 @@ fun BrowserScreen(
         AppThemeMode.SYSTEM -> systemInDark
     }
 
-    Box(modifier.maxS) {
+    Box(modifier.maxS()) {
         // Hardware back press handling for main browser
         BackHandler(enabled = activeSheet == ActiveSheet.NONE) {
             if (isAddressBarEditing) {

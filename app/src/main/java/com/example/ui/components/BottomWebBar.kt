@@ -103,26 +103,7 @@ fun BottomWebBar(
     val context = LocalContext.current
     var isEditing by r(no)
     var inputText by remember(activeTab?.url) { mutableStateOf(TextFieldValue(activeTab?.url ?: "")) }
-    var suggestions by r<List<Str>>(emptyList())
-    var isLoadingSuggestions by r(no)
-    var clipboardCandidate by r<Str?>(null)
-
-    LaunchedEffect(isEditing) {
-        if (isEditing) {
-            clipboardCandidate = try {
-                val cm = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
-                val raw = cm?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(context)?.toString()?.trim()
-                raw?.takeIf { it.isNotBlank() && it.length <= 2048 }?.let {
-                    com.example.privacy.UrlSanitizer.sanitize(it, stripTrackingParams)
-                }
-            } catch (_: Throwable) {
-                null
-            }
-        } else {
-            clipboardCandidate = null
-        }
-    }
-
+    
     val focusRequester = r { FocusRequester() }
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -202,29 +183,16 @@ fun BottomWebBar(
             modifier = Mod.maxW().h(56).space(5)
         ) {
             Column(Mod.maxS()) {
-                // Slim Progress Indicator along the top edge of the floating bar
-                if (isPageLoading) {
-                    LinearProgressIndicator(
-                        progress = { animatedProgress },
-                        modifier = Mod.maxW().h(3),
-                        color = profileColor,
-                        trackColor = profileColor.copy(alpha = 0.12f)
-                    )
-                } else {
-                    move(h=3)
-                }
+                move(h=3)
 
                 Row(
                     Mod.maxW().weight(1f),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     if (isEditing) {
-                        // Full-Width Search Input Mode
-
-                        // Search Input Field
                         Surface(
                             shape = RoundedCornerShape(20.dp),
-                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f),
+                            color = gray,
                             modifier = Mod.weight(1f).h(40)
                         ) {
                             Row(
@@ -236,10 +204,9 @@ fun BottomWebBar(
                                     onValueChange = { inputText = it },
                                     singleLine = yes,
                                     textStyle = TextStyle(
-                                        color = MaterialTheme.colorScheme.onSurface,
+                                        color = white,
                                         fontSize = 14.sp
                                     ),
-                                    cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                                     keyboardOptions = KeyboardOptions(
                                         imeAction = ImeAction.Search,
                                         keyboardType = KeyboardType.Uri
@@ -249,13 +216,8 @@ fun BottomWebBar(
                                         onGo = { submitNavigation(inputText.text) }
                                     ),
                                     decorationBox = { innerTextField ->
-                                        if (inputText.text.isEmpty()) {
-                                            Text(
-                                                text = "Search or type URL",
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                                                fontSize = 14.sp,
-                                                maxLines = 1
-                                            )
+                                        if (inputText.text.empty) {
+                                            Text("Search or type URL")
                                         }
                                         innerTextField()
                                     },
@@ -263,44 +225,36 @@ fun BottomWebBar(
                                         .focusRequester(focusRequester)
                                         .onFocusChanged { focusState ->
                                             if (focusState.isFocused && !isEditing) {
-                                                isEditing = true
-                                                onEditingChanged?.invoke(true)
+                                                isEditing = yes
+                                                onEditingChanged?.invoke(yes)
                                             } else if (!focusState.isFocused && isEditing) {
-                                                isEditing = false
+                                                isEditing = no
                                                 suggestions = emptyList()
-                                                onEditingChanged?.invoke(false)
+                                                onEditingChanged?.invoke(no)
                                             }
                                         }
-                                        .testTag("unified_address_input")
                                 )
 
                                 if (inputText.text.isNotEmpty()) {
-                                    IconButton(
-                                        onClick = {
-                                            inputText = TextFieldValue("")
-                                            suggestions = emptyList()
-                                        },
-                                        modifier = Mod.s(36)
-                                    ) {
                                         Icon(
                                             icon = Icons.Default.Clear,
                                             color = white,
                                             size = 16
-                                        )
-                                    }
+                                        ){
+                                            inputText = TextFieldValue("")
+                                            suggestions = emptyList()
+                                        }
                                 }
 
                                 if (inputText.text.isNotBlank()) {
-                                    IconButton(
-                                        onClick = { submitNavigation(inputText.text) },
-                                        modifier = Mod.s(36)
-                                    ) {
                                         Icon(
                                             icon = Icons.AutoMirrored.Filled.ArrowForward,
                                             color = white,
                                             size = 18
-                                        )
-                                    }
+                                        ){
+                                            submitNavigation(inputText.text) 
+                                        }
+                                    
                                 }
 
                                 
@@ -316,7 +270,7 @@ fun BottomWebBar(
                         val isAtHome = activeTab?.url.isNullOrBlank() || activeTab?.url == "about:blank"
                         Icon(
                             icon = Icons.Default.Home,
-                            color = if (isAtHome) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                            color = white,
                             size = 20
                         ){
                             onGoHome()

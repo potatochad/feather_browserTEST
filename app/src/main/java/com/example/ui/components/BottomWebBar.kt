@@ -181,7 +181,7 @@ fun BottomWebBar(
             modifier = Mod.maxW().h(56).space(5)
         ) {
             Column(Mod.maxS()) {
-                move(h=3)
+                move(40)
 
                 Row(
                     Mod.maxW().weight(1f),
@@ -289,25 +289,6 @@ fun BottomWebBar(
                                 Mod.maxS().space(x = 8),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                // Security Lock or Privacy Shield Indicator
-                                if (hasValidUrl) {
-                                    Box(
-                                        Mod.clip(RoundedCornerShape(8.dp))
-                                            .clickable { onOpenPrivacyShield() }
-                                            .space(2)
-                                    ) {
-                                        Row(verticalAlignment = Alignment.CenterVertically) {
-                                            Icon(
-                                                icon = if (activeTab?.isSecure == yes) Icons.Default.Lock else Icons.Default.LockOpen,
-                                                color = if (activeTab?.isSecure == yes) Color(0xFF10B981) else Color(0xFFEF4444),
-                                                size = 14
-                                            )
-                                        }
-                                    }
-                                    move(4)
-                                }
-
-                                // Domain / URL / Title display
                                 val displayText = remember(activeTab?.url, activeTab?.title) {
                                     val url = activeTab?.url ?: ""
                                     if (url.isBlank() || url == "about:blank") {
@@ -324,10 +305,7 @@ fun BottomWebBar(
 
                                 Text(
                                     text = displayText,
-                                    fontSize = 13.5.sp,
-                                    fontWeight = if (hasValidUrl) FontWeight.Medium else FontWeight.Normal,
-                                    color = if (hasValidUrl) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                                    maxLines = 1,
+                                    fontSize = 13.sp,
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Mod.weight(1f)
                                 )

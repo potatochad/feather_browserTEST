@@ -123,7 +123,7 @@ fun BottomWebBar(
         }
     }
 
-    val focusRequester = remember { FocusRequester() }
+    val focusRequester = r { FocusRequester() }
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val currentView = LocalView.current
@@ -186,10 +186,6 @@ fun BottomWebBar(
     } else {
         navBarBottomDp
     }
-
-    // Calculate maximum available height for suggestions so it never collides with status bar or dock
-    val suggestionsMaxHeight = (screenHeightDp - effectiveBottomInset - statusBarTopDp - 76.dp)
-        .coerceIn(160.dp, 440.dp)
 
     Surface(
         color = black,

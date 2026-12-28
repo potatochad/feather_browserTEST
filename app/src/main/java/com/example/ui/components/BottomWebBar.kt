@@ -162,156 +162,134 @@ fun BottomWebBar(
         navBarBottomDp
     }
 
-    Surface(
-        color = black,
-        modifier = modifier.maxW()
-    ) {
-        Column(Mod.maxW().space(10, 6)) {
-            
-        Surface(
-            shape = RoundedCornerShape(24.dp),
-            modifier = Mod.maxW().h(56).space(5)
+    
+    if (isEditing) {
+        Row(
+            Mod.weight(1f).h(40).background(gray, RoundedCornerShape(20.dp)).space(x = 10),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-                Row(
-                    Mod.maxW().weight(1f),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    if (isEditing) {
-                        Surface(
-                            shape = RoundedCornerShape(20.dp),
-                            color = gray,
-                            modifier = Mod.weight(1f).h(40)
-                        ) {
-                            Row(
-                                Mod.maxS().space(x = 10),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                BasicTextField(
-                                    value = inputText,
-                                    onValueChange = { inputText = it },
-                                    singleLine = yes,
-                                    textStyle = TextStyle(
-                                        color = white,
-                                        fontSize = 14.sp
-                                    ),
-                                    keyboardOptions = KeyboardOptions(
-                                        imeAction = ImeAction.Search,
-                                        keyboardType = KeyboardType.Uri
-                                    ),
-                                    keyboardActions = KeyboardActions(
-                                        onSearch = { submitNavigation(inputText.text) },
-                                        onGo = { submitNavigation(inputText.text) }
-                                    ),
-                                    decorationBox = { innerTextField ->
-                                        if (inputText.text.empty) {
-                                            Text("Search or type URL")
-                                        }
-                                        innerTextField()
-                                    },
-                                    modifier = Mod.weight(1f)
-                                        .focusRequester(focusRequester)
-                                        .onFocusChanged { focusState ->
-                                            if (focusState.isFocused && !isEditing) {
-                                                isEditing = yes
-                                                onEditingChanged?.invoke(yes)
-                                            } else if (!focusState.isFocused && isEditing) {
-                                                isEditing = no
-                                                onEditingChanged?.invoke(no)
-                                            }
-                                        }
-                                )
-
-                                if (inputText.text.isNotBlank()) {
-                                        Icon(
-                                            icon = Icons.AutoMirrored.Filled.ArrowForward,
-                                            color = white,
-                                            size = 18
-                                        ){
-                                            submitNavigation(inputText.text) 
-                                        }
-                                    
-                                }
-
-                                
-                            }
+            BasicTextField(
+                value = inputText,
+                onValueChange = { inputText = it },
+                singleLine = yes,
+                textStyle = TextStyle(
+                    color = white,
+                    fontSize = 14.sp
+                ),
+                keyboardOptions = KeyboardOptions(
+                    imeAction = ImeAction.Search,
+                    keyboardType = KeyboardType.Uri
+                ),
+                keyboardActions = KeyboardActions(
+                    onSearch = { submitNavigation(inputText.text) },
+                    onGo = { submitNavigation(inputText.text) }
+                ),
+                decorationBox = { innerTextField ->
+                    if (inputText.text.empty) {
+                        Text("Search or type URL")
+                    }
+                    innerTextField()
+                },
+                modifier = Mod.weight(1f)
+                    .focusRequester(focusRequester)                    
+                    .onFocusChanged { focusState ->
+                        if (focusState.isFocused && !isEditing) {
+                            isEditing = yes
+                            onEditingChanged?.invoke(yes)
+                        } else if (!focusState.isFocused && isEditing) {
+                            isEditing = no
+                            onEditingChanged?.invoke(no)
                         }
-
-                        RunOnce {
-                            focusRequester.requestFocus()
-                            keyboardController?.show()
-                        }
-                    } else {
-                        // Home Button (Shortened URL bar enables always-accessible Home)
-                        val isAtHome = activeTab?.url.isNullOrBlank() || activeTab?.url == "about:blank"
-                        Icon(
-                            icon = Icons.Default.Home,
-                            color = white,
-                            size = 20
-                        ){
-                            onGoHome()
-                        }
-
+                    }
+            )
+            
+            if (inputText.text.isNotBlank()) {
+                Icon(
+                    icon = Icons.AutoMirrored.Filled.ArrowForward,
+                    color = white,
+                    size = 18
+                ){
+                    submitNavigation(inputText.text) 
+                }                
+            }
+        }
+        
+        RunOnce {
+            focusRequester.requestFocus()
+            keyboardController?.show()
+        }
+    } else {
+        // Home Button (Shortened URL bar enables always-accessible Home)
+        val isAtHome = activeTab?.url.isNullOrBlank() || activeTab?.url == "about:blank"
+        Icon(
+            icon = Icons.Default.Home,
+            color = white,
+            size = 20
+        ){
+            onGoHome()
+        }
+        
                         
-                        val swipeThresholdPx = with(density) { 56.dp.toPx() }
-                        Surface(
-                            shape = RoundedCornerShape(20.dp),
-                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f),
-                            modifier = Mod.weight(1f).h(40)
-                                .clip(RoundedCornerShape(20.dp))
-                                .clickable {
-                                    isEditing = yes
-                                    onEditingChanged?.invoke(yes)
-                                    inputText = if (activeTab?.url == "about:blank") TextFieldValue("") else TextFieldValue(activeTab?.url ?: "", TextRange(0, activeTab?.url?.length ?: 0))
-                                }
-                        ) {
-                            Row(
-                                Mod.maxS().space(x = 8),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                val displayText = remember(activeTab?.url, activeTab?.title) {
-                                    val url = activeTab?.url ?: ""
-                                    if (url.isBlank() || url == "about:blank") {
-                                        "Search or type URL"
-                                    } else {
-                                        try {
-                                            val uri = android.net.Uri.parse(url)
-                                            uri.host ?: activeTab?.title?.takeIf { it.isNotBlank() } ?: url
-                                        } catch (e: Exception) {
-                                            activeTab?.title?.takeIf { it.isNotBlank() } ?: url
-                                        }
-                                    }
-                                }
-
-                                Text(
-                                    text = displayText,
-                                    fontSize = 13.sp,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Mod.weight(1f)
-                                )
-                            }
-                        }
-
-                        // Tab Switcher Button with Badge
-                        Box(
-                            Mod.s(36).transparent()
-                                .clip(RoundedCornerShape(12.dp))
-                                .clickable {
-                                    onOpenTabs()
-                                }.space(7),
-                            contentAlignment = Alignment.Center
-                        ) {
-                                Box(
-                                    contentAlignment = Alignment.Center,
-                                    modifier = Mod.space(5, 2)
-                                ) {
-                                    Text("$tabCount".size(12).bold())
-                                }
-                            
+        val swipeThresholdPx = with(density) { 56.dp.toPx() }        
+        Surface(
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f),
+            modifier = Mod.weight(1f).h(40)
+                .clip(RoundedCornerShape(20.dp))
+                .clickable {
+                    isEditing = yes                    
+                    onEditingChanged?.invoke(yes)
+                    inputText = if (activeTab?.url == "about:blank") TextFieldValue("") else TextFieldValue(activeTab?.url ?: "", TextRange(0, activeTab?.url?.length ?: 0))
+                }
+        ) {
+            Row(
+                Mod.maxS().space(x = 8),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                val displayText = remember(activeTab?.url, activeTab?.title) {
+                    val url = activeTab?.url ?: ""
+                    if (url.isBlank() || url == "about:blank") {
+                        "Search or type URL"
+                    } else {
+                        try {
+                            val uri = android.net.Uri.parse(url)
+                            uri.host ?: activeTab?.title?.takeIf { it.isNotBlank() } ?: url
+                        } catch (e: Exception) {
+                            activeTab?.title?.takeIf { it.isNotBlank() } ?: url
                         }
                     }
                 }
-            
+                
+                Text(
+                    text = displayText,
+                    fontSize = 13.sp,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Mod.weight(1f)                
+                )
+            }
+        }
+
+        // Tab Switcher Button with Badge
+        Box(
+            Mod.s(36).transparent()
+                .clip(RoundedCornerShape(12.dp))
+                .clickable {
+                    onOpenTabs()
+                }.space(7),
+            contentAlignment = Alignment.Center
+        ) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Mod.space(5, 2)
+            ) {
+                Text("$tabCount".size(12).bold())
+            }                    
         }
     }
 }
-}
+
+
+
+
+
+

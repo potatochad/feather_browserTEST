@@ -70,11 +70,12 @@ import com.lazy.kotlin.ui.*
 import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.ui.*
 import com.lazy.kotlin.utils.string.*
+import androidx.compose.foundation.layout.RowScope
 
 
 
 @Composable
-fun BottomWebBar(
+fun RowScope.BottomWebBar(
     activeTab: ActiveTabState?,
     currentProfile: BrowserProfile?,
     isPrivateMode: Bool,
@@ -165,7 +166,7 @@ fun BottomWebBar(
     
     if (isEditing) {
         Row(
-            Mod.h(40).background(gray, RoundedCornerShape(20.dp)).space(x = 10),
+            Mod.weight(1f).h(40).background(gray, RoundedCornerShape(20.dp)).space(x = 10),
             verticalAlignment = Alignment.CenterVertically
         ) {
             BasicTextField(
@@ -234,7 +235,7 @@ fun BottomWebBar(
         Surface(
             shape = RoundedCornerShape(20.dp),
             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f),
-            modifier = Mod.h(40)
+            modifier = Mod.weight(1f).h(40)
                 .clip(RoundedCornerShape(20.dp))
                 .clickable {
                     isEditing = yes                    

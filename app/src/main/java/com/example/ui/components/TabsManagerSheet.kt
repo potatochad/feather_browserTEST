@@ -40,6 +40,7 @@ import com.example.data.model.BrowserTab
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
+
 @Composable
 fun TabsManagerScreen(
     tabs: List<BrowserTab>,
@@ -169,21 +170,14 @@ fun TabsManagerScreen(
                                         if (isProfActive) 1.5.dp else 1.dp,
                                         if (isProfActive) profColor else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
                                     ),
-                                    modifier = Modifier
+                                    modifier = Mod
                                         .clickable { onSelectProfile(prof.id) }
                                         .testTag("tab_profile_pill_${prof.id}")
                                 ) {
                                     Row(
-                                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+                                        modifier = Mod.padding(horizontal = 9.dp, vertical = 5.dp),
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
-                                        Icon(
-                                            imageVector = getProfileIcon(prof.iconName),
-                                            contentDescription = null,
-                                            tint = if (isProfActive) profColor else MaterialTheme.colorScheme.onSurfaceVariant,
-                                            modifier = Modifier.size(13.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(5.dp))
                                         Text(
                                             text = prof.displayName,
                                             fontSize = 12.sp,

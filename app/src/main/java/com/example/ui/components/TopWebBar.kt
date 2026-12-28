@@ -272,20 +272,18 @@ fun RowScope.TopWebBar(
 
         // Tab Switcher Button with Badge
         Box(
-            Mod.s(36).transparent()
+            Mod.s(36)
+                .border(1.dp, gray, RoundedCornerShape(12.dp))
                 .clip(RoundedCornerShape(12.dp))
-                .clickable {
-                    onOpenTabs()
-                }.space(7),
+                .clickable { onOpenTabs() }
+                .space(7),
             contentAlignment = Alignment.Center
         ) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Mod.space(5, 2)
-            ) {
-                Text("$tabCount".size(12).bold())
-            }                    
+            Text("$tabCount".size(12).bold())
         }
+
+
+        
     }
 }
 

@@ -182,122 +182,6 @@ fun BrowserScreen(
 
         Scaffold(
             topBar = {
-                Column(
-                    Mod
-                        .maxW()
-                        .background(MaterialTheme.colorScheme.surface)
-                ) {
-                    // Persistent Status Bar protection area: Keeps phone status bar visible at all times
-                    Spacer(
-                        modifier = Mod
-                            .maxW()
-                            .windowInsetsTopHeight(WindowInsets.statusBars)
-                    )
-
-                    if (toolbarPosition == ToolbarPosition.TOP) {
-                        AnimatedVisibility(
-                            visible = isBarsVisible || isHome || isFindInPageActive || isAddressBarEditing,
-                            enter = slideInVertically(
-                                initialOffsetY = { -it },
-                                animationSpec = tween(durationMillis = 180, easing = FastOutSlowInEasing)
-                            ),
-                            exit = slideOutVertically(
-                                targetOffsetY = { -it },
-                                animationSpec = tween(durationMillis = 180, easing = FastOutSlowInEasing)
-                            )
-                        ) {
-                            Surface(
-                                color = MaterialTheme.colorScheme.surface,
-                                tonalElevation = 2.dp,
-                                shadowElevation = 3.dp,
-                                modifier = Mod.maxW()
-                            ) {
-                                if (isFindInPageActive) {
-                                    FindInPageBar(
-                                        query = findQuery,
-                                        matchCurrent = activeTabState?.searchMatchCurrent ?: 0,
-                                        matchTotal = activeTabState?.searchMatchCount ?: 0,
-                                        onQueryChange = { viewModel.setFindQuery(it) },
-                                        onFindNext = { forward -> viewModel.findNext(forward) },
-                                        onClose = { viewModel.closeFindInPage() }
-                                    )
-                                } else {
-                                    // Top URL Bar
-                                    AddressBar(
-                                        activeTab = activeTabState,
-                                        currentProfile = currentProfile,
-                                        isPrivateMode = isPrivateMode,
-                                        tabCount = currentTabs.size,
-                                        isBookmarked = isBookmarked,
-                                        searchEngine = searchEngine,
-                                        isEditingExternally = isAddressBarEditing,
-                                        isBottomPosition = no,
-                                        onOpenReaderMode = { viewModel.openReaderMode() },
-                                        onEditingChanged = { isAddressBarEditing = it },
-                                        onNavigate = {
-                                            focusManager.clearFocus(force = yes)
-                                            viewModel.navigateTo(it)
-                                        },
-                                        onReload = { viewModel.reload() },
-                                        onStop = { viewModel.stopLoading() },
-                                        onToggleBookmark = { viewModel.toggleBookmarkCurrentUrl() },
-                                        onOpenTabs = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.TABS) },
-                                        onOpenProfiles = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.PROFILES) },
-                                        onOpenPrivacyShield = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.PRIVACY_SHIELD) },
-                                        onOpenMenu = { dismissAddressBar(); showMenuSheet = true },
-                                        onGoHome = { dismissAddressBar(); viewModel.goHome() },
-                                        onSwipeTab = { next -> viewModel.switchAdjacentTab(next) },
-                                        stripTrackingParams = stripTrackingParams,
-                                        localBookmarks = bookmarks,
-                                        localHistory = history
-                                    )
-                                }
-                            }
-                        }
-                    } else {
-                        // Bottom toolbar mode: topBar hosts status bar, plus FindInPage if active
-                        AnimatedVisibility(
-                            visible = isFindInPageActive,
-                            enter = slideInVertically(
-                                initialOffsetY = { -it },
-                                animationSpec = tween(durationMillis = 180, easing = FastOutSlowInEasing)
-                            ),
-                            exit = slideOutVertically(
-                                targetOffsetY = { -it },
-                                animationSpec = tween(durationMillis = 180, easing = FastOutSlowInEasing)
-                            )
-                        ) {
-                            Surface(
-                                color = MaterialTheme.colorScheme.surface,
-                                tonalElevation = 2.dp,
-                                shadowElevation = 3.dp,
-                                modifier = Mod.maxW()
-                            ) {
-                                FindInPageBar(
-                                    query = findQuery,
-                                    matchCurrent = activeTabState?.searchMatchCurrent ?: 0,
-                                    matchTotal = activeTabState?.searchMatchCount ?: 0,
-                                    onQueryChange = { viewModel.setFindQuery(it) },
-                                    onFindNext = { forward -> viewModel.findNext(forward) },
-                                    onClose = { viewModel.closeFindInPage() }
-                                )
-                            }
-                        }
-                    }
-                }
-            },
-            bottomBar = {
-                AnimatedVisibility(
-                    visible = !isFindInPageActive && (isBarsVisible || isHome || isAddressBarEditing),
-                    enter = slideInVertically(
-                        initialOffsetY = { it },
-                        animationSpec = tween(durationMillis = 180, easing = FastOutSlowInEasing)
-                    ),
-                    exit = slideOutVertically(
-                        targetOffsetY = { it },
-                        animationSpec = tween(durationMillis = 180, easing = FastOutSlowInEasing)
-                    )
-                ) {
                         BottomWebBar(
                             activeTab = activeTabState,
                             currentProfile = currentProfile,
@@ -327,7 +211,7 @@ fun BrowserScreen(
                             localHistory = history
                         )
                     
-                }
+                
             },
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             modifier = Mod.maxS()

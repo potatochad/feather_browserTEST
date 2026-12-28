@@ -166,7 +166,7 @@ fun RowScope.TopWebBar(
     
     if (isEditing) {
         Row(
-            Mod.weight(1f).h(40).background(gray, RoundedCornerShape(20.dp)).space(x = 10),
+            Mod.maxW().h(40).background(gray, RoundedCornerShape(20.dp)).space(x = 10),
             verticalAlignment = Alignment.CenterVertically
         ) {
             BasicTextField(
@@ -191,7 +191,7 @@ fun RowScope.TopWebBar(
                     }
                     innerTextField()
                 },
-                modifier = Mod.weight(1f)
+                modifier = Mod.maxW()
                     .focusRequester(focusRequester)                    
                     .onFocusChanged { focusState ->
                         if (focusState.isFocused && !isEditing) {
@@ -235,7 +235,7 @@ fun RowScope.TopWebBar(
         Surface(
             shape = RoundedCornerShape(20.dp),
             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f),
-            modifier = Mod.weight(1f).h(40)
+            modifier = Mod.safeWeight().h(40)
                 .clip(RoundedCornerShape(20.dp))
                 .clickable {
                     isEditing = yes                    

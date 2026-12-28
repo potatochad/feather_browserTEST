@@ -203,16 +203,9 @@ fun TabsManagerScreen(
                             border = androidx.compose.foundation.BorderStroke(1.dp, profileColor.copy(alpha = 0.25f))
                         ) {
                             Row(
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                modifier = Mod.padding(horizontal = 10.dp, vertical = 5.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Icon(
-                                    imageVector = if (isPrivateMode) Icons.Default.VpnKey else getProfileIcon(currentProfile?.iconName),
-                                    contentDescription = null,
-                                    tint = profileColor,
-                                    modifier = Modifier.size(15.dp)
-                                )
-                                Spacer(modifier = Modifier.width(6.dp))
                                 Text(
                                     text = if (isPrivateMode) "Private (${tabs.size})" else "${currentProfile?.displayName ?: "Personal"} (${tabs.size})",
                                     fontSize = 12.5.sp,

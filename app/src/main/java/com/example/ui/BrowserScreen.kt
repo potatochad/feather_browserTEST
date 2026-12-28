@@ -29,6 +29,7 @@ import com.example.data.model.*
 import com.example.media.MediaSessionManager
 import com.example.ui.components.*
 import kotlinx.coroutines.delay
+import androidx.compose.ui.platform.*
 import com.lazy.kotlin.*
 import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.utils.Bool
@@ -185,31 +186,31 @@ fun BrowserScreen(
         LazyScreen(
             top = { 
                 BottomWebBar(
-                            activeTab = activeTabState,
-                            currentProfile = currentProfile,
-                            isPrivateMode = isPrivateMode,
-                            tabCount = currentTabs.size,
-                            canGoBack = activeTabState?.canGoBack == true,
-                            canGoForward = activeTabState?.canGoForward == true,
-                            isBookmarked = isBookmarked,
-                            searchEngine = searchEngine,
-                            isEditingExternally = isAddressBarEditing,
-                            onGoHome = { dismissAddressBar(); viewModel.goHome() },
-                            onOpenTabs = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.TABS) },
-                            onOpenPrivacyShield = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.PRIVACY_SHIELD) },
-                            onOpenProfiles = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.PROFILES) },
-                            onNavigate = {
-                                focusManager.clearFocus(force = true)
-                                viewModel.navigateTo(it)
-                            },
-                            onReload = { viewModel.reload() },
-                            onStop = { viewModel.stopLoading() },
-                            onToggleBookmark = { viewModel.toggleBookmarkCurrentUrl() },
-                            onEditingChanged = { isAddressBarEditing = it },
-                            onOpenReaderMode = { viewModel.openReaderMode() },
-                            onSwipeTab = { next -> viewModel.switchAdjacentTab(next) },
-                            stripTrackingParams = stripTrackingParams,
-                        )
+                 activeTab = activeTabState,
+                 currentProfile = currentProfile,
+                 isPrivateMode = isPrivateMode,
+                 tabCount = currentTabs.size,
+                 canGoBack = activeTabState?.canGoBack == true,
+                 canGoForward = activeTabState?.canGoForward == true,
+                 isBookmarked = isBookmarked,
+                 searchEngine = searchEngine,
+                 isEditingExternally = isAddressBarEditing,
+                 onGoHome = { dismissAddressBar(); viewModel.goHome() },
+                 onOpenTabs = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.TABS) },
+                 onOpenPrivacyShield = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.PRIVACY_SHIELD) },
+                 onOpenProfiles = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.PROFILES) },
+                 onNavigate = {
+                         focusManager.clearFocus(force = true)
+                         viewModel.navigateTo(it)
+                 },
+                        onReload = { viewModel.reload() },
+                        onStop = { viewModel.stopLoading() },
+                        onToggleBookmark = { viewModel.toggleBookmarkCurrentUrl() },
+                        onEditingChanged = { isAddressBarEditing = it },
+                        onOpenReaderMode = { viewModel.openReaderMode() },
+                        onSwipeTab = { next -> viewModel.switchAdjacentTab(next) },
+                        stripTrackingParams = stripTrackingParams,
+                )
          },
          backIcon = no,
          scroll = no,
@@ -262,7 +263,7 @@ fun BrowserScreen(
             // so web page elements (like YouTube's bottom navigation menu) never collide with browser toolbars.
             // Decoupled from intermediate frame-by-frame innerPadding animations so WebView does NOT thrash layout
             // or trigger progressive space reclamation during scroll or address bar dismiss.
-            val density = androidx.compose.ui.platform.LocalDensity.current
+            val density = LocalDensity.current
             val statusBarTopDp = with(density) { WindowInsets.statusBars.getTop(density).toDp() }
             val navBarBottomDp = with(density) { WindowInsets.navigationBars.getBottom(density).toDp() }
             val areBarsVisible = isBarsVisible || isHome || isFindInPageActive || isAddressBarEditing

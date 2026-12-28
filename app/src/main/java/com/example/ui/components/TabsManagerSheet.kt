@@ -39,24 +39,29 @@ import com.example.data.model.BrowserProfile
 import com.example.data.model.BrowserTab
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import com.lazy.kotlin.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.string.*
 
 
 @Composable
 fun TabsManagerScreen(
     tabs: List<BrowserTab>,
-    activeTabId: String,
+    activeTabId: Str,
     currentProfile: BrowserProfile?,
-    isPrivateMode: Boolean,
-    onSelectTab: (String) -> Unit,
-    onCloseTab: (String) -> Unit,
-    onNewTab: () -> Unit,
-    onCloseAllTabs: () -> Unit,
-    onTogglePrivateMode: () -> Unit,
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier,
+    isPrivateMode: Bool,
+    onSelectTab: (Str) -> Unit,
+    onCloseTab: (Str) -> Unit,
+    onNewTab: Do,
+    onCloseAllTabs: Do,
+    onTogglePrivateMode: Do,
+    onDismiss: Do,
+    modifier: Mod = Mod,
     profiles: List<BrowserProfile> = emptyList(),
-    onSelectProfile: ((String) -> Unit)? = null,
-    canReopenClosedTab: Boolean = false,
+    onSelectProfile: ((Str) -> Unit)? = null,
+    canReopenClosedTab: Bool = false,
     onReopenClosedTab: (() -> Unit)? = null
 ) {
     // Chromium shows an equalizer badge on the tab that is producing sound; the same

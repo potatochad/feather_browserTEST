@@ -97,8 +97,8 @@ fun NewTabPage(
             .padding(horizontal = 20.dp, vertical = if (newTabStyle == com.example.browser.NewTabStyle.MINIMALIST) 28.dp else 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Spacer(modifier = Mod.height(64.dp))
-
+        move(h=64)
+        
         Surface(
             shape = RoundedCornerShape(16.dp),
             color = profileColor.copy(alpha = 0.12f),
@@ -111,13 +111,6 @@ fun NewTabPage(
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    imageVector = if (isPrivateMode) Icons.Default.VpnKey else getProfileIcon(currentProfile?.iconName),
-                    contentDescription = null,
-                    tint = profileColor,
-                    modifier = Modifier.size(14.dp)
-                )
-                Spacer(modifier = Modifier.width(6.dp))
                 Text(
                     text = if (isPrivateMode) "Private Mode" else (currentProfile?.displayName ?: "Personal Profile"),
                     fontSize = 12.sp,
@@ -136,8 +129,7 @@ fun NewTabPage(
 
         // Bento Quick Action Capsules
         Row(
-            Mod
-                .maxW()
+            Mod.maxW()
                 .padding(top = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
@@ -220,9 +212,7 @@ fun NewTabPage(
         Column(Mod.maxW()) {
             chunkedShortcuts.forEach { rowItems ->
                 Row(
-                    Mod
-                        .maxW()
-                        .padding(vertical = 5.dp),
+                    Mod.maxW().padding(vertical = 5.dp),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     rowItems.forEach { shortcut ->

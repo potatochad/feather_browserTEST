@@ -31,7 +31,7 @@ class BrowserApplication : Application() {
         try {
             MediaPlaybackService.createNotificationChannel(this)
         } catch (e: Throwable) {
-            android.util.Log.e("BrowserApp", "Failed to pre-create media notification channel", e)
+            log("Failed to create media notification channel")
         }
 
         // Clean up any improperly nested Code Cache inside HTTP Cache that breaks Chromium's SimpleIndexFile

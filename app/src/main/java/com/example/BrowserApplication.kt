@@ -28,10 +28,6 @@ class BrowserApplication : Application() {
         
         configureGraphicsEnvironment()
 
-        // Create the media notification channel at process start so it always exists
-        // before MediaPlaybackService promotes itself to foreground. On some devices a
-        // foreground-service notification posted against a channel created in the same
-        // instant can be dropped; pre-creating removes that race.
         try {
             MediaPlaybackService.createNotificationChannel(this)
         } catch (e: Throwable) {

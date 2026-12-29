@@ -315,10 +315,6 @@ fun BrowserScreen(
                         }
                     }
                 }
-
-                if (isHome) {
-                    
-                }
             }
         }
 

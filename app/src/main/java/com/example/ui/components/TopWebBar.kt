@@ -178,6 +178,19 @@ fun RowScope.TopWebBar(
             Icon(Icons.Default.Home){
                 onGoHome()
             }
+            val displayText = remember(activeTab?.url, activeTab?.title) {
+                    val url = activeTab?.url ?: ""
+                    if (url.isBlank() || url == "about:blank") {
+                        "Search or type URL"
+                    } else {
+                        try {
+                            val uri = android.net.Uri.parse(url)
+                            uri.host ?: activeTab?.title?.takeIf { it.isNotBlank() } ?: url
+                        } catch (e: Exception) {
+                            activeTab?.title?.takeIf { it.isNotBlank() } ?: url
+                        }
+                    }
+            }
         
             move(10)
         

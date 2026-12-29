@@ -196,17 +196,18 @@ fun RowScope.TopWebBar(
             Text(
                 text = displayText.white(),
                 fontSize = 13.sp,
-                overflow = TextOverflow.Ellipsis,            
+                overflow = TextOverflow.Ellipsis, 
+                modifier = Mod.weight(1f)
             )
         }
     }
 
+    move(10)
     Box(
         Mod.s(36)
             .border(1.dp, gray, RoundedCornerShape(12.dp))
             .clip(RoundedCornerShape(12.dp))
-            .clickable { onOpenTabs() }
-            .space(7),
+            .clickable { onOpenTabs() },
         contentAlignment = Alignment.Center
     ) {
         Text("$tabCount".size(12).bold())

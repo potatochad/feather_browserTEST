@@ -106,23 +106,9 @@ fun BrowserScreen(
             viewModel.onProfileUnlockResult(target.id, true)
             return@LaunchedEffect
         }
-        @Suppress("DEPRECATION")
-        val confirmIntent = keyguard.createConfirmDeviceCredentialIntent(
-            "Unlock ${target.displayName}",
-            "Authenticate with your device PIN, pattern, or biometric to open this isolated profile."
-        )
-        if (confirmIntent != null) {
-            try {
-                deviceAuthLauncher.launch(confirmIntent)
-            } catch (_: Exception) {
-                viewModel.onProfileUnlockResult(target.id, false)
-            }
-        } else {
-            viewModel.onProfileUnlockResult(target.id, true)
-        }
     }
 
-    LaunchedEffect(activeSheet == ActiveSheet.DOWNLOADS) {
+    RunOnce(activeSheet == ActiveSheet.DOWNLOADS) {
         if (activeSheet == ActiveSheet.DOWNLOADS) {
             while (yes) {
                 viewModel.refreshDownloadStates()
@@ -150,7 +136,7 @@ fun BrowserScreen(
         }
     }
 
-    LaunchedEffect(activeSheet) {
+    RunOnce(activeSheet) {
         if (activeSheet != ActiveSheet.NONE) {
             dismissAddressBar()
         }
@@ -164,7 +150,7 @@ fun BrowserScreen(
     }
 
     Box(modifier.maxS()) {
-        // Hardware back press handling for main browser
+        
         BackHandler(enabled = activeSheet == ActiveSheet.NONE) {
             if (isAddressBarEditing) {
                 dismissAddressBar()
@@ -202,7 +188,6 @@ fun BrowserScreen(
          scroll = no,
          divider = yes,
          dividerP = no,
-         topH = 50,
         ) {
             val activeTabId = activeTabState?.id ?: ""
             val activeTabProfileId = activeTabState?.profileId
@@ -265,20 +250,14 @@ fun BrowserScreen(
                 else -> 0.dp
             }
 
-            Box(
-                Mod
-                    .maxS()
-                    .padding(top = effectiveTopPadding, bottom = effectiveBottomPadding)
-                    .background(MaterialTheme.colorScheme.background)
-            ) {
+            Box(Mod.maxS()) {
                 // Retain all open tabs in memory with View.GONE when inactive so page state,
                 // video playback, and scroll positions are never lost or refreshed on tab switch.
                 for (tab in openTabs) {
                     val isActive = (tab.id == activeTabId && !isHome)
                     key(tab.id) {
                         Box(
-                            Mod
-                                .maxS()
+                            Mod.maxS()
                                 .zIndex(if (isActive) 1f else 0f)
                                 .then(
                                     if (!isActive) Mod.pointerInput(Unit) {} else Modifier

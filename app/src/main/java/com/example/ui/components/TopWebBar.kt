@@ -61,7 +61,6 @@ import com.example.browser.*
 import com.example.data.model.Bookmark
 import com.example.data.model.BrowserProfile
 import com.example.data.model.HistoryItem
-import com.example.ui.theme.PrivateModePurple
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import com.lazy.kotlin.*

@@ -165,9 +165,8 @@ fun RowScope.TopWebBar(
 
     
     if (isEditing) {
-        Row(
+        LazzyRow(
             Mod.maxW().h(40).background(gray, RoundedCornerShape(20.dp)).space(x = 10),
-            verticalAlignment = Alignment.CenterVertically
         ) {
             BasicTextField(
                 value = inputText,
@@ -191,7 +190,7 @@ fun RowScope.TopWebBar(
                     }
                     innerTextField()
                 },
-                modifier = Mod.maxW()
+                modifier = Mod
                     .focusRequester(focusRequester)                    
                     .onFocusChanged { focusState ->
                         if (focusState.isFocused && !isEditing) {
@@ -212,6 +211,7 @@ fun RowScope.TopWebBar(
     } else {
         // Home Button (Shortened URL bar enables always-accessible Home)
         val isAtHome = activeTab?.url.isNullOrBlank() || activeTab?.url == "about:blank"
+        
         Icon(Icons.Default.Home){
             onGoHome()
         }
@@ -229,10 +229,7 @@ fun RowScope.TopWebBar(
                     inputText = if (activeTab?.url == "about:blank") TextFieldValue("") else TextFieldValue(activeTab?.url ?: "", TextRange(0, activeTab?.url?.length ?: 0))
                 }
         ) {
-            Row(
-                Mod.maxS().space(x = 8),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            LazzyRow(Mod.maxS().space(x = 8)) {
                 val displayText = remember(activeTab?.url, activeTab?.title) {
                     val url = activeTab?.url ?: ""
                     if (url.isBlank() || url == "about:blank") {
@@ -250,8 +247,7 @@ fun RowScope.TopWebBar(
                 Text(
                     text = displayText.white(),
                     fontSize = 13.sp,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Mod.weight(1f)                
+                    overflow = TextOverflow.Ellipsis,            
                 )
             }
         }

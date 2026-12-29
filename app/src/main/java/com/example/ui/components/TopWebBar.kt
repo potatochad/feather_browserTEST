@@ -129,11 +129,11 @@ fun RowScope.TopWebBar(
     val imeBottomDp = with(density) { WindowInsets.ime.getBottom(density).toDp() }
     val navBarBottomDp = with(density) { WindowInsets.navigationBars.getBottom(density).toDp() }
 
-    
-    if (isEditing) {
-        LazzyRow(
-            Mod.weight(1f).h(40).background(gray, RoundedCornerShape(20.dp)).space(x = 10),
-        ) {
+    LazzyRow(
+        Mod.weight(1f).h(40).background(gray, RoundedCornerShape(20.dp)).space(x = 10),
+    ) {
+        if (isEditing) {
+        
             BasicTextField(
                 value = inputText,
                 onValueChange = { inputText = it },
@@ -168,66 +168,36 @@ fun RowScope.TopWebBar(
                         }
                     }
             )
-        }
         
-        RunOnce {
-            focusRequester.requestFocus()
-            keyboardController?.show()
-        }
-    } else {
-        Icon(Icons.Default.Home){
-            onGoHome()
-        }
-        
-                        
-        val swipeThresholdPx = with(density) { 56.dp.toPx() }        
-        Surface(
-            shape = RoundedCornerShape(20.dp),
-            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f),
-            modifier = Mod.h(40)
-                .clip(RoundedCornerShape(20.dp))
-                .clickable {
-                    isEditing = yes                    
-                    onEditingChanged?.invoke(yes)
-                    inputText = if (activeTab?.url == "about:blank") TextFieldValue("") else TextFieldValue(activeTab?.url ?: "", TextRange(0, activeTab?.url?.length ?: 0))
-                }
-        ) {
-            LazzyRow(Mod.weight(1f).space(x = 8)) {
-                val displayText = remember(activeTab?.url, activeTab?.title) {
-                    val url = activeTab?.url ?: ""
-                    if (url.isBlank() || url == "about:blank") {
-                        "Search or type URL"
-                    } else {
-                        try {
-                            val uri = android.net.Uri.parse(url)
-                            uri.host ?: activeTab?.title?.takeIf { it.isNotBlank() } ?: url
-                        } catch (e: Exception) {
-                            activeTab?.title?.takeIf { it.isNotBlank() } ?: url
-                        }
-                    }
-                }
-                
-                Text(
-                    text = displayText.white(),
-                    fontSize = 13.sp,
-                    overflow = TextOverflow.Ellipsis,            
-                )
+            RunOnce {
+                focusRequester.requestFocus()
+                keyboardController?.show()
             }
+        
+        } else {
+            Icon(Icons.Default.Home){
+                onGoHome()
+            }
+        
+            move(10)
+        
+            Text(
+                text = displayText.white(),
+                fontSize = 13.sp,
+                overflow = TextOverflow.Ellipsis,            
+            )
         }
+    }
 
-        // Tab Switcher Button with Badge
-        Box(
-            Mod.s(36)
-                .border(1.dp, gray, RoundedCornerShape(12.dp))
-                .clip(RoundedCornerShape(12.dp))
-                .clickable { onOpenTabs() }
-                .space(7),
-            contentAlignment = Alignment.Center
-        ) {
-            Text("$tabCount".size(12).bold())
-        }
-
-
+    Box(
+        Mod.s(36)
+            .border(1.dp, gray, RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(12.dp))
+            .clickable { onOpenTabs() }
+            .space(7),
+        contentAlignment = Alignment.Center
+    ) {
+        Text("$tabCount".size(12).bold())
     }
 }
 

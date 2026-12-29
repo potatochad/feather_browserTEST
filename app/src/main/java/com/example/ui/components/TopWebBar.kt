@@ -85,7 +85,7 @@ fun RowScope.TopWebBar(
     onEditingChanged: ((Bool) -> Unit)? = null,
 ) {
     var isEditing by r(no)
-    var inputText by remember(activeTab?.url) { mutableStateOf(TextFieldValue(activeTab?.url ?: "")) }
+    var inputText by r(activeTab?.url) { mutableStateOf(TextFieldValue(activeTab?.url ?: "")) }
     
     val focusRequester = r { FocusRequester() }
     val focusManager = LocalFocusManager.current
@@ -132,7 +132,7 @@ fun RowScope.TopWebBar(
     
     if (isEditing) {
         LazzyRow(
-            Mod.maxW().h(40).background(gray, RoundedCornerShape(20.dp)).space(x = 10),
+            Mod.weight(1f).h(40).background(gray, RoundedCornerShape(20.dp)).space(x = 10),
         ) {
             BasicTextField(
                 value = inputText,
@@ -192,7 +192,7 @@ fun RowScope.TopWebBar(
                     inputText = if (activeTab?.url == "about:blank") TextFieldValue("") else TextFieldValue(activeTab?.url ?: "", TextRange(0, activeTab?.url?.length ?: 0))
                 }
         ) {
-            LazzyRow(Mod.maxS().space(x = 8)) {
+            LazzyRow(Mod.weight(1f).space(x = 8)) {
                 val displayText = remember(activeTab?.url, activeTab?.title) {
                     val url = activeTab?.url ?: ""
                     if (url.isBlank() || url == "about:blank") {

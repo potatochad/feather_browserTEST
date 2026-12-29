@@ -20,7 +20,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.browser.BrowserViewModel
 import com.example.media.MediaSessionManager
 import com.example.ui.BrowserScreen
-import com.example.ui.theme.MyApplicationTheme
 import com.lazy.kotlin.*
 import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.ui.*
@@ -67,17 +66,12 @@ class MainActivity : ComponentActivity() {
                     requestNotificationPermissionIfNeeded()
                 }
             }
-
-            MyApplicationTheme(
-                themeMode = themeMode,
-                useMaterialYou = useMaterialYou,
-                isPrivateMode = isPrivateMode
-            ) {
-                BrowserScreen(
-                    viewModel = viewModel,
-                    modifier = Modifier.fillMaxSize()
-                )
-            }
+			
+			BrowserScreen(
+				viewModel = viewModel,				
+				modifier = Mod.maxS()
+			)
+            
         }
     }
 

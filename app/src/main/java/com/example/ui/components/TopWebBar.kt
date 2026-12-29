@@ -108,7 +108,7 @@ fun RowScope.TopWebBar(
     val keyboardController = LocalSoftwareKeyboardController.current
     val currentView = LocalView.current
     
-    LaunchedEffect(isEditingExternally) {
+    RunOnce(isEditingExternally) {
         if (isEditingExternally == no && isEditing) {
             isEditing = no
             keyboardController?.hide()

@@ -187,29 +187,15 @@ fun BrowserScreen(
             top = { 
                 TopWebBar(
                  activeTab = activeTabState,
-                 currentProfile = currentProfile,
-                 isPrivateMode = isPrivateMode,
                  tabCount = currentTabs.size,
-                 canGoBack = activeTabState?.canGoBack == true,
-                 canGoForward = activeTabState?.canGoForward == true,
-                 isBookmarked = isBookmarked,
-                 searchEngine = searchEngine,
                  isEditingExternally = isAddressBarEditing,
                  onGoHome = { dismissAddressBar(); viewModel.goHome() },
                  onOpenTabs = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.TABS) },
-                 onOpenPrivacyShield = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.PRIVACY_SHIELD) },
-                 onOpenProfiles = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.PROFILES) },
                  onNavigate = {
                          focusManager.clearFocus(force = true)
                          viewModel.navigateTo(it)
                  },
-                        onReload = { viewModel.reload() },
-                        onStop = { viewModel.stopLoading() },
-                        onToggleBookmark = { viewModel.toggleBookmarkCurrentUrl() },
-                        onEditingChanged = { isAddressBarEditing = it },
-                        onOpenReaderMode = { viewModel.openReaderMode() },
-                        onSwipeTab = { next -> viewModel.switchAdjacentTab(next) },
-                        stripTrackingParams = stripTrackingParams,
+                 onEditingChanged = { isAddressBarEditing = it },
                 )
          },
          backIcon = no,

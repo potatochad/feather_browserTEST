@@ -77,29 +77,13 @@ import androidx.compose.foundation.layout.RowScope
 @Composable
 fun RowScope.TopWebBar(
     activeTab: ActiveTabState?,
-    currentProfile: BrowserProfile?,
-    isPrivateMode: Bool,
     tabCount: Int,
-    canGoBack: Bool,
-    canGoForward: Bool,
-    isBookmarked: Bool,
-    searchEngine: SearchEngine = SearchEngine.GOOGLE,
     isEditingExternally: Bool? = null,
     onGoHome: Do,
     onOpenTabs: Do,
-    onOpenPrivacyShield: Do,
-    onOpenProfiles: Do,
     onNavigate: (Str) -> Unit,
-    onReload: Do,
-    onStop: Do,
-    onToggleBookmark: Do,
-    modifier: Mod = Mod,
     onEditingChanged: ((Bool) -> Unit)? = null,
-    onOpenReaderMode: (() -> Unit)? = null,
-    onSwipeTab: ((Bool) -> Unit)? = null,
-    stripTrackingParams: Bool = yes,
 ) {
-    val context = LocalContext.current
     var isEditing by r(no)
     var inputText by remember(activeTab?.url) { mutableStateOf(TextFieldValue(activeTab?.url ?: "")) }
     
@@ -140,28 +124,10 @@ fun RowScope.TopWebBar(
         }
     }
 
-    val hasValidUrl = !activeTab?.url.isNullOrBlank() && activeTab?.url != "about:blank"
-    val isPageLoading = hasValidUrl && activeTab?.isLoading == true && (activeTab.progress in 1..99)
     val currentProgressRatio = ((activeTab?.progress ?: 0) / 100f).coerceIn(0.08f, 1f)
-    val animatedProgress by animateFloatAsState(
-        targetValue = currentProgressRatio,
-        animationSpec = tween(durationMillis = 180, easing = FastOutSlowInEasing),
-        label = "urlLoadingProgress"
-    )
-
     val density = LocalDensity.current
-    val screenHeightDp = LocalConfiguration.current.screenHeightDp.dp
     val imeBottomDp = with(density) { WindowInsets.ime.getBottom(density).toDp() }
     val navBarBottomDp = with(density) { WindowInsets.navigationBars.getBottom(density).toDp() }
-    val statusBarTopDp = with(density) { WindowInsets.statusBars.getTop(density).toDp() }
-
-    // Use IME height ONLY when actively editing the address/search bar so the bar and suggestions float above the keyboard.
-    // When typing into a web page (e.g. Google search box, forms, chat), the bottom bar stays in place at the bottom.
-    val effectiveBottomInset = if (isEditing) {
-        maxOf(imeBottomDp, navBarBottomDp)
-    } else {
-        navBarBottomDp
-    }
 
     
     if (isEditing) {
@@ -209,9 +175,6 @@ fun RowScope.TopWebBar(
             keyboardController?.show()
         }
     } else {
-        // Home Button (Shortened URL bar enables always-accessible Home)
-        val isAtHome = activeTab?.url.isNullOrBlank() || activeTab?.url == "about:blank"
-        
         Icon(Icons.Default.Home){
             onGoHome()
         }
@@ -265,7 +228,6 @@ fun RowScope.TopWebBar(
         }
 
 
-        
     }
 }
 

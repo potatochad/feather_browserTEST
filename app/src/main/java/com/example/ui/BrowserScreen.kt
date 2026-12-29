@@ -317,29 +317,7 @@ fun BrowserScreen(
                 }
 
                 if (isHome) {
-                    Box(
-                        Mod.maxS()
-                            .zIndex(10f)
-                            .background(MaterialTheme.colorScheme.background)
-                    ) {
-                        NewTabPage(
-                            currentProfile = currentProfile,
-                            isPrivateMode = isPrivateMode,
-                            searchEngine = searchEngine,
-                            bookmarks = bookmarks,
-                            shortcuts = quickShortcuts,
-                            newTabStyle = newTabStyle,
-                            onNavigate = { viewModel.navigateTo(it) },
-                            onAddShortcut = { title, url -> viewModel.addQuickShortcut(title, url) },
-                            onEditShortcut = { id, title, url -> viewModel.editQuickShortcut(id, title, url) },
-                            onRemoveShortcut = { id -> viewModel.removeQuickShortcut(id) },
-                            onOpenProfiles = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.PROFILES) },
-                            onOpenPrivacyShield = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.PRIVACY_SHIELD) },
-                            onOpenBookmarks = { viewModel.openSheet(ActiveSheet.BOOKMARKS) },
-                            onOpenHistory = { viewModel.openSheet(ActiveSheet.HISTORY) },
-                            onOpenDownloads = { viewModel.openSheet(ActiveSheet.DOWNLOADS) }
-                        )
-                    }
+                    
                 }
             }
         }

@@ -203,16 +203,6 @@ fun RowScope.TopWebBar(
                         }
                     }
             )
-            
-            if (inputText.text.isNotBlank()) {
-                Icon(
-                    icon = Icons.AutoMirrored.Filled.ArrowForward,
-                    color = white,
-                    size = 18
-                ){
-                    submitNavigation(inputText.text) 
-                }                
-            }
         }
         
         RunOnce {
@@ -222,11 +212,7 @@ fun RowScope.TopWebBar(
     } else {
         // Home Button (Shortened URL bar enables always-accessible Home)
         val isAtHome = activeTab?.url.isNullOrBlank() || activeTab?.url == "about:blank"
-        Icon(
-            icon = Icons.Default.Home,
-            color = white,
-            size = 20
-        ){
+        Icon(Icons.Default.Home){
             onGoHome()
         }
         

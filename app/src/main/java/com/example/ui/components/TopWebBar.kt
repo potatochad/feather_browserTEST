@@ -129,11 +129,9 @@ fun RowScope.TopWebBar(
     val imeBottomDp = with(density) { WindowInsets.ime.getBottom(density).toDp() }
     val navBarBottomDp = with(density) { WindowInsets.navigationBars.getBottom(density).toDp() }
 
-    
     if (isEditing) {
-        LazzyRow(
-            Mod.weight(1f).h(40).background(gray, RoundedCornerShape(20.dp)).space(x = 10),
-        ) {
+        EasyRow(Mod.weight(1f).h(40).background(gray, RoundedCornerShape(20.dp))) {
+            move(10)
             BasicTextField(
                 value = inputText,
                 onValueChange = { inputText = it },
@@ -182,7 +180,7 @@ fun RowScope.TopWebBar(
         
                         
         
-            LazzyRow(
+            EasyRow(
                 Mod.weight(1f).h(40)
                     .clip(RoundedCornerShape(20.dp))
                     .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f))

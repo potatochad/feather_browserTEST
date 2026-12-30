@@ -170,16 +170,19 @@ fun RowScope.TopWebBar(
                 fontSize = 13.sp,
                 overflow = TextOverflow.Ellipsis,            
             )
-
-            Icon.Add()
-            Icon.MoreMenu()
         }
+
+
+        Icon.Add()
 
         
         move(10)
         TabCounter(tabCount) {
             onOpenTabs()
         }
+
+
+        Icon.MoreMenu()
 
 
     }

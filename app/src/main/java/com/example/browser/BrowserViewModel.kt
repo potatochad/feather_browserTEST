@@ -18,7 +18,6 @@ import com.example.data.BrowserRepository
 import com.example.data.model.*
 import com.example.privacy.ContentBlocker
 import com.example.privacy.PrivacyManager
-import com.example.privacy.ProfileProxyManager
 import com.example.privacy.UrlSanitizer
 import com.example.privacy.WebViewProfileManager
 import kotlinx.coroutines.Dispatchers
@@ -528,7 +527,6 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         isAdBlockEnabled.value = profile.adBlockEnabled
         blockThirdPartyCookies.value = profile.blockThirdPartyCookies
         enableBackgroundPlay.value = profile.backgroundPlayEnabled
-        ProfileProxyManager.applyProfileProxy(profile.proxyUrl)
     }
 
     private fun updateActiveProfile(transform: (BrowserProfile) -> BrowserProfile) {
@@ -710,9 +708,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
                 unlockedProfileIds.add(ensuredProfile.id)
             }
             repository.updateProfile(ensuredProfile)
-            if (_currentProfileId.value == ensuredProfile.id) {
-                ProfileProxyManager.applyProfileProxy(ensuredProfile.proxyUrl)
-            }
+            
             val identityChanged = previous != null &&
                 (previous.fingerprintPreset != ensuredProfile.fingerprintPreset ||
                     previous.customUserAgent != ensuredProfile.customUserAgent ||

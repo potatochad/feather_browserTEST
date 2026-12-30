@@ -130,39 +130,12 @@ fun RowScope.TopWebBar(
     if (isEditing) {
         EasyRow(Mod.weight(1f).h(40).background(gray, RoundedCornerShape(20.dp))) {
             move(10)
-            BasicTextField(
-                value = inputText,
-                onValueChange = { inputText = it },
-                singleLine = yes,
-                textStyle = TextStyle(
-                    color = white,
-                    fontSize = 14.sp
-                ),
-                keyboardOptions = KeyboardOptions(
-                    imeAction = ImeAction.Search,
-                    keyboardType = KeyboardType.Uri
-                ),
-                keyboardActions = KeyboardActions(
-                    onSearch = { submitNavigation(inputText.text) },
-                    onGo = { submitNavigation(inputText.text) }
-                ),
-                decorationBox = { innerTextField ->
-                    if (inputText.text.empty) {
-                        Text("Search or type URL")
-                    }
-                    innerTextField()
-                },
-                modifier = Mod
-                    .focusRequester(focusRequester)                    
-                    .onFocusChanged { focusState ->
-                        if (focusState.isFocused && !isEditing) {
-                            isEditing = yes
-                            onEditingChanged?.invoke(yes)
-                        } else if (!focusState.isFocused && isEditing) {
-                            isEditing = no
-                            onEditingChanged?.invoke(no)
-                        }
-                    }
+            BrowserInput(
+                inputText = inputText,
+                focusRequester = focusRequester,
+                isEditing = isEditing,
+                onEditingChanged = { isEditing = it },
+                onAction = { submitNavigation(inputText.text) }
             )
         }
         

@@ -114,7 +114,7 @@ object WebProps {
         }
     }
 
-
+}
     @Composable
     fun RowScope.BrowserInput(
         inputText: TextFieldValue,
@@ -172,4 +172,4 @@ object WebProps {
                 }
         )
     }
-}
+

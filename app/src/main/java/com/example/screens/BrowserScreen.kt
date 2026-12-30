@@ -27,7 +27,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.browser.*
 import com.example.data.model.*
 import com.example.media.MediaSessionManager
-import com.example.ui.components.*
+import com.example.screens.*
 import kotlinx.coroutines.delay
 import androidx.compose.ui.platform.*
 import com.lazy.kotlin.*

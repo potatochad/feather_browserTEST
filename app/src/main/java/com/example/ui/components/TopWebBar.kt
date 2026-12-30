@@ -233,3 +233,65 @@ fun WebUrlDisplayText(url: Str?, title: Str?): Str {
         title?.takeIf { it.isNotBlank() } ?: safeUrl
     }
 }
+
+
+
+
+@Composable
+fun BrowserInput(
+    inputText: InputField,
+    focusRequester: FocusRequester,
+    isEditing: Bool,
+    onEditingChanged: ((Bool) -> Unit)? = null,
+    onAction: Do = {}
+) {
+    BasicTextField(
+        value = inputText.it,
+        onValueChange = { inputText.it(it) },
+        singleLine = yes,
+        textStyle = TextStyle(
+            color = white,
+            fontSize = 15.sp
+        ),
+        keyboardOptions = KeyboardOptions(
+            imeAction = ImeAction.Search,
+            keyboardType = KeyboardType.Uri
+        ),
+        keyboardActions = KeyboardActions(
+            onSearch = onAction,
+            onGo = onAction
+        ),
+        decorationBox = { innerTextField ->
+            Row(
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(Mod.weight(1f)) {
+                    if (inputText.text.empty) {
+                        Text(
+                            "Search or type URL",
+                            color = white.copy(alpha = 0.55f),
+                            fontSize = 14.sp
+                        )
+                    }
+                    innerTextField()
+                }
+            }
+        },
+        modifier = Mod
+            .weight(1f)
+            .h(42)
+            .background(
+                MaterialTheme.colorScheme.surfaceVariant,
+                RoundedCornerShape(24.dp)
+            )
+            .space(14, 10)
+            .focusRequester(focusRequester)
+            .onFocusChanged { focusState ->
+                if (focusState.isFocused && !isEditing) {
+                    onEditingChanged?.invoke(yes)
+                } else if (!focusState.isFocused && isEditing) {
+                    onEditingChanged?.invoke(no)
+                }
+            }
+    )
+}

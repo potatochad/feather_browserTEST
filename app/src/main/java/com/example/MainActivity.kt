@@ -19,7 +19,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.browser.BrowserViewModel
 import com.example.media.MediaSessionManager
-import com.example.ui.BrowserScreen
+import com.example.screens.BrowserScreen
 import com.lazy.kotlin.*
 import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.ui.*

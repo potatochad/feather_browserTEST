@@ -220,7 +220,7 @@ fun WebUrlDisplayText(url: Str?, title: Str?): Str {
 
 
 @Composable
-fun BrowserInput(
+fun uiRow.BrowserInput(
     inputText: TextFieldValue,
     onValueChange: (TextFieldValue) -> Unit,
     focusRequester: FocusRequester,
@@ -258,7 +258,7 @@ fun BrowserInput(
                 }
             }
         },
-        modifier = Modifier
+        modifier = Mod
             .weight(1f)
             .height(42.dp)
             .background(

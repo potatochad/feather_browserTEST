@@ -85,7 +85,6 @@ fun RowScope.TopWebBar(
 ) {
     var isEditing by r(no)
     var inputText by r(activeTab?.url) { mutableStateOf(TextFieldValue(activeTab?.url ?: "")) }
-    
     val focusRequester = r { FocusRequester() }
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -207,15 +206,14 @@ fun RowScope.TopWebBar(
                     overflow = TextOverflow.Ellipsis,            
                 )
             }
-        
 
-        // Tab Switcher Button with Badge
+        
         move(10)
         Box(
             Mod.s(36)
                 .border(1.dp, gray, RoundedCornerShape(12.dp))
                 .clip(RoundedCornerShape(12.dp))
-                .clickable { onOpenTabs() },
+                .click { onOpenTabs() },
             contentAlignment = Alignment.Center
         ) {
             Text("$tabCount".size(12).bold())

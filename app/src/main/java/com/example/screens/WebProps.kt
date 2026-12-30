@@ -1,4 +1,4 @@
-package com.example.ui
+package com.example.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*

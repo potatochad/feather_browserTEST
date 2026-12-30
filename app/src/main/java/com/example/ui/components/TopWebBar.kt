@@ -132,6 +132,7 @@ fun RowScope.TopWebBar(
             move(10)
             BrowserInput(
                 inputText = inputText,
+                onValueChange = { inputText = it },
                 focusRequester = focusRequester,
                 isEditing = isEditing,
                 onEditingChanged = { isEditing = it },
@@ -168,6 +169,9 @@ fun RowScope.TopWebBar(
                 fontSize = 13.sp,
                 overflow = TextOverflow.Ellipsis,            
             )
+
+            Icon.Add()
+            Icon.MoreMenu()
         }
 
         
@@ -217,15 +221,16 @@ fun WebUrlDisplayText(url: Str?, title: Str?): Str {
 
 @Composable
 fun BrowserInput(
-    inputText: InputField,
+    inputText: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
     focusRequester: FocusRequester,
     isEditing: Bool,
     onEditingChanged: ((Bool) -> Unit)? = null,
     onAction: Do = {}
 ) {
     BasicTextField(
-        value = inputText.it,
-        onValueChange = { inputText.it(it) },
+        value = inputText,
+        onValueChange = onValueChange,
         singleLine = yes,
         textStyle = TextStyle(
             color = white,
@@ -236,15 +241,13 @@ fun BrowserInput(
             keyboardType = KeyboardType.Uri
         ),
         keyboardActions = KeyboardActions(
-            onSearch = onAction,
-            onGo = onAction
+            onSearch = { onAction() },
+            onGo = { onAction() }
         ),
         decorationBox = { innerTextField ->
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Box(Mod.weight(1f)) {
-                    if (inputText.text.empty) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) {
+                    if (inputText.text.isEmpty()) {
                         Text(
                             "Search or type URL",
                             color = white.copy(alpha = 0.55f),
@@ -255,14 +258,14 @@ fun BrowserInput(
                 }
             }
         },
-        modifier = Mod
+        modifier = Modifier
             .weight(1f)
-            .h(42)
+            .height(42.dp)
             .background(
                 MaterialTheme.colorScheme.surfaceVariant,
                 RoundedCornerShape(24.dp)
             )
-            .space(14, 10)
+            .padding(horizontal = 14.dp, vertical = 10.dp)
             .focusRequester(focusRequester)
             .onFocusChanged { focusState ->
                 if (focusState.isFocused && !isEditing) {

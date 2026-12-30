@@ -171,17 +171,24 @@ fun RowScope.TopWebBar(
             )
         }
 
+        move(10)
+
 
         Icon.Add()
 
         
         move(10)
+        
         WebProps.TabCounter(tabCount) {
             onOpenTabs()
         }
 
+        move(10)
+
 
         Icon.MoreMenu()
+
+        move(5)
 
 
     }

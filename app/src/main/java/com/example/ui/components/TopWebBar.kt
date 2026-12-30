@@ -73,7 +73,6 @@ import androidx.compose.foundation.layout.RowScope
 
 
 
-
 @Composable
 fun RowScope.TopWebBar(
     activeTab: ActiveTabState?,
@@ -177,8 +176,6 @@ fun RowScope.TopWebBar(
             onGoHome()
         }
         move(10)
-        
-                        
         
             EasyRow(
                 Mod.weight(1f).h(40)

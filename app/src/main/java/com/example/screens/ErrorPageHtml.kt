@@ -1,4 +1,4 @@
-package com.example.ui.components
+package com.example.screens
 
 import java.net.URLEncoder
 import com.lazy.kotlin.utils.*

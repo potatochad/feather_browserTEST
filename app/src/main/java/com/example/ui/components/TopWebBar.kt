@@ -176,36 +176,36 @@ fun RowScope.TopWebBar(
         }
         move(10)
         
-            EasyRow(
-                Mod.weight(1f).h(40)
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f))
-                    .clickable {
-                        isEditing = yes
-                        onEditingChanged?.invoke(yes)
-                        inputText = if (activeTab?.url == "about:blank") TextFieldValue("") else TextFieldValue(activeTab?.url ?: "", TextRange(0, activeTab?.url?.length ?: 0))                    
-                    }
-            ) {
-                val displayText = remember(activeTab?.url, activeTab?.title) {
-                    val url = activeTab?.url ?: ""
-                    if (url.isBlank() || url == "about:blank") {
-                        "Search or type URL"
-                    } else {
-                        try {
-                            val uri = android.net.Uri.parse(url)
-                            uri.host ?: activeTab?.title?.takeIf { it.isNotBlank() } ?: url
-                        } catch (e: Exception) {
-                            activeTab?.title?.takeIf { it.isNotBlank() } ?: url
-                        }
+        EasyRow(
+            Mod.weight(1f).h(40)
+                .clip(RoundedCornerShape(20.dp))
+                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f))
+                .clickable {
+                    isEditing = yes
+                    onEditingChanged?.invoke(yes)
+                    inputText = if (activeTab?.url == "about:blank") TextFieldValue("") else TextFieldValue(activeTab?.url ?: "", TextRange(0, activeTab?.url?.length ?: 0))                    
+                }
+        ) {
+            val displayText = remember(activeTab?.url, activeTab?.title) {
+                val url = activeTab?.url ?: ""
+                if (url.isBlank() || url == "about:blank") {
+                    "Search or type URL"
+                } else {
+                    try {
+                        val uri = android.net.Uri.parse(url)
+                        uri.host ?: activeTab?.title?.takeIf { it.isNotBlank() } ?: url
+                    } catch (e: Exception) {
+                        activeTab?.title?.takeIf { it.isNotBlank() } ?: url
                     }
                 }
-                
-                Text(
-                    text = displayText.white(),
-                    fontSize = 13.sp,
-                    overflow = TextOverflow.Ellipsis,            
-                )
             }
+                
+            Text(
+                text = displayText.white(),
+                fontSize = 13.sp,
+                overflow = TextOverflow.Ellipsis,            
+            )
+        }
 
         
         move(10)

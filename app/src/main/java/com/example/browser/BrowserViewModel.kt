@@ -883,9 +883,6 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
             recordedHistoryUrls.clear()
             httpsFallbackUrls.clear()
             failedMainFrameUrls.clear()
-            if (_isPrivateMode.value) {
-                privacyManager.cleanPrivateSessionData()
-            }
             _activeTabId.value = ""
             _activeTabState.value = null
         }
@@ -1705,14 +1702,6 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
             }
         }
         viewModelScope.launch {
-            privacyManager.clearBrowsingData(
-                clearHistory = history,
-                clearCookies = cookies,
-                clearCache = cache,
-                clearSiteData = siteData,
-                clearDownloads = downloads,
-                targetProfileId = if (currentProfileOnly) activeProfile else null
-            )
             val scopeLabel = if (currentProfileOnly) "active profile" else "all profiles"
             Toast.makeText(context, "Cleared selected data for $scopeLabel", Toast.LENGTH_SHORT).show()
             dismissSheet()

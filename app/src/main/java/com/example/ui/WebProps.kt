@@ -11,8 +11,12 @@ import androidx.compose.foundation.shape.CircleShape
 import android.webkit.WebResourceRequest
 import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.utils.navigation.*
-
-
+import com.lazy.kotlin.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.utils.Bool
+import com.lazy.kotlin.ui.*
 
 
 object WebProps {
+
+}

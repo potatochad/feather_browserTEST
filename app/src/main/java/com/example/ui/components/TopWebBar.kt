@@ -186,18 +186,8 @@ fun RowScope.TopWebBar(
         ) {
             move(10)
             
-            val displayText = remember(activeTab?.url, activeTab?.title) {
-                val url = activeTab?.url ?: ""
-                if (url.isBlank() || url == "about:blank") {
-                    "Search or type URL"
-                } else {
-                    try {
-                        val uri = android.net.Uri.parse(url)
-                        uri.host ?: activeTab?.title?.takeIf { it.isNotBlank() } ?: url
-                    } catch (e: Exception) {
-                        activeTab?.title?.takeIf { it.isNotBlank() } ?: url
-                    }
-                }
+            val displayText = r(activeTab?.url, activeTab?.title) {
+                WebUrlDisplayText(activeTab?.url, activeTab?.title)
             }
                 
             Text(
@@ -220,5 +210,26 @@ fun RowScope.TopWebBar(
         }
 
 
+    }
+}
+
+
+
+
+
+
+fun WebUrlDisplayText(url: Str?, title: Str?): Str {
+    val safeUrl = url ?: ""
+
+    if (safeUrl.isBlank() || safeUrl == "about:blank") {
+        return "Search or type URL"
+    }
+
+    return try {
+        Uri.parse(safeUrl).host
+            ?: title?.takeIf { it.isNotBlank() }
+            ?: safeUrl
+    } catch (e: Exception) {
+        title?.takeIf { it.isNotBlank() } ?: safeUrl
     }
 }

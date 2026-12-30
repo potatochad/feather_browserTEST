@@ -1,4 +1,4 @@
-package com.example.ui
+package com.example.screens
  
 import android.app.Activity
 import android.app.KeyguardManager

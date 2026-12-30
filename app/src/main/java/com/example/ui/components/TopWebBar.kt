@@ -174,18 +174,18 @@ fun RowScope.TopWebBar(
         Icon(Icons.Default.Home){
             onGoHome()
         }
-        move(10)
         
         EasyRow(
             Mod.weight(1f).h(40)
-                .clip(RoundedCornerShape(20.dp))
-                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f))
-                .clickable {
+                .background(gray, RoundedCornerShape(20.dp))
+                .click {
                     isEditing = yes
                     onEditingChanged?.invoke(yes)
                     inputText = if (activeTab?.url == "about:blank") TextFieldValue("") else TextFieldValue(activeTab?.url ?: "", TextRange(0, activeTab?.url?.length ?: 0))                    
                 }
         ) {
+            move(10)
+            
             val displayText = remember(activeTab?.url, activeTab?.title) {
                 val url = activeTab?.url ?: ""
                 if (url.isBlank() || url == "about:blank") {
@@ -210,7 +210,7 @@ fun RowScope.TopWebBar(
         
         move(10)
         Box(
-            Mod.s(36)
+            Mod.s(30)
                 .border(1.dp, gray, RoundedCornerShape(12.dp))
                 .clip(RoundedCornerShape(12.dp))
                 .click { onOpenTabs() },

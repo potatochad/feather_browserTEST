@@ -1,4 +1,4 @@
-package com.example.ui.components
+package com.example.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border

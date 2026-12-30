@@ -5,7 +5,6 @@ import android.graphics.BitmapFactory
 import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
-import com.example.privacy.ProfileProxyManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.InputStream
@@ -83,14 +82,13 @@ object FaviconLoader {
             "https://$domain/favicon.ico",
             "https://$domain/apple-touch-icon.png"
         )
-        val proxy = ProfileProxyManager.getActiveJavaNetProxy()
-
+        
         for (endpoint in endpoints) {
             var connection: HttpURLConnection? = null
             var inputStream: InputStream? = null
             try {
                 val url = URL(endpoint)
-                connection = url.openConnection(proxy) as HttpURLConnection
+                connection = url.openConnection() as HttpURLConnection
                 connection.connectTimeout = 3000
                 connection.readTimeout = 3000
                 connection.instanceFollowRedirects = yes

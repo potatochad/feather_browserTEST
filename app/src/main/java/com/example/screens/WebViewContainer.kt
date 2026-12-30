@@ -1,4 +1,4 @@
-package com.example.ui.components
+package com.example.screens
 
 import android.app.Activity
 import android.content.ContextWrapper

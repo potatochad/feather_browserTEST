@@ -130,7 +130,7 @@ fun RowScope.TopWebBar(
     if (isEditing) {
         EasyRow(Mod.weight(1f).h(40).background(gray, RoundedCornerShape(20.dp))) {
             move(10)
-            WebProps.BrowserInput(
+            BrowserInput(
                 inputText = inputText,
                 onValueChange = { inputText = it },
                 focusRequester = focusRequester,

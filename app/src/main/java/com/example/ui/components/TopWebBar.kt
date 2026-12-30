@@ -220,7 +220,7 @@ fun WebUrlDisplayText(url: Str?, title: Str?): Str {
 
 
 @Composable
-fun uiRow.BrowserInput(
+fun RowScope.BrowserInput(
     inputText: TextFieldValue,
     onValueChange: (TextFieldValue) -> Unit,
     focusRequester: FocusRequester,

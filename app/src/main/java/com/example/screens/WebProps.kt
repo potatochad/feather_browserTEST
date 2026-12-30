@@ -163,6 +163,7 @@ object WebProps {
                 )
                 .padding(horizontal = 14.dp, vertical = 10.dp)
                 .focusRequester(focusRequester)
+                /*
                 .onFocusChanged { focusState ->
                     if (focusState.isFocused && !isEditing) {
                         onEditingChanged?.invoke(yes)
@@ -170,6 +171,7 @@ object WebProps {
                         onEditingChanged?.invoke(no)
                     }
                 }
+                */
         )
     }
 

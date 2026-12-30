@@ -176,19 +176,8 @@ fun RowScope.TopWebBar(
 
         
         move(10)
-        Box(
-            Mod.s(26)
-                .border(2.dp, white, RoundedCornerShape(6.dp))
-                .clip(RoundedCornerShape(6.dp))
-                .click { onOpenTabs() },            
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                "$tabCount",
-                color = white,                
-                fontSize = 11.sp,                
-                fontWeight = FontWeight.Bold
-            )
+        TabCounter(tabCount) {
+            onOpenTabs()
         }
 
 
@@ -198,6 +187,26 @@ fun RowScope.TopWebBar(
 
 
 
+@Composable
+fun TabCounter(
+    tabCount: Int,
+    onClick: Do
+) {
+    Box(
+        Mod.s(26)
+            .border(2.dp, white, RoundedCornerShape(6.dp))
+            .clip(RoundedCornerShape(6.dp))
+            .click { onClick() },
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            "$tabCount",
+            color = white,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
 
 
 fun WebUrlDisplayText(url: Str?, title: Str?): Str {

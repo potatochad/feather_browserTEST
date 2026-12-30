@@ -71,7 +71,6 @@ import com.lazy.kotlin.ui.*
 import com.lazy.kotlin.utils.string.*
 import androidx.compose.foundation.layout.RowScope
 import android.net.Uri
-import com.example.screens.*
 
 
 @Composable

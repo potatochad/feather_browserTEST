@@ -17,7 +17,6 @@ import com.example.data.BrowserPreferences
 import com.example.data.BrowserRepository
 import com.example.data.model.*
 import com.example.privacy.ContentBlocker
-import com.example.privacy.PrivacyManager
 import com.example.privacy.UrlSanitizer
 import com.example.privacy.WebViewProfileManager
 import kotlinx.coroutines.Dispatchers
@@ -37,7 +36,6 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     private val context: Context get() = getApplication()
     private val database = AppDatabase.getDatabase(context)
     val repository = BrowserRepository(database, context)
-    val privacyManager = PrivacyManager(context, database)
 
     // Current Active Profile
     private val _currentProfileId = MutableStateFlow("default_personal")

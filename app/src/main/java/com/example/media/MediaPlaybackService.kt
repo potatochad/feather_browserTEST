@@ -749,9 +749,8 @@ class MediaPlaybackService : Service() {
     private fun downloadBitmap(urlString: Str): Bitmap? {
         var connection: HttpURLConnection? = null
         return try {
-            val proxy = com.example.privacy.ProfileProxyManager.getActiveJavaNetProxy() ?: return null
             val url = URL(urlString)
-            connection = (url.openConnection(proxy) as HttpURLConnection).apply {
+            connection = (url.openConnection() as HttpURLConnection).apply {
                 doInput = yes
                 instanceFollowRedirects = yes
                 connectTimeout = 4000

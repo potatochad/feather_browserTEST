@@ -173,13 +173,18 @@ fun RowScope.TopWebBar(
         
         move(10)
         Box(
-            Mod.s(30)
-                .border(1.dp, gray, RoundedCornerShape(12.dp))
-                .clip(RoundedCornerShape(12.dp))
-                .click { onOpenTabs() },
+            Mod.s(26)
+                .border(2.dp, white, RoundedCornerShape(6.dp))
+                .clip(RoundedCornerShape(6.dp))
+                .click { onOpenTabs() },            
             contentAlignment = Alignment.Center
         ) {
-            Text("$tabCount".size(12).bold())
+            Text(
+                "$tabCount",
+                color = white,                
+                fontSize = 11.sp,                
+                fontWeight = FontWeight.Bold
+            )
         }
 
 

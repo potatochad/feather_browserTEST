@@ -75,5 +75,103 @@ import android.net.Uri
 
 
 object WebProps {
+    
+    @Composable
+    fun TabCounter(
+    tabCount: Int,
+    onClick: Do
+) {
+    Box(
+        Mod.s(26)
+            .border(2.dp, white, RoundedCornerShape(6.dp))
+            .clip(RoundedCornerShape(6.dp))
+            .click { onClick() },
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            "$tabCount",
+            color = white,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
 
+
+fun WebUrlDisplayText(url: Str?, title: Str?): Str {
+    val safeUrl = url ?: ""
+
+    if (safeUrl.isBlank() || safeUrl == "about:blank") {
+        return "Search or type URL"
+    }
+
+    return try {
+        Uri.parse(safeUrl).host
+            ?: title?.takeIf { it.isNotBlank() }
+            ?: safeUrl
+    } catch (e: Exception) {
+        title?.takeIf { it.isNotBlank() } ?: safeUrl
+    }
+}
+
+
+
+
+@Composable
+fun RowScope.BrowserInput(
+    inputText: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
+    focusRequester: FocusRequester,
+    isEditing: Bool,
+    onEditingChanged: ((Bool) -> Unit)? = null,
+    onAction: Do = {}
+) {
+    BasicTextField(
+        value = inputText,
+        onValueChange = onValueChange,
+        singleLine = yes,
+        textStyle = TextStyle(
+            color = white,
+            fontSize = 15.sp
+        ),
+        keyboardOptions = KeyboardOptions(
+            imeAction = ImeAction.Search,
+            keyboardType = KeyboardType.Uri
+        ),
+        keyboardActions = KeyboardActions(
+            onSearch = { onAction() },
+            onGo = { onAction() }
+        ),
+        decorationBox = { innerTextField ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) {
+                    if (inputText.text.isEmpty()) {
+                        Text(
+                            "Search or type URL",
+                            color = white.copy(alpha = 0.55f),
+                            fontSize = 14.sp
+                        )
+                    }
+                    innerTextField()
+                }
+            }
+        },
+        modifier = Mod
+            .weight(1f)
+            .height(42.dp)
+            .background(
+                MaterialTheme.colorScheme.surfaceVariant,
+                RoundedCornerShape(24.dp)
+            )
+            .padding(horizontal = 14.dp, vertical = 10.dp)
+            .focusRequester(focusRequester)
+            .onFocusChanged { focusState ->
+                if (focusState.isFocused && !isEditing) {
+                    onEditingChanged?.invoke(yes)
+                } else if (!focusState.isFocused && isEditing) {
+                    onEditingChanged?.invoke(no)
+                }
+            }
+    )
+}
 }

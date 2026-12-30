@@ -130,7 +130,7 @@ fun RowScope.TopWebBar(
     if (isEditing) {
         EasyRow(Mod.weight(1f).h(40).background(gray, RoundedCornerShape(20.dp))) {
             move(10)
-            BrowserInput(
+            WebProps.BrowserInput(
                 inputText = inputText,
                 onValueChange = { inputText = it },
                 focusRequester = focusRequester,
@@ -161,7 +161,7 @@ fun RowScope.TopWebBar(
             move(10)
             
             val displayText = r(activeTab?.url, activeTab?.title) {
-                WebUrlDisplayText(activeTab?.url, activeTab?.title)
+                WebProps.WebUrlDisplayText(activeTab?.url, activeTab?.title)
             }
                 
             Text(
@@ -176,7 +176,7 @@ fun RowScope.TopWebBar(
 
         
         move(10)
-        TabCounter(tabCount) {
+        WebProps.TabCounter(tabCount) {
             onOpenTabs()
         }
 

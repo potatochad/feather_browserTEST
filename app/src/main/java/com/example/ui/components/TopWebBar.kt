@@ -178,21 +178,20 @@ fun RowScope.TopWebBar(
         Icon(Icons.Default.Home){
             onGoHome()
         }
+        move(10)
         
                         
-        val swipeThresholdPx = with(density) { 56.dp.toPx() }        
-        Surface(
-            shape = RoundedCornerShape(20.dp),
-            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f),
-            modifier = Mod.h(40)
-                .clip(RoundedCornerShape(20.dp))
-                .clickable {
-                    isEditing = yes                    
-                    onEditingChanged?.invoke(yes)
-                    inputText = if (activeTab?.url == "about:blank") TextFieldValue("") else TextFieldValue(activeTab?.url ?: "", TextRange(0, activeTab?.url?.length ?: 0))
-                }
-        ) {
-            LazzyRow(Mod.weight(1f).space(x = 8)) {
+        
+            LazzyRow(
+                Mod.weight(1f).h(40)
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f))
+                    .clickable {
+                        isEditing = yes
+                        onEditingChanged?.invoke(yes)
+                        inputText = if (activeTab?.url == "about:blank") TextFieldValue("") else TextFieldValue(activeTab?.url ?: "", TextRange(0, activeTab?.url?.length ?: 0))                    
+                    }
+            ) {
                 val displayText = remember(activeTab?.url, activeTab?.title) {
                     val url = activeTab?.url ?: ""
                     if (url.isBlank() || url == "about:blank") {
@@ -213,15 +212,15 @@ fun RowScope.TopWebBar(
                     overflow = TextOverflow.Ellipsis,            
                 )
             }
-        }
+        
 
         // Tab Switcher Button with Badge
+        move(10)
         Box(
             Mod.s(36)
                 .border(1.dp, gray, RoundedCornerShape(12.dp))
                 .clip(RoundedCornerShape(12.dp))
-                .clickable { onOpenTabs() }
-                .space(7),
+                .clickable { onOpenTabs() },
             contentAlignment = Alignment.Center
         ) {
             Text("$tabCount".size(12).bold())

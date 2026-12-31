@@ -95,46 +95,10 @@ fun TabsManagerScreen(
     }
 
     EasyColumn(modifier.maxS()) {
-                if (isSearchVisible && tabs.isNotEmpty()) {
-                    OutlinedTextField(
-                        value = tabSearchQuery,
-                        onValueChange = { tabSearchQuery = it },
-                        placeholder = { Text("Filter ${tabs.size} open tabs...", fontSize = 13.sp) },
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.Default.Search,
-                                contentDescription = null,
-                                modifier = Modifier.size(17.dp)
-                            )
-                        },
-                        trailingIcon = {
-                            if (tabSearchQuery.isNotEmpty()) {
-                                IconButton(onClick = { tabSearchQuery = "" }) {
-                                    Icon(
-                                        imageVector = Icons.Default.Close,
-                                        contentDescription = "Clear filter",
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                }
-                            }
-                        },
-                        singleLine = true,
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 4.dp)
-                            .testTag("tab_filter_input")
-                    )
-                }
-
-                // Horizontal Carousel of Tabs
-                if (displayedTabs.isEmpty()) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(280.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
+        if (displayedTabs.isEmpty()) {
+            Box(Mod.maxW().h(280),
+                contentAlignment = Alignment.Center
+            ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Icon(
                                 imageVector = Icons.Outlined.LayersClear,

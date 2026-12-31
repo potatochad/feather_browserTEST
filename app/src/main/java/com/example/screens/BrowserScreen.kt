@@ -76,10 +76,6 @@ fun BrowserScreen(
 
     val currentUrl = activeTabState?.url ?: ""
     val isHome = currentUrl.isBlank() || currentUrl == "about:blank"
-    val isSiteWhitelisted = remember(currentUrl, whitelistedDomains) {
-        val domain = UrlUtils.extractDomain(currentUrl)
-        whitelistedDomains.any { UrlUtils.isSameOrSubdomain(domain, it) }
-    }
 
     val focusManager = LocalFocusManager.current
     val dismissAddressBar: () -> Unit = {
@@ -207,7 +203,6 @@ fun BrowserScreen(
                                     initialUrl = tab.url,
                                     isDesktopMode = tab.isDesktopMode,
                                     isAdBlockEnabled = isAdBlockEnabled,
-                                    whitelistedDomains = whitelistedDomains,
                                     blockThirdPartyCookies = blockThirdPartyCookies,
                                     enableBackgroundPlay = enableBackgroundPlay,
                                     httpsMode = httpsMode,

@@ -72,18 +72,7 @@ fun BrowserScreen(
     var showClearDataDialog by r(no)
     
     val ctx = LocalContext.current
-    val pendingProfileRef by rememberUpdatedState(pendingUnlockProfile)
-    val deviceAuthLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        val target = pendingProfileRef ?: return@rememberLauncherForActivityResult
-        viewModel.onProfileUnlockResult(target.id, result.resultCode == Activity.RESULT_OK)
-    }
-
-
-    val whitelistedDomains = remember(adBlockExceptions) {
-        adBlockExceptions.filter { it.isAdBlockDisabled }.map { it.domain }.toSet()
-    }
+    
 
     val currentUrl = activeTabState?.url ?: ""
     val isHome = currentUrl.isBlank() || currentUrl == "about:blank"
@@ -226,8 +215,6 @@ fun BrowserScreen(
                                     actions = viewModel.webViewActionEvent,
                                     isActive = isActive,
                                     profileIdentityVersion = profileIdentityVersion,
-                                    stripTrackingParams = stripTrackingParams,
-                                    sendPrivacySignals = sendPrivacySignals,
                                     hideCookieBanners = hideCookieBanners,
                                     pageTextZoom = pageTextZoom,
                                     isAddressBarEditing = isAddressBarEditing,

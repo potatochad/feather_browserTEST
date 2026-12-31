@@ -66,8 +66,6 @@ fun TabsScreen(
     canReopenClosedTab: Bool = false,
     onReopenClosedTab: (() -> Unit)? = null
 ) {
-    // Chromium shows an equalizer badge on the tab that is producing sound; the same
-    // indicator is rendered on the tab card so the audible tab can be told apart at a glance.
     val mediaTabId by MediaSessionManager.activeMediaTabId.collectAsStateWithLifecycle()
     val playbackState by MediaSessionManager.playbackState.collectAsStateWithLifecycle()
     val isMediaPlaying = playbackState == BrowserPlaybackState.PLAYING ||

@@ -49,7 +49,7 @@ import com.example.media.*
 
 
 @Composable
-fun TabsManagerScreen(
+fun TabsScreen(
     tabs: List<BrowserTab>,
     activeTabId: Str,
     currentProfile: BrowserProfile?,
@@ -173,11 +173,7 @@ fun TabCard(
         EasyColumn(Mod.space(10)) {
             move(6)
 
-            // Header: Favicon/Badge + Tab Title + Close Button
-            EasyRow(
-                Mod.space(4, 2)
-            ) {
-                // Tapping badge or title selects this tab
+            EasyRow(Mod.space(4)) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
@@ -267,194 +263,43 @@ fun TabCard(
 
                 Spacer(modifier = Modifier.width(4.dp))
 
-                // Close tab button with dedicated touch target and clear hit boundary
-                IconButton(
-                    onClick = {
-                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        onClose()
-                    },
-                    modifier = Modifier
-                        .size(44.dp)
-                        .testTag("close_tab_${tab.id}")
-                ) {
-                    Surface(
-                        shape = CircleShape,
-                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.8f),
-                        modifier = Modifier.size(32.dp)
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(
-                                imageVector = Icons.Default.Close,
-                                contentDescription = "Close Tab",
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                    }
+
+                Icon(
+                    Icons.Default.Close,
+                    color = black
+                    size = 18
+                ){
+                    onClose()
                 }
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
-
-            // Body: High quality preview surface (tapping opens tab, swiping vertically dismisses tab)
-            Surface(
-                shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.surface,
-                border = androidx.compose.foundation.BorderStroke(
-                    0.5.dp,
-                    MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
-                ),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-                    .clip(RoundedCornerShape(16.dp))
-                    .pointerInput(tab.id) {
-                        detectVerticalDragGestures(
-                            onDragEnd = {
-                                if (abs(offsetY) > 160f) {
-                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                    onClose()
-                                } else {
-                                    offsetY = 0f
-                                }
-                            },
-                            onDragCancel = {
-                                offsetY = 0f
-                            },
-                            onVerticalDrag = { change, dragAmount ->
-                                change.consume()
-                                offsetY += dragAmount
-                            }
-                        )
-                    }
-                    .clickable(onClick = onClick)
-            ) {
+            move(8)
+            
+            Box {
                 if (isHome) {
-                    // Mini Home Page representation
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(12.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
-                    ) {
-                        Surface(
-                            shape = CircleShape,
-                            color = profileColor.copy(alpha = 0.15f),
-                            modifier = Modifier.size(40.dp)
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Icon(
-                                    imageVector = Icons.Default.Language,
-                                    contentDescription = null,
-                                    tint = profileColor,
-                                    modifier = Modifier.size(22.dp)
-                                )
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(10.dp))
-
-                        // Mini Search Bar pill
-                        Surface(
-                            shape = RoundedCornerShape(12.dp),
-                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                            modifier = Modifier
-                                .fillMaxWidth(0.9f)
-                                .height(22.dp)
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .padding(horizontal = 8.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Search,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                                    modifier = Modifier.size(11.dp)
-                                )
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxWidth(0.65f)
-                                        .height(3.dp)
-                                        .clip(RoundedCornerShape(1.dp))
-                                        .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f))
-                                )
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(12.dp))
-
-                        // Mini Shortcuts Row
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            repeat(4) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(18.dp)
-                                        .clip(CircleShape)
-                                        .background(MaterialTheme.colorScheme.surfaceVariant)
-                                )
-                            }
-                        }
-                    }
+                    Text("Home")
                 } else {
-                    // Mini Webpage representation
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(12.dp)
-                    ) {
+                    Column(Mod.space(12)) {
                         // Top mini site banner
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(16.dp)
-                                    .clip(CircleShape)
-                                    .background(if (isYouTube) Color(0xFFFF0000).copy(alpha = 0.2f) else profileColor.copy(alpha = 0.2f))
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
+                        EasyRow(
+                            Mod.s(16)
+                                .clip(CircleShape)
+                                .background(gray)
+                        ){
+                            move(6)
+                            
                             Text(
-                                text = domain,
+                                text = domain.black(),
                                 fontSize = 11.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
 
-                        Spacer(modifier = Modifier.height(10.dp))
-
-                        if (isYouTube) {
-                            // Video player preview card
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(85.dp)
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(Color(0xFF1E293B)),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Filled.PlayCircleFilled,
-                                    contentDescription = null,
-                                    tint = Color.White.copy(alpha = 0.85f),
-                                    modifier = Modifier.size(34.dp)
-                                )
-                            }
-                        } else {
-                            // General webpage hero placeholder
-                            Box(
-                                modifier = Modifier
+                        move(10)
+                        
+                        Box(
+                            Modifier
                                     .fillMaxWidth()
                                     .height(75.dp)
                                     .clip(RoundedCornerShape(10.dp))
@@ -468,7 +313,7 @@ fun TabCard(
                                     modifier = Modifier.size(28.dp)
                                 )
                             }
-                        }
+                        
 
                         Spacer(modifier = Modifier.height(10.dp))
 

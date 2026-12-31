@@ -74,58 +74,30 @@ fun TabsScreen(
 
     val listState = rememberLazyListState()
     var showCloseAllDialog by r(false)
-    var isSearchVisible by r(false)
-    var tabSearchQuery by r("")
 
-    val displayedTabs = r(tabs, tabSearchQuery) {
-        val q = tabSearchQuery.trim()
-        if (q.isBlank()) tabs
-        else tabs.filter {
-            it.title.contains(q, ignoreCase = true) || it.url.contains(q, ignoreCase = true)
-        }
-    }
+    val displayedTabs = tabs
 
-    // Scroll to active tab on open once without jumping on tab closure
-    RunOnce {
-        val activeIndex = tabs.indexOfFirst { it.id == activeTabId }
-        if (activeIndex >= 0) {
-            listState.scrollToItem(activeIndex)
-        }
-    }
 
-    EasyColumn(modifier.maxS()) {
+    LazyScreen("Tabs") {
         Icon.Add {
             onNewTab()
         }
         
         if (displayedTabs.empty) {
-            EasyColumn {
-                Icon(
-                    icon = Icons.Outlined.LayersClear,
-                    size = 48
-                )
-
-                move(10)
-                
                 Text("No open tabs")
-                
-            }
         } else {
-            LazyColumn(
-                state = listState,
-                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
-                modifier = Mod.maxW().h(320)
-            ) {
-                items(displayedTabs, key = { it.id }) { tab ->
+                displayedTabs.forEach { tab ->
                     val isActive = tab.id == activeTabId
-                    TabCard(
-                        tab = tab,
-                        isActive = isActive,
-                        isPlayingMedia = isMediaPlaying && tab.id == mediaTabId,
-                        onClick = { onSelectTab(tab.id) },
-                        onClose = { onCloseTab(tab.id) }
-                    )
+
+    TabCard(
+        tab = tab,
+        isActive = isActive,
+        isPlayingMedia = isMediaPlaying && tab.id == mediaTabId,
+        onClick = { onSelectTab(tab.id) },
+        onClose = { onCloseTab(tab.id) }
+    )
                 }
+                
             }
         }
     }

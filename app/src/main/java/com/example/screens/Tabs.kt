@@ -176,76 +176,12 @@ fun TabCard(
             EasyRow(Mod.space(4)) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
+                    modifier = Mod
                         .weight(1f)
                         .clip(RoundedCornerShape(8.dp))
                         .clickable(onClick = onClick)
-                        .padding(vertical = 4.dp, horizontal = 2.dp)
+                        .space(4)
                 ) {
-                    // Site Icon Badge
-                    Surface(
-                        shape = CircleShape,
-                        color = when {
-                            isYouTube -> Color(0xFFFF0000).copy(alpha = 0.15f)
-                            isHome -> profileColor.copy(alpha = 0.15f)
-                            else -> MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
-                        },
-                        modifier = Modifier.size(24.dp)
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            when {
-                                isYouTube -> {
-                                    Icon(
-                                        imageVector = Icons.Filled.PlayArrow,
-                                        contentDescription = null,
-                                        tint = Color(0xFFFF0000),
-                                        modifier = Modifier.size(15.dp)
-                                    )
-                                }
-                                isHome -> {
-                                    Icon(
-                                        imageVector = Icons.Default.Home,
-                                        contentDescription = null,
-                                        tint = profileColor,
-                                        modifier = Modifier.size(14.dp)
-                                    )
-                                }
-                                tab.isPrivate -> {
-                                    Icon(
-                                        imageVector = Icons.Default.VpnKey,
-                                        contentDescription = null,
-                                        tint = Color(0xFF9333EA),
-                                        modifier = Modifier.size(13.dp)
-                                    )
-                                }
-                                else -> {
-                                    Text(
-                                        text = domain.firstOrNull()?.uppercase() ?: "W",
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.primary
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.width(8.dp))
-
-                    // Playing media indicator (background audio/video)
-                    if (isPlayingMedia) {
-                        Icon(
-                            imageVector = Icons.Default.GraphicEq,
-                            contentDescription = "Playing media",
-                            tint = profileColor,
-                            modifier = Modifier
-                                .size(15.dp)
-                                .testTag("tab_media_indicator_${tab.id}")
-                        )
-                        Spacer(modifier = Modifier.width(5.dp))
-                    }
-
-                    // Title
                     Text(
                         text = when {
                             isHome -> "Home"
@@ -253,16 +189,13 @@ fun TabCard(
                             else -> domain
                         },
                         fontSize = 13.sp,
-                        fontWeight = if (isActive) FontWeight.Bold else FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        color = black,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f)
                     )
                 }
 
-                Spacer(modifier = Modifier.width(4.dp))
-
+                move(4)
 
                 Icon(
                     Icons.Default.Close,
@@ -295,44 +228,6 @@ fun TabCard(
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
-
-                        move(10)
-                        
-                        Box(
-                            Modifier
-                                    .fillMaxWidth()
-                                    .height(75.dp)
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Language,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
-                                    modifier = Modifier.size(28.dp)
-                                )
-                            }
-                        
-
-                        Spacer(modifier = Modifier.height(10.dp))
-
-                        // Webpage text skeleton lines
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth(0.9f)
-                                .height(5.dp)
-                                .clip(RoundedCornerShape(2.dp))
-                                .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.25f))
-                        )
-                        Spacer(modifier = Modifier.height(6.dp))
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth(0.65f)
-                                .height(5.dp)
-                                .clip(RoundedCornerShape(2.dp))
-                                .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.18f))
-                        )
                     }
                 }
             }
@@ -340,32 +235,3 @@ fun TabCard(
     }
 }
 
-// Backward-compatible alias
-@Composable
-fun TabsManagerSheet(
-    tabs: List<BrowserTab>,
-    activeTabId: String,
-    currentProfile: BrowserProfile?,
-    isPrivateMode: Boolean,
-    onSelectTab: (String) -> Unit,
-    onCloseTab: (String) -> Unit,
-    onNewTab: () -> Unit,
-    onCloseAllTabs: () -> Unit,
-    onTogglePrivateMode: () -> Unit,
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    TabsManagerScreen(
-        tabs = tabs,
-        activeTabId = activeTabId,
-        currentProfile = currentProfile,
-        isPrivateMode = isPrivateMode,
-        onSelectTab = onSelectTab,
-        onCloseTab = onCloseTab,
-        onNewTab = onNewTab,
-        onCloseAllTabs = onCloseAllTabs,
-        onTogglePrivateMode = onTogglePrivateMode,
-        onDismiss = onDismiss,
-        modifier = modifier
-    )
-}

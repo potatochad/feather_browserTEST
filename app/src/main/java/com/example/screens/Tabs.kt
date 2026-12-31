@@ -77,31 +77,29 @@ fun TabsScreen(
 
     val displayedTabs = tabs
 
-
     LazyScreen("Tabs") {
         Icon.Add {
             onNewTab()
         }
-        
-        if (displayedTabs.empty) {
-                Text("No open tabs")
-        } else {
-                displayedTabs.forEach { tab ->
-                    val isActive = tab.id == activeTabId
 
-    TabCard(
-        tab = tab,
-        isActive = isActive,
-        isPlayingMedia = isMediaPlaying && tab.id == mediaTabId,
-        onClick = { onSelectTab(tab.id) },
-        onClose = { onCloseTab(tab.id) }
-    )
-                }
-                
+        if (displayedTabs.empty) {
+            Text("No open tabs")
+        } else {
+            displayedTabs.forEach { tab ->
+                val isActive = tab.id == activeTabId
+
+                TabCard(
+                    tab = tab,
+                    isActive = isActive,
+                    isPlayingMedia = isMediaPlaying && tab.id == mediaTabId,
+                    onClick = { onSelectTab(tab.id) },
+                    onClose = { onCloseTab(tab.id) }
+                )
             }
         }
     }
 }
+    
 
 @Composable
 fun TabCard(

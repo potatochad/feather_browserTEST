@@ -145,9 +145,8 @@ fun TabCard(
     
     Surface(
         shape = RoundedCornerShape(20.dp),
-        color = cardBgColor,
-        border = BorderStroke(borderWidth, borderColor),
-        modifier = Mod.w(200.dp)
+        border = BorderStroke(2, gray),
+        modifier = Mod.h(200).w(150)
     ) {
         EasyColumn(Mod.space(10)) {
             move(6)
@@ -178,7 +177,7 @@ fun TabCard(
 
                 Icon(
                     Icons.Default.Close,
-                    color = black
+                    color = black,
                     size = 18
                 ){
                     onClose()

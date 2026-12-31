@@ -51,10 +51,6 @@ import com.lazy.kotlin.ui.*
 import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.utils.string.*
 
-
-private const val DESKTOP_USER_AGENT =
-    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
-
 private fun isMediaSite(url: Str?): Bool {
     if (url.isNullOrBlank()) return no
 

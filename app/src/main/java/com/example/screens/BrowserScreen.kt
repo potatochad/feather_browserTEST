@@ -108,14 +108,6 @@ fun BrowserScreen(
         }
     }
 
-    RunOnce(activeSheet == ActiveSheet.DOWNLOADS) {
-        if (activeSheet == ActiveSheet.DOWNLOADS) {
-            while (yes) {
-                viewModel.refreshDownloadStates()
-                delay(1500)
-            }
-        }
-    }
 
     val whitelistedDomains = remember(adBlockExceptions) {
         adBlockExceptions.filter { it.isAdBlockDisabled }.map { it.domain }.toSet()
@@ -309,19 +301,14 @@ fun BrowserScreen(
             TabsScreen(
                 tabs = currentTabs,
                 activeTabId = activeTabState?.id ?: "",
-                currentProfile = currentProfile,
-                isPrivateMode = isPrivateMode,
-                profiles = profiles,
-                onSelectProfile = { viewModel.switchProfile(it) },
                 onSelectTab = { viewModel.selectTab(it) },
                 onCloseTab = { viewModel.closeTab(it) },
                 onNewTab = { viewModel.createNewTab() },
                 onCloseAllTabs = { viewModel.closeAllTabs() },
-                onTogglePrivateMode = { viewModel.togglePrivateMode() },
                 canReopenClosedTab = canReopenClosedTab,
                 onReopenClosedTab = { viewModel.reopenLastClosedTab() },
                 onDismiss = { viewModel.dismissSheet() },
-                modifier = Modifier.fillMaxSize()
+                modifier = Mod.fillMaxSize()
             )
         }
     }

@@ -306,7 +306,7 @@ fun BrowserScreen(
             BackHandler {
                 viewModel.dismissSheet()
             }
-            TabsManagerScreen(
+            TabsScreen(
                 tabs = currentTabs,
                 activeTabId = activeTabState?.id ?: "",
                 currentProfile = currentProfile,

@@ -18,7 +18,6 @@ import com.example.data.BrowserRepository
 import com.example.data.model.*
 import com.example.privacy.ContentBlocker
 import com.example.privacy.UrlSanitizer
-import com.example.privacy.WebViewProfileManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
@@ -29,6 +28,8 @@ import com.lazy.kotlin.*
 import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.ui.*
 import com.lazy.kotlin.utils.log.*
+
+
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class BrowserViewModel(application: Application) : AndroidViewModel(application) {
@@ -535,13 +536,6 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    /** Clears cookies and site storage for one isolated profile. */
-    fun clearProfileData(profileId: Str) {
-        WebViewProfileManager.clearProfileData(context, profileId)
-        FaviconLoader.clearForProfile(profileId)
-        Toast.makeText(context, "Cookies and site data cleared", Toast.LENGTH_SHORT).show()
-    }
-
     fun rotateProfileFingerprintSeed(profileId: String) {
         viewModelScope.launch {
             val freshSeed = repository.generateFingerprintSeed()
@@ -620,11 +614,6 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     private fun clearPrivateSessionAsync() {
         viewModelScope.launch {
             repository.clearTabsForProfile(WebViewProfileManager.PRIVATE_PROFILE_ID, true)
-            delay(500)
-            WebViewProfileManager.clearProfileData(
-                context,
-                WebViewProfileManager.PRIVATE_PROFILE_ID
-            )
         }
     }
 
@@ -716,22 +705,6 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
             if (identityChanged && _currentProfileId.value == ensuredProfile.id) {
                 profileIdentityVersion.value += 1
             }
-        }
-    }
-
-    fun deleteProfile(profileId: Str) {
-        if (profileId == WebViewProfileManager.DEFAULT_PROFILE_ID) return // Protect default profile
-        _recentlyClosedTabs.update { list -> list.filterNot { it.profileId == profileId } }
-        viewModelScope.launch {
-            repository.deleteProfile(profileId)
-            if (_currentProfileId.value == profileId) {
-                switchProfile(WebViewProfileManager.DEFAULT_PROFILE_ID)
-            }
-            // Let Compose dispose the profile's WebViews before asking WebKit to delete
-            // the profile. If it is still open the manager clears it and retries next
-            // launch, so the user's data is never left behind in either case.
-            delay(600)
-            WebViewProfileManager.deleteProfile(context, profileId)
         }
     }
 
@@ -1628,8 +1601,6 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
                 } else {
                     _currentProfileId.value
                 }
-                WebViewProfileManager.cookieForUrl(downloadProfileId, url)
-                    ?.let { addRequestHeader("Cookie", it) }
                 setDescription("Downloading $filename")
                 setTitle(filename)
                 setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)

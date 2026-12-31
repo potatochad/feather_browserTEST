@@ -82,7 +82,7 @@ object WebProps {
         onClick: Do
     ) {
         Box(
-            Mod.s(26)
+            Mod.s(24)
                 .border(2.dp, white, RoundedCornerShape(6.dp))
                 .clip(RoundedCornerShape(6.dp))
                 .click { onClick() },
@@ -91,7 +91,7 @@ object WebProps {
             Text(
                 "$tabCount",
                 color = white,
-                fontSize = 11.sp,
+                fontSize = 12.sp,
                 fontWeight = FontWeight.Bold
             )
         }

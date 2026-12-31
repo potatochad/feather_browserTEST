@@ -45,7 +45,8 @@ import com.lazy.kotlin.ui.*
 import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.utils.string.*
 import com.example.media.*
-
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.BorderStroke
 
 
 @Composable
@@ -121,7 +122,6 @@ fun TabsScreen(
                     TabCard(
                         tab = tab,
                         isActive = isActive,
-                        profileColor = profileColor,
                         isPlayingMedia = isMediaPlaying && tab.id == mediaTabId,
                         onClick = { onSelectTab(tab.id) },
                         onClose = { onCloseTab(tab.id) }
@@ -136,7 +136,6 @@ fun TabsScreen(
 fun TabCard(
     tab: BrowserTab,
     isActive: Bool,
-    profileColor: Color,
     onClick: Do,
     onClose: Do,
     isPlayingMedia: Bool = no

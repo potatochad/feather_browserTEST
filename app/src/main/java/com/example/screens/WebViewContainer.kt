@@ -438,16 +438,8 @@ fun WebViewContainer(
             }
         }
     }
+    
 
-    // Web content always follows the active browser theme:
-    // light browser -> websites render with prefers-color-scheme: light,
-    // dark browser -> websites render with prefers-color-scheme: dark.
-    // This is enforced via the ContextThemeWrapper used to create the WebView below.
-    val effectiveDark = isDarkTheme
-
-    val profilePreset = remember(currentProfile?.fingerprintPreset) {
-        FingerprintPreset.fromString(currentProfile?.fingerprintPreset)
-    }
     val activePreset = if (isPrivate) FingerprintPreset.DEFAULT else profilePreset
     val effectiveCustomUserAgent = if (isPrivate) "" else currentProfile?.customUserAgent
     
@@ -475,7 +467,7 @@ fun WebViewContainer(
     var renderCrashCount by remember(tabId) { mutableStateOf(0) }
 
     // Handle incoming actions from ViewModel
-    LaunchedEffect(tabId, webViewRef) {
+    RunOnce(tabId, webViewRef) {
         val webView = webViewRef ?: return@LaunchedEffect
         actions.collect { action ->
             if (action.targetTabId != null && action.targetTabId != tabId) {

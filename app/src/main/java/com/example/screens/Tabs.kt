@@ -145,7 +145,7 @@ fun TabCard(
     
     Surface(
         shape = RoundedCornerShape(20.dp),
-        border = BorderStroke(2, gray),
+        border = BorderStroke(2.dp, gray),
         modifier = Mod.h(200).w(150)
     ) {
         EasyColumn(Mod.space(10)) {

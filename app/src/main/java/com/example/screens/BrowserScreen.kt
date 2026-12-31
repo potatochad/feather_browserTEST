@@ -121,27 +121,13 @@ fun BrowserScreen(
         }
     }
 
-    val systemInDark = isSystemInDarkTheme()
-    val isDarkTheme = when (themeMode) {
-        AppThemeMode.LIGHT -> no
-        AppThemeMode.DARK, AppThemeMode.AMOLED -> true
-        AppThemeMode.SYSTEM -> systemInDark
-    }
-
     Box(modifier.maxS()) {
-        
         BackHandler(enabled = activeSheet == ActiveSheet.NONE) {
-            if (isAddressBarEditing) {
-                dismissAddressBar()
-            } else if (isFindInPageActive) {
-                viewModel.closeFindInPage()
-            } else if (activeTabState?.canGoBack == true) {
+            if (activeTabState?.canGoBack == true) {
                 viewModel.goBack()
             } else if (!isHome) {
                 viewModel.goHome()
             } else {
-                // An empty/new-tab browser should still obey Android back
-                // instead of consuming the gesture with no visible effect.
                 (ctx as? android.app.Activity)?.finish()
             }
         }

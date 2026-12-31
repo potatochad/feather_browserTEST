@@ -30,7 +30,6 @@ import com.example.data.model.BrowserProfile
 import com.example.privacy.ContentBlocker
 import com.example.privacy.FingerprintScriptGenerator
 import com.example.privacy.UrlSanitizer
-import com.example.privacy.WebViewProfileManager
 import com.example.privacy.YouTubeAdBlocker
 import com.example.media.MediaControlAction
 import com.example.media.MediaSessionManager
@@ -511,11 +510,6 @@ fun WebViewContainer(
     // This is enforced via the ContextThemeWrapper used to create the WebView below.
     val effectiveDark = isDarkTheme
 
-    val effectiveProfileId = if (isPrivate) {
-        WebViewProfileManager.PRIVATE_PROFILE_ID
-    } else {
-        currentProfile?.id ?: WebViewProfileManager.DEFAULT_PROFILE_ID
-    }
     val profilePreset = remember(currentProfile?.fingerprintPreset) {
         FingerprintPreset.fromString(currentProfile?.fingerprintPreset)
     }
@@ -805,10 +799,6 @@ fun WebViewContainer(
         } catch (t: Throwable) { }
     }
 
-    LaunchedEffect(blockThirdPartyCookies, webViewRef) {
-        val webView = webViewRef ?: return@LaunchedEffect
-        WebViewProfileManager.configureCookies(webView, effectiveProfileId, blockThirdPartyCookies)
-    }
 
     DisposableEffect(tabId) {
         onDispose {
@@ -841,7 +831,7 @@ fun WebViewContainer(
     // theme must recreate the WebView (reloading the tab's current URL) to re-resolve it.
     key(tabId, renderCrashCount, effectiveDark, profileIdentityVersion) {
         Box(
-            modifier = modifier
+            modifier
                 .maxS()
                 .background(MaterialTheme.colorScheme.background)
         ) {

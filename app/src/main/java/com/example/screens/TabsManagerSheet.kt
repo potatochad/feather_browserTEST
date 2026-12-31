@@ -95,15 +95,11 @@ fun TabsManagerScreen(
     }
 
     EasyColumn(modifier.maxS()) {
-        Icon(
-                                imageVector = Icons.Default.Add,
-                                contentDescription = "Open New Tab",
-                                tint = Color.White,
-                                modifier = Modifier.size(24.dp)
-                            ) {
-                                onNewTab()
+        Icon.Add {
+            onNewTab()
         }
-        if (displayedTabs.isEmpty()) {
+        
+        if (displayedTabs.empty) {
             EasyColumn {
                 Icon(
                     icon = Icons.Outlined.LayersClear,
@@ -113,7 +109,6 @@ fun TabsManagerScreen(
                 move(10)
                 
                 Text("No open tabs")
-                
                 
             }
         } else {
@@ -125,7 +120,7 @@ fun TabsManagerScreen(
             ) {
                 items(displayedTabs, key = { it.id }) { tab ->
                     val isActive = tab.id == activeTabId
-                    DownsideTabCard(
+                    TabCard(
                         tab = tab,
                         isActive = isActive,
                         profileColor = profileColor,
@@ -136,80 +131,17 @@ fun TabsManagerScreen(
                 }
             }
         }
-
-                HorizontalDivider(
-                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f),
-                    thickness = 0.75.dp
-                )
-
-                // Downside Bottom Bar (Close X, Collapse Chevron Down, New Tab +)
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp, vertical = 12.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    // Left: Close Tab Switcher (X)
-                    Surface(
-                        shape = CircleShape,
-                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                        modifier = Modifier
-                            .size(44.dp)
-                            .clip(CircleShape)
-                            .clickable(onClick = onDismiss)
-                            .testTag("dismiss_tabs_button")
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(
-                                imageVector = Icons.Default.Close,
-                                contentDescription = "Close Tab Manager",
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(22.dp)
-                            )
-                        }
-                    }
-
-                    
-                    
-                }
-            }
-        }
-    }
-
-    if (showCloseAllDialog) {
-        AlertDialog(
-            onDismissRequest = { showCloseAllDialog = false },
-            title = { Text("Close all tabs?") },
-            text = { Text("Are you sure you want to close all open tabs?") },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        onCloseAllTabs()
-                        showCloseAllDialog = false
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
-                ) {
-                    Text("Close All")
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showCloseAllDialog = false }) {
-                    Text("Cancel")
-                }
-            }
-        )
     }
 }
 
 @Composable
-fun DownsideTabCard(
+fun TabCard(
     tab: BrowserTab,
-    isActive: Boolean,
+    isActive: Bool,
     profileColor: Color,
-    onClick: () -> Unit,
-    onClose: () -> Unit,
-    isPlayingMedia: Boolean = false
+    onClick: Do,
+    onClose: Do,
+    isPlayingMedia: Bool = no
 ) {
     val isHome = tab.url.isBlank() || tab.url == "about:blank"
     val domain = if (isHome) "Home" else UrlUtils.extractDomain(tab.url)
@@ -219,7 +151,7 @@ fun DownsideTabCard(
     val borderColor = if (isActive) profileColor else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
     val borderWidth = if (isActive) 2.dp else 1.dp
 
-    var offsetY by remember { mutableStateOf(0f) }
+    var offsetY by r(0f)
     val animatedOffsetY by androidx.compose.animation.core.animateFloatAsState(
         targetValue = offsetY,
         animationSpec = androidx.compose.animation.core.spring(
@@ -233,42 +165,17 @@ fun DownsideTabCard(
     Surface(
         shape = RoundedCornerShape(20.dp),
         color = cardBgColor,
-        border = androidx.compose.foundation.BorderStroke(borderWidth, borderColor),
-        tonalElevation = if (isActive) 4.dp else 1.dp,
-        shadowElevation = if (isActive) 6.dp else 2.dp,
-        modifier = Modifier
-            .width(225.dp)
-            .fillMaxHeight()
+        border = BorderStroke(borderWidth, borderColor),
+        modifier = Mod.w(200.dp)
             .offset { IntOffset(0, animatedOffsetY.roundToInt()) }
             .graphicsLayer { alpha = cardAlpha }
-            .testTag("tab_card_${tab.id}")
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(10.dp)
-        ) {
-            // Subtle top gradient accent indicator
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(3.dp)
-                    .clip(RoundedCornerShape(2.dp))
-                    .background(
-                        Brush.horizontalGradient(
-                            listOf(profileColor, profileColor.copy(alpha = 0.2f))
-                        )
-                    )
-            )
-
-            Spacer(modifier = Modifier.height(6.dp))
+        EasyColumn(Mod.space(10)) {
+            move(6)
 
             // Header: Favicon/Badge + Tab Title + Close Button
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 4.dp, vertical = 2.dp)
+            EasyRow(
+                Mod.space(4, 2)
             ) {
                 // Tapping badge or title selects this tab
                 Row(

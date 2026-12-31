@@ -515,11 +515,7 @@ fun WebViewContainer(
     }
     val activePreset = if (isPrivate) FingerprintPreset.DEFAULT else profilePreset
     val effectiveCustomUserAgent = if (isPrivate) "" else currentProfile?.customUserAgent
-    val effectiveFingerprintSeed = if (isPrivate) {
-        ephemeralPrivateSeed
-    } else {
-        (currentProfile?.fingerprintSeed?.takeIf { it != 0L }) ?: (effectiveProfileId.hashCode().toLong() or 0x100000001L)
-    }
+    
     val effectiveWebRtcProtection = if (isPrivate) {
         yes
     } else {
@@ -742,13 +738,11 @@ fun WebViewContainer(
         effectiveProfileId,
         isAdBlockEnabled,
         enableBackgroundPlay,
-        sendPrivacySignals,
         hideCookieBanners,
         activePreset,
         effectiveCustomUserAgent,
         effectiveFingerprintSeed,
         effectiveWebRtcProtection,
-        isPrivate
     ) {
         val webView = webViewRef ?: return@LaunchedEffect
         if (supportsDocumentStart) {

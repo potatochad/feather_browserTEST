@@ -80,11 +80,11 @@ fun TabsManagerScreen(
     }
 
     val listState = rememberLazyListState()
-    var showCloseAllDialog by remember { mutableStateOf(false) }
-    var isSearchVisible by remember { mutableStateOf(false) }
-    var tabSearchQuery by remember { mutableStateOf("") }
+    var showCloseAllDialog by r(false)
+    var isSearchVisible by r(false)
+    var tabSearchQuery by r("")
 
-    val displayedTabs = remember(tabs, tabSearchQuery) {
+    val displayedTabs = r(tabs, tabSearchQuery) {
         val q = tabSearchQuery.trim()
         if (q.isBlank()) tabs
         else tabs.filter {
@@ -93,7 +93,7 @@ fun TabsManagerScreen(
     }
 
     // Scroll to active tab on open once without jumping on tab closure
-    LaunchedEffect(Unit) {
+    RunOnce {
         val activeIndex = tabs.indexOfFirst { it.id == activeTabId }
         if (activeIndex >= 0) {
             listState.scrollToItem(activeIndex)
@@ -101,7 +101,7 @@ fun TabsManagerScreen(
     }
 
     Box(
-        modifier = modifier
+        modifier
             .fillMaxSize()
             .background(Color.Black.copy(alpha = 0.55f))
     ) {

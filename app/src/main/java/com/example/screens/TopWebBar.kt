@@ -145,9 +145,7 @@ fun RowScope.TopWebBar(
             keyboardController?.show()
         }
     } else {
-        Icon(Icons.Default.Home){
-            onGoHome()
-        }
+        Icon.Menu()
         
         EasyRow(
             Mod.weight(1f).h(40)

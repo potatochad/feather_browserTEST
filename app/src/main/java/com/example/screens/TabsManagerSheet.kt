@@ -95,63 +95,47 @@ fun TabsManagerScreen(
     }
 
     EasyColumn(modifier.maxS()) {
+        Icon(
+                                imageVector = Icons.Default.Add,
+                                contentDescription = "Open New Tab",
+                                tint = Color.White,
+                                modifier = Modifier.size(24.dp)
+                            ) {
+                                onNewTab()
+        }
         if (displayedTabs.isEmpty()) {
-            Box(Mod.maxW().h(280),
-                contentAlignment = Alignment.Center
+            EasyColumn {
+                Icon(
+                    icon = Icons.Outlined.LayersClear,
+                    size = 48
+                )
+
+                move(10)
+                
+                Text("No open tabs")
+                
+                
+            }
+        } else {
+            LazyColumn(
+                state = listState,
+                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                modifier = Mod.maxW().h(320)
             ) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Icon(
-                                imageVector = Icons.Outlined.LayersClear,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                                modifier = Modifier.size(48.dp)
-                            )
-                            Spacer(modifier = Modifier.height(10.dp))
-                            Text(
-                                text = if (tabs.isEmpty()) "No open tabs" else "No open tabs matching \"$tabSearchQuery\"",
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.Medium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            if (tabs.isEmpty() && canReopenClosedTab && onReopenClosedTab != null) {
-                                Spacer(modifier = Modifier.height(12.dp))
-                                FilledTonalButton(
-                                    onClick = onReopenClosedTab,
-                                    shape = RoundedCornerShape(12.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Restore,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Reopen Closed Tab", fontSize = 13.sp)
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    LazyRow(
-                        state = listState,
-                        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
-                        horizontalArrangement = Arrangement.spacedBy(14.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(320.dp)
-                    ) {
-                        items(displayedTabs, key = { it.id }) { tab ->
-                            val isActive = tab.id == activeTabId
-                            DownsideTabCard(
-                                tab = tab,
-                                isActive = isActive,
-                                profileColor = profileColor,
-                                isPlayingMedia = isMediaPlaying && tab.id == mediaTabId,
-                                onClick = { onSelectTab(tab.id) },
-                                onClose = { onCloseTab(tab.id) }
-                            )
-                        }
-                    }
+                items(displayedTabs, key = { it.id }) { tab ->
+                    val isActive = tab.id == activeTabId
+                    DownsideTabCard(
+                        tab = tab,
+                        isActive = isActive,
+                        profileColor = profileColor,
+                        isPlayingMedia = isMediaPlaying && tab.id == mediaTabId,
+                        onClick = { onSelectTab(tab.id) },
+                        onClose = { onCloseTab(tab.id) }
+                    )
                 }
+            }
+        }
 
                 HorizontalDivider(
                     color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f),
@@ -186,45 +170,8 @@ fun TabsManagerScreen(
                         }
                     }
 
-                    // Center: Collapse Chevron Down (Return)
-                    Surface(
-                        shape = CircleShape,
-                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
-                        modifier = Modifier
-                            .size(44.dp)
-                            .clip(CircleShape)
-                            .clickable(onClick = onDismiss)
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(
-                                imageVector = Icons.Default.KeyboardArrowDown,
-                                contentDescription = "Return to Webpage",
-                                tint = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.size(26.dp)
-                            )
-                        }
-                    }
-
-                    // Right: New Tab (+)
-                    Surface(
-                        shape = CircleShape,
-                        color = profileColor,
-                        shadowElevation = 4.dp,
-                        modifier = Modifier
-                            .size(44.dp)
-                            .clip(CircleShape)
-                            .clickable(onClick = onNewTab)
-                            .testTag("new_tab_sheet_button")
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(
-                                imageVector = Icons.Default.Add,
-                                contentDescription = "Open New Tab",
-                                tint = Color.White,
-                                modifier = Modifier.size(24.dp)
-                            )
-                        }
-                    }
+                    
+                    
                 }
             }
         }

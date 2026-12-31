@@ -535,7 +535,6 @@ fun WebViewContainer(
     val currentHideCookieBanners by rememberUpdatedState(hideCookieBanners)
     val currentPresetState by rememberUpdatedState(activePreset)
     val currentCustomUserAgentState by rememberUpdatedState(effectiveCustomUserAgent)
-    val currentFingerprintSeed by rememberUpdatedState(effectiveFingerprintSeed)
     val currentWebRtcProtection by rememberUpdatedState(effectiveWebRtcProtection)
 
     var renderCrashCount by remember(tabId) { mutableStateOf(0) }
@@ -549,10 +548,6 @@ fun WebViewContainer(
             }
             when (action) {
                 is WebViewAction.LoadUrl -> {
-                    val safeOfflineRoot = "file://${context.filesDir.absolutePath}/offline_pages/"
-                    val safeProfileOffline = "${safeOfflineRoot}${effectiveProfileId}/"
-                    webView.settings.allowFileAccess = action.url.startsWith(safeProfileOffline) ||
-                        (action.url.startsWith(safeOfflineRoot) && !action.url.removePrefix(safeOfflineRoot).contains('/'))
                     val headers = if (currentSendPrivacySignals &&
                         (action.url.startsWith("http://", ignoreCase = true) ||
                             action.url.startsWith("https://", ignoreCase = true))

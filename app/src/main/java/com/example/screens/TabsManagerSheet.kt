@@ -44,6 +44,8 @@ import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.ui.*
 import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.utils.string.*
+import com.example.media.*
+
 
 
 @Composable
@@ -66,18 +68,10 @@ fun TabsManagerScreen(
 ) {
     // Chromium shows an equalizer badge on the tab that is producing sound; the same
     // indicator is rendered on the tab card so the audible tab can be told apart at a glance.
-    val mediaTabId by com.example.media.MediaSessionManager.activeMediaTabId.collectAsStateWithLifecycle()
-    val playbackState by com.example.media.MediaSessionManager.playbackState.collectAsStateWithLifecycle()
-    val isMediaPlaying = playbackState == com.example.media.BrowserPlaybackState.PLAYING ||
-        playbackState == com.example.media.BrowserPlaybackState.BUFFERING
-
-    val profileColor = if (isPrivateMode) Color(0xFF9333EA) else {
-        try {
-            Color(android.graphics.Color.parseColor(currentProfile?.colorHex ?: "#3B82F6"))
-        } catch (e: Exception) {
-            MaterialTheme.colorScheme.primary
-        }
-    }
+    val mediaTabId by MediaSessionManager.activeMediaTabId.collectAsStateWithLifecycle()
+    val playbackState by MediaSessionManager.playbackState.collectAsStateWithLifecycle()
+    val isMediaPlaying = playbackState == BrowserPlaybackState.PLAYING ||
+        playbackState == BrowserPlaybackState.BUFFERING
 
     val listState = rememberLazyListState()
     var showCloseAllDialog by r(false)
@@ -100,32 +94,8 @@ fun TabsManagerScreen(
         }
     }
 
-    Box(
-        modifier
-            .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.55f))
-    ) {
-        // Upper tap-to-dismiss scrim
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight(0.32f)
-                .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
-                    onClick = onDismiss
-                )
-        )
-
-        // Downside tabs container
+    EasyColumn(modifier.maxS()) {
         Surface(
-            shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-            color = MaterialTheme.colorScheme.surface,
-            tonalElevation = 8.dp,
-            shadowElevation = 16.dp,
-            modifier = Modifier
-                .fillMaxWidth()
-                .align(Alignment.BottomCenter)
         ) {
             Column(
                 modifier = Modifier

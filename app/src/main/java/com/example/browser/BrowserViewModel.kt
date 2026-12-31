@@ -247,7 +247,6 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     fun setBackgroundPlay(enabled: Bool) {
         enableBackgroundPlay.value = enabled
         preferences.setEnableBackgroundPlay(enabled)
-        updateActiveProfile { it.copy(backgroundPlayEnabled = enabled) }
     }
 
 

@@ -171,64 +171,6 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    // Link / Image Long-Press Context Menu
-    private val _contextMenuData = MutableStateFlow<ContextMenuData?>(null)
-    val contextMenuData: StateFlow<ContextMenuData?> = _contextMenuData.asStateFlow()
-
-    fun showContextMenu(data: ContextMenuData) {
-        _contextMenuData.value = data
-    }
-
-    fun dismissContextMenu() {
-        _contextMenuData.value = null
-    }
-
-    fun openLinkInNewTab(
-        url: String,
-        openInBackground: Bool = no,
-        isPrivate: Boolean = _isPrivateMode.value
-    ) {
-        val cleanedUrl = UrlSanitizer.sanitize(url, stripTrackingParams.value)
-        val secureUrl = UrlUtils.applyHttpsMode(cleanedUrl, httpsMode.value)
-        if (secureUrl == null) {
-            Toast.makeText(context, "HTTPS-only mode blocked this insecure link", Toast.LENGTH_SHORT).show()
-            return
-        }
-        if (secureUrl.isBlank()) return
-
-        viewModelScope.launch {
-            val tabId = UUID.randomUUID().toString()
-            val targetProfileId = if (isPrivate) "private_session" else _currentProfileId.value
-            val newTab = BrowserTab(
-                id = tabId,
-                profileId = targetProfileId,
-                url = secureUrl,
-                title = secureUrl,
-                isPrivate = isPrivate
-            )
-            repository.saveTab(newTab)
-            if (httpsMode.value == HttpsMode.PREFER_HTTPS &&
-                cleanedUrl.startsWith("http://", ignoreCase = true) &&
-                secureUrl != cleanedUrl
-            ) {
-                httpsFallbackUrls[tabId] = cleanedUrl
-            }
-            if (!openInBackground) {
-                if (isPrivate && !_isPrivateMode.value) {
-                    _isPrivateMode.value = yes
-                } else if (!isPrivate && _isPrivateMode.value) {
-                    _isPrivateMode.value = no
-                }
-                // The tab Flow may not have emitted the just-inserted tab yet. Activate
-                // it directly so opening a link never shows a blank tab first.
-                activateTab(
-                    tab = newTab,
-                    autoDismiss = yes
-                )
-            }
-        }
-    }
-
     // Find in Page state
     private val _isFindInPageActive = MutableStateFlow(no)
     val isFindInPageActive: StateFlow<Boolean> = _isFindInPageActive.asStateFlow()
@@ -273,62 +215,12 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     // in pages that were already open.
     val profileIdentityVersion = MutableStateFlow(0)
 
-    // Reader Mode State
-    private val _readerArticle = MutableStateFlow<ReaderArticle?>(null)
-    val readerArticle: StateFlow<ReaderArticle?> = _readerArticle.asStateFlow()
-
-    private val _readerTheme = MutableStateFlow(ReaderTheme.SEPIA)
-    val readerTheme: StateFlow<ReaderTheme> = _readerTheme.asStateFlow()
-
-    private val _readerFontSize = MutableStateFlow(18)
-    val readerFontSize: StateFlow<Int> = _readerFontSize.asStateFlow()
-
-    private val _readerIsSerif = MutableStateFlow(yes)
-    val readerIsSerif: StateFlow<Boolean> = _readerIsSerif.asStateFlow()
 
     fun setToolbarPosition(position: ToolbarPosition) {
         toolbarPosition.value = position
         preferences.setToolbarPosition(position)
     }
 
-    fun setReaderTheme(theme: ReaderTheme) { _readerTheme.value = theme }
-    fun setReaderFontSize(size: Int) { _readerFontSize.value = size.coerceIn(12, 28) }
-    fun setReaderIsSerif(isSerif: Bool) { _readerIsSerif.value = isSerif }
-    fun setReaderArticle(article: ReaderArticle?) { _readerArticle.value = article }
-
-    fun openReaderMode() {
-        val tabId = _activeTabId.value
-        val currentTab = _activeTabState.value
-        if (tabId.isBlank() || currentTab == null || currentTab.url.isBlank() || currentTab.url == "about:blank") return
-
-        viewModelScope.launch {
-            _webViewActionEvent.emit(WebViewAction.ExtractReaderContent(
-                callback = { extracted ->
-                    if (extracted != null && extracted.contentText.isNotBlank()) {
-                        _readerArticle.value = extracted
-                        openSheet(ActiveSheet.READER_MODE)
-                    } else {
-                        // Fallback article if extraction returns sparse text
-                        val fallback = ReaderArticle(
-                            title = currentTab.title,
-                            domain = UrlUtils.extractDomain(currentTab.url),
-                            contentText = "Unable to extract formatted article content for this page. The page may not contain long-form text or may be an interactive web application.",
-                            wordCount = 25,
-                            readingTimeMinutes = 1
-                        )
-                        _readerArticle.value = fallback
-                        openSheet(ActiveSheet.READER_MODE)
-                    }
-                },
-                targetTabId = tabId
-            ))
-        }
-    }
-
-    fun setSearchEngine(engine: SearchEngine) {
-        searchEngine.value = engine
-        preferences.setSearchEngine(engine)
-    }
 
     fun setThemeMode(mode: AppThemeMode) {
         themeMode.value = mode
@@ -345,17 +237,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         preferences.setNewTabStyle(style)
     }
 
-    fun setAdBlockEnabled(enabled: Bool) {
-        isAdBlockEnabled.value = enabled
-        preferences.setAdBlockEnabled(enabled)
-        updateActiveProfile { it.copy(adBlockEnabled = enabled) }
-    }
 
-    fun setBlockThirdPartyCookies(enabled: Bool) {
-        blockThirdPartyCookies.value = enabled
-        preferences.setBlockThirdPartyCookies(enabled)
-        updateActiveProfile { it.copy(blockThirdPartyCookies = enabled) }
-    }
 
     fun setHttpsMode(mode: HttpsMode) {
         httpsMode.value = mode
@@ -368,31 +250,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         updateActiveProfile { it.copy(backgroundPlayEnabled = enabled) }
     }
 
-    fun setDownloadProvider(provider: DownloadProvider) {
-        downloadProvider.value = provider
-        preferences.setDownloadProvider(provider)
-    }
 
-    fun setStripTrackingParams(enabled: Bool) {
-        stripTrackingParams.value = enabled
-        preferences.setStripTrackingParamsEnabled(enabled)
-    }
-
-    fun setSendPrivacySignals(enabled: Bool) {
-        sendPrivacySignals.value = enabled
-        preferences.setSendPrivacySignalsEnabled(enabled)
-    }
-
-    fun setHideCookieBanners(enabled: Bool) {
-        hideCookieBanners.value = enabled
-        preferences.setHideCookieBannersEnabled(enabled)
-    }
-
-    fun setPageTextZoom(zoomPercent: Int) {
-        val clamped = zoomPercent.coerceIn(50, 200)
-        pageTextZoom.value = clamped
-        preferences.setDefaultTextZoom(clamped)
-    }
 
     fun switchAdjacentTab(next: Bool) {
         val tabs = currentTabs.value
@@ -407,196 +265,9 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         selectTab(tabs[targetIdx].id, autoDismiss = no)
     }
 
-    // Whitelisted domains flow
-    val adBlockExceptions: StateFlow<List<SiteException>> = repository.exceptions
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    // Bookmarks for current profile
-    val bookmarks: StateFlow<List<Bookmark>> = currentProfileId.flatMapLatest { profileId ->
-        repository.getBookmarks(profileId)
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    // History for current profile
-    val history: StateFlow<List<HistoryItem>> = currentProfileId.flatMapLatest { profileId ->
-        repository.getHistory(profileId)
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    // Downloads for current profile
-    val downloads: StateFlow<List<DownloadItem>> = currentProfileId.flatMapLatest { profileId ->
-        repository.getDownloads(profileId)
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    // Custom Shortcuts & Top Visited Sites
-    val customShortcuts: StateFlow<List<CustomShortcut>> = currentProfileId.flatMapLatest { profileId ->
-        repository.getCustomShortcuts(profileId)
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    val topVisitedSites: StateFlow<List<TopSiteDto>> = currentProfileId.flatMapLatest { profileId ->
-        repository.getTopVisitedSites(profileId)
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    val dismissedShortcuts: StateFlow<List<Str>> = currentProfileId.flatMapLatest { profileId ->
-        repository.getDismissedShortcuts(profileId)
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    val quickShortcuts: StateFlow<List<QuickShortcutItem>> = combine(
-        customShortcuts,
-        topVisitedSites,
-        dismissedShortcuts
-    ) { custom, top, dismissed ->
-        val dismissedSet = dismissed.toHashSet()
-        val list = mutableListOf<QuickShortcutItem>()
-        custom.forEach {
-            list.add(QuickShortcutItem(id = it.id, title = it.title, url = it.url, isAutoGenerated = false))
-        }
-        top.forEach { topSite ->
-            val domain = UrlUtils.extractDomain(topSite.url)
-            val isDismissed = dismissedSet.contains(topSite.url) || dismissedSet.contains(domain)
-            if (!isDismissed && list.none { UrlUtils.extractDomain(it.url) == domain || it.url == topSite.url }) {
-                list.add(QuickShortcutItem(id = "auto_" + topSite.url.hashCode(), title = topSite.title.ifBlank { domain }, url = topSite.url, isAutoGenerated = true))
-            }
-        }
-        list
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    fun addQuickShortcut(title: String, url: String) {
-        val parsedUrl = UrlUtils.parseInputToUrl(url)
-        viewModelScope.launch {
-            repository.saveCustomShortcut(_currentProfileId.value, title, parsedUrl)
-        }
-    }
-
-    fun editQuickShortcut(id: Str, title: Str, url: Str) {
-        val parsedUrl = UrlUtils.parseInputToUrl(url)
-        viewModelScope.launch {
-            if (id.startsWith("auto_")) {
-                val oldItem = quickShortcuts.value.firstOrNull { it.id == id }
-                if (oldItem != null) {
-                    repository.dismissShortcut(_currentProfileId.value, oldItem.url)
-                }
-                repository.saveCustomShortcut(_currentProfileId.value, title, parsedUrl)
-            } else {
-                repository.saveCustomShortcut(_currentProfileId.value, title, parsedUrl, id = id)
-            }
-        }
-    }
-
-    fun removeQuickShortcut(id: Str) {
-        viewModelScope.launch {
-            if (id.startsWith("auto_")) {
-                val item = quickShortcuts.value.firstOrNull { it.id == id }
-                if (item != null) {
-                    repository.dismissShortcut(_currentProfileId.value, item.url)
-                }
-            } else {
-                repository.deleteCustomShortcut(id)
-            }
-        }
-    }
-
-    // Is Current URL Bookmarked
-    val isCurrentUrlBookmarked: StateFlow<Bool> = combine(bookmarks, _activeTabState) { bList, tab ->
-        val url = tab?.url ?: ""
-        if (url.isBlank()) no else bList.any { it.url == url }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), no)
-
-    init {
-        // Initialize ContentBlocker with persistent preferences so blocked statistics survive app restarts
-        ContentBlocker.initialize(preferences)
-
-        viewModelScope.launch {
-            // Private tab metadata is session-only. Do not resurrect old private
-            // tabs after the process has been recreated.
-            repository.clearPrivateTabs()
-            repository.initializeDefaultProfilesIfNeeded()
-            repository.initializeDefaultShortcutsIfNeeded("default_personal")
-            loadTabsForProfile(_currentProfileId.value)
-        }
-
-        // The settings screen edits the active profile, so keep its privacy toggles in
-        // sync when the user switches profiles (or edits the profile from the manager).
-        viewModelScope.launch {
-            currentProfile.collect { profile ->
-                if (profile != null) applyProfileSettings(profile)
-            }
-        }
-    }
-
-    private fun applyProfileSettings(profile: BrowserProfile) {
-        isAdBlockEnabled.value = profile.adBlockEnabled
-        blockThirdPartyCookies.value = profile.blockThirdPartyCookies
-        enableBackgroundPlay.value = profile.backgroundPlayEnabled
-    }
-
-    private fun updateActiveProfile(transform: (BrowserProfile) -> BrowserProfile) {
-        val profileId = _currentProfileId.value
-        if (profileId.isBlank()) return
-        viewModelScope.launch {
-            repository.updateProfileFields(profileId, transform)
-        }
-    }
-
-    fun rotateProfileFingerprintSeed(profileId: String) {
-        viewModelScope.launch {
-            val freshSeed = repository.generateFingerprintSeed()
-            repository.updateProfileFields(profileId) { it.copy(fingerprintSeed = freshSeed) }
-            if (_currentProfileId.value == profileId) {
-                profileIdentityVersion.value += 1
-            }
-            Toast.makeText(context, "Generated new hardware fingerprint identity", Toast.LENGTH_SHORT).show()
-        }
-    }
-
+    
     private var tabsJob: kotlinx.coroutines.Job? = null
 
-    private fun loadTabsForProfile(profileId: Str) {
-        tabsJob?.cancel()
-        tabsJob = viewModelScope.launch {
-            repository.getTabsForProfile(profileId).collect { tabs ->
-                _normalTabs.value = tabs
-                if (!_isPrivateMode.value) {
-                    if (tabs.isEmpty()) {
-                        _activeTabId.value = ""
-                        _activeTabState.value = null
-                    } else {
-                        val currentTabId = _activeTabId.value
-                        val existingTab = tabs.find { it.id == currentTabId }
-                        if (existingTab == null) {
-                            selectTab(tabs.first().id, autoDismiss = false)
-                        } else {
-                            val curState = _activeTabState.value
-                            if (curState == null || curState.id != existingTab.id) {
-                                activateTab(existingTab, autoDismiss = false)
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    fun switchProfile(profileId: Str) {
-        if (_currentProfileId.value == profileId && !_isPrivateMode.value) {
-            dismissSheet()
-            return
-        }
-        val targetProfile = profiles.value.firstOrNull { it.id == profileId }
-        if (targetProfile?.requireDeviceAuth == true && !unlockedProfileIds.contains(profileId)) {
-            _pendingUnlockProfile.value = targetProfile
-            return
-        }
-        performSwitchProfile(profileId)
-    }
-
-    fun onProfileUnlockResult(profileId: Str, authenticated: Bool) {
-        _pendingUnlockProfile.value = null
-        if (authenticated) {
-            unlockedProfileIds.add(profileId)
-            performSwitchProfile(profileId)
-        } else {
-            Toast.makeText(context, "Authentication required to open locked profile", Toast.LENGTH_SHORT).show()
-        }
-    }
 
     private fun activateTab(tab: BrowserTab, autoDismiss: Boolean) {
         setBarsVisible(true)

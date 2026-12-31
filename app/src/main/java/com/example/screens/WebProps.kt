@@ -115,63 +115,57 @@ object WebProps {
     }
 
 }
-    @Composable
-    fun RowScope.BrowserInput(
-        inputText: TextFieldValue,
-        onValueChange: (TextFieldValue) -> Unit,
-        focusRequester: FocusRequester,
-        isEditing: Bool,
-        onEditingChanged: ((Bool) -> Unit)? = null,
-        onAction: Do = {}
-    ) {
-        BasicTextField(
-            value = inputText,
-            onValueChange = onValueChange,
-            singleLine = yes,
-            textStyle = TextStyle(
-                color = white,
-                fontSize = 15.sp
-            ),
-            keyboardOptions = KeyboardOptions(
-                imeAction = ImeAction.Search,
-                keyboardType = KeyboardType.Uri
-            ),
-            keyboardActions = KeyboardActions(
-                onSearch = { onAction() },
-                onGo = { onAction() }
-            ),
-            decorationBox = { innerTextField ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.weight(1f)) {
-                        if (inputText.text.isEmpty()) {
-                            Text(
-                                "Search or type URL",
-                                color = white.copy(alpha = 0.55f),
-                                fontSize = 14.sp
-                            )
-                        }
-                        innerTextField()
-                    }
-                }
-            },
-            modifier = Mod
-                .weight(1f)
-                .h(42)
-                .background(
-                    gray,
-                    RoundedCornerShape(24.dp)
-                )
-                .padding(horizontal = 14.dp, vertical = 10.dp)
-                .focusRequester(focusRequester)
-                /*
-                .onFocusChanged { focusState ->
-                    if (focusState.isFocused && !isEditing) {
-                        onEditingChanged?.invoke(yes)
-                    } else if (!focusState.isFocused && isEditing) {
-                        onEditingChanged?.invoke(no)
-                    }
-                }
-                */
-        )
-    }
 
+@Composable
+fun RowScope.BrowserInput(
+    inputText: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
+    focusRequester: FocusRequester,
+    isEditing: Bool,
+    onEditingChanged: ((Bool) -> Unit)? = null,
+    onAction: Do = {}
+) {
+    BasicTextField(
+        value = inputText,
+        onValueChange = onValueChange,
+        singleLine = yes,
+        textStyle = TextStyle(
+            color = white,
+            fontSize = 15.sp
+        ),
+        keyboardOptions = KeyboardOptions(
+            imeAction = ImeAction.Search,
+            keyboardType = KeyboardType.Uri
+        ),
+        keyboardActions = KeyboardActions(
+            onSearch = { onAction() },
+            onGo = { onAction() }
+        ),
+        decorationBox = { innerTextField ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) {
+                    if (inputText.text.isEmpty()) {
+                        Text(
+                            "Search or type URL",
+                            color = white.copy(alpha = 0.55f),
+                            fontSize = 14.sp
+                        )
+                    }
+                    innerTextField()
+                }
+            }
+        },
+        modifier = Mod
+            .weight(1f)
+            .h(42)
+            .background(
+                gray,
+                RoundedCornerShape(24.dp)
+            )
+            .padding(horizontal = 14.dp, vertical = 10.dp)
+            .focusRequester(focusRequester)
+            .onFocusChanged { state ->
+                onEditingChanged?.invoke(state.isFocused)
+            }
+    )
+}

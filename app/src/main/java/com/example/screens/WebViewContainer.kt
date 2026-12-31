@@ -106,67 +106,6 @@ private val ephemeralPrivateSeed: Long by lazy {
     s
 }
 
-private fun installDocumentStartScripts(
-    webView: WebView,
-    profileId: Str,
-    adBlockEnabled: Bool,
-    backgroundPlayEnabled: Bool,
-    sendPrivacySignals: Bool,
-    hideCookieBanners: Bool,
-    preset: FingerprintPreset,
-    customUserAgent: Str?,
-    fingerprintSeed: Long,
-    webRtcProtectionEnabled: Bool,
-    isPrivate: Bool
-) {
-    val oldHandlers = documentStartHandlers[webView]?.toList().orEmpty()
-    if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
-        removeDocumentStartScripts(webView)
-        return
-    }
-    val scripts = mutableListOf<Pair<Str, Set<Str>>>()
-    if (adBlockEnabled) {
-        scripts += YouTubeAdBlocker.getYouTubeAdBlockScript() to YOUTUBE_SCRIPT_ORIGINS
-    }
-    // The media-session bridge is independent of background play. It must be present so
-    // the notification, lock screen, Bluetooth controls, and seek bar work even when the
-    // user has not opted into background playback.
-    scripts += FingerprintScriptGenerator.generateMediaSessionScript() to MEDIA_SCRIPT_ORIGINS
-    if (backgroundPlayEnabled) {
-        scripts += FingerprintScriptGenerator.generateBackgroundPlayShimScript() to MEDIA_SCRIPT_ORIGINS
-    }
-    if (sendPrivacySignals) {
-        scripts += FingerprintScriptGenerator.generatePrivacySignalsScript() to setOf("*")
-    }
-    if (hideCookieBanners) {
-        scripts += FingerprintScriptGenerator.generateCookieBannerHiderScript() to setOf("*")
-    }
-    // Always install per-profile seeded hardware anti-fingerprinting (Canvas, WebGL, AudioContext,
-    // Battery, and WebRTC IP leak guard) so every profile & private session has an isolated hardware hash!
-    val shouldSpoofNavigator = !isPrivate &&
-        (preset != FingerprintPreset.DEFAULT || !customUserAgent.isNullOrBlank())
-    scripts += FingerprintScriptGenerator.generateInjectionScript(
-        preset = preset,
-        customUserAgent = customUserAgent,
-        enableCanvasNoise = yes,
-        fingerprintSeed = fingerprintSeed,
-        enableWebRtcProtection = webRtcProtectionEnabled,
-        spoofNavigatorIdentity = shouldSpoofNavigator
-    ) to setOf("*")
-    val handlers = mutableListOf<ScriptHandler>()
-    try {
-        scripts.forEach { (script, origins) ->
-            handlers += WebViewCompat.addDocumentStartJavaScript(webView, script, origins)
-        }
-        documentStartHandlers[webView] = handlers
-        // Remove the previous generation only after the replacement is live, so a failed
-        // update can never leave the tab without document-start protection.
-        oldHandlers.forEach { runCatching { it.remove() } }
-    } catch (t: Throwable) {
-        android.util.Log.w("FeatherWebView", "Document-start script installation failed for $profileId", t)
-        handlers.forEach { runCatching { it.remove() } }
-    }
-}
 
 class PersistentWebView(context: Context) : WebView(context) {
     var allowBackgroundPlayback: Bool = yes
@@ -403,16 +342,12 @@ fun WebViewContainer(
     initialUrl: Str,
     isDesktopMode: Bool,
     isAdBlockEnabled: Bool,
-    whitelistedDomains: Set<Str>,
     blockThirdPartyCookies: Bool,
     enableBackgroundPlay: Bool,
     httpsMode: HttpsMode,
-    isDarkTheme: Bool,
-    currentProfile: BrowserProfile?,
     viewModel: BrowserViewModel,
     actions: SharedFlow<WebViewAction>,
     isActive: Bool = yes,
-    isPrivate: Bool = no,
     profileIdentityVersion: Int = 0,
     stripTrackingParams: Bool = yes,
     sendPrivacySignals: Bool = yes,
@@ -747,7 +682,6 @@ fun WebViewContainer(
                 hideCookieBanners = hideCookieBanners,
                 preset = activePreset,
                 customUserAgent = effectiveCustomUserAgent,
-                fingerprintSeed = effectiveFingerprintSeed,
                 webRtcProtectionEnabled = effectiveWebRtcProtection,
                 isPrivate = isPrivate
             )

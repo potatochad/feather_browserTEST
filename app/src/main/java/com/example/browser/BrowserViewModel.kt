@@ -598,18 +598,6 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    private fun performSwitchProfile(profileId: Str) {
-        val wasPrivate = _isPrivateMode.value
-        _isPrivateMode.value = no
-        _currentProfileId.value = profileId
-        profiles.value.firstOrNull { it.id == profileId }?.let(::applyProfileSettings)
-        _activeTabId.value = ""
-        _activeTabState.value = null
-        loadTabsForProfile(profileId)
-        if (wasPrivate) clearPrivateSessionAsync()
-        dismissSheet()
-    }
-
     private fun activateTab(tab: BrowserTab, autoDismiss: Boolean) {
         setBarsVisible(true)
         _activeTabId.value = tab.id

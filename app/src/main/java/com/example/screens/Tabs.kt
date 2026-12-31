@@ -114,7 +114,6 @@ fun TabsScreen(
             LazyColumn(
                 state = listState,
                 contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
                 modifier = Mod.maxW().h(320)
             ) {
                 items(displayedTabs, key = { it.id }) { tab ->
@@ -142,30 +141,13 @@ fun TabCard(
 ) {
     val isHome = tab.url.isBlank() || tab.url == "about:blank"
     val domain = if (isHome) "Home" else UrlUtils.extractDomain(tab.url)
-    val isYouTube = tab.url.contains("youtube.com", ignoreCase = true) || tab.url.contains("youtu.be", ignoreCase = true)
 
-    val cardBgColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
-    val borderColor = if (isActive) profileColor else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
-    val borderWidth = if (isActive) 2.dp else 1.dp
-
-    var offsetY by r(0f)
-    val animatedOffsetY by androidx.compose.animation.core.animateFloatAsState(
-        targetValue = offsetY,
-        animationSpec = androidx.compose.animation.core.spring(
-            dampingRatio = androidx.compose.animation.core.Spring.DampingRatioMediumBouncy
-        ),
-        label = "cardSwipeDismiss"
-    )
-    val cardAlpha = (1f - (abs(animatedOffsetY) / 300f)).coerceIn(0.15f, 1f)
-    val haptic = LocalHapticFeedback.current
-
+    
     Surface(
         shape = RoundedCornerShape(20.dp),
         color = cardBgColor,
         border = BorderStroke(borderWidth, borderColor),
         modifier = Mod.w(200.dp)
-            .offset { IntOffset(0, animatedOffsetY.roundToInt()) }
-            .graphicsLayer { alpha = cardAlpha }
     ) {
         EasyColumn(Mod.space(10)) {
             move(6)

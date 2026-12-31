@@ -51,7 +51,6 @@ fun BrowserScreen(
     val isFindInPageActive by viewModel.isFindInPageActive.collectAsStateWithLifecycle()
     val findQuery by viewModel.findQuery.collectAsStateWithLifecycle()
     val isBarsVisible by viewModel.isBarsVisible.collectAsStateWithLifecycle()
-    val contextMenuData by viewModel.contextMenuData.collectAsStateWithLifecycle()
     val toolbarPosition by viewModel.toolbarPosition.collectAsStateWithLifecycle()
     var isAddressBarEditing by remember { mutableStateOf(false) }
 
@@ -63,10 +62,6 @@ fun BrowserScreen(
     val httpsMode by viewModel.httpsMode.collectAsStateWithLifecycle()
     val enableBackgroundPlay by viewModel.enableBackgroundPlay.collectAsStateWithLifecycle()
     val profileIdentityVersion by viewModel.profileIdentityVersion.collectAsStateWithLifecycle()
-    val adBlockExceptions by viewModel.adBlockExceptions.collectAsStateWithLifecycle()
-    val quickShortcuts by viewModel.quickShortcuts.collectAsStateWithLifecycle()
-    val stripTrackingParams by viewModel.stripTrackingParams.collectAsStateWithLifecycle()
-    val sendPrivacySignals by viewModel.sendPrivacySignals.collectAsStateWithLifecycle()
     val hideCookieBanners by viewModel.hideCookieBanners.collectAsStateWithLifecycle()
     val pageTextZoom by viewModel.pageTextZoom.collectAsStateWithLifecycle()
     val canReopenClosedTab by viewModel.canReopenClosedTab.collectAsStateWithLifecycle()
@@ -83,16 +78,6 @@ fun BrowserScreen(
     ) { result ->
         val target = pendingProfileRef ?: return@rememberLauncherForActivityResult
         viewModel.onProfileUnlockResult(target.id, result.resultCode == Activity.RESULT_OK)
-    }
-
-    RunOnce(pendingUnlockProfile?.id) {
-        val target = pendingUnlockProfile ?: return@LaunchedEffect
-        val keyguard = ctx.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
-        if (keyguard == null || !keyguard.isDeviceSecure) {
-            // If user removed their Android screen lock after locking a profile, unlock gracefully
-            viewModel.onProfileUnlockResult(target.id, true)
-            return@LaunchedEffect
-        }
     }
 
 
@@ -237,12 +222,9 @@ fun BrowserScreen(
                                     blockThirdPartyCookies = blockThirdPartyCookies,
                                     enableBackgroundPlay = enableBackgroundPlay,
                                     httpsMode = httpsMode,
-                                    isDarkTheme = isDarkTheme,
-                                    currentProfile = currentProfile,
                                     viewModel = viewModel,
                                     actions = viewModel.webViewActionEvent,
                                     isActive = isActive,
-                                    isPrivate = tab.isPrivate,
                                     profileIdentityVersion = profileIdentityVersion,
                                     stripTrackingParams = stripTrackingParams,
                                     sendPrivacySignals = sendPrivacySignals,

@@ -47,25 +47,15 @@ fun BrowserScreen(
     val isPrivateMode by viewModel.isPrivateMode.collectAsStateWithLifecycle()
     val profiles by viewModel.profiles.collectAsStateWithLifecycle()
     val currentTabs by viewModel.currentTabs.collectAsStateWithLifecycle()
-    val bookmarks by viewModel.bookmarks.collectAsStateWithLifecycle()
-    val history by viewModel.history.collectAsStateWithLifecycle()
-    val downloads by viewModel.downloads.collectAsStateWithLifecycle()
-    val isBookmarked by viewModel.isCurrentUrlBookmarked.collectAsStateWithLifecycle()
     val activeSheet by viewModel.activeSheet.collectAsStateWithLifecycle()
     val isFindInPageActive by viewModel.isFindInPageActive.collectAsStateWithLifecycle()
     val findQuery by viewModel.findQuery.collectAsStateWithLifecycle()
     val isBarsVisible by viewModel.isBarsVisible.collectAsStateWithLifecycle()
     val contextMenuData by viewModel.contextMenuData.collectAsStateWithLifecycle()
     val toolbarPosition by viewModel.toolbarPosition.collectAsStateWithLifecycle()
-    val readerArticle by viewModel.readerArticle.collectAsStateWithLifecycle()
-    val readerTheme by viewModel.readerTheme.collectAsStateWithLifecycle()
-    val readerFontSize by viewModel.readerFontSize.collectAsStateWithLifecycle()
-    val readerIsSerif by viewModel.readerIsSerif.collectAsStateWithLifecycle()
     var isAddressBarEditing by remember { mutableStateOf(false) }
 
     // Settings
-    val searchEngine by viewModel.searchEngine.collectAsStateWithLifecycle()
-    val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
     val useMaterialYou by viewModel.useMaterialYou.collectAsStateWithLifecycle()
     val newTabStyle by viewModel.newTabStyle.collectAsStateWithLifecycle()
     val isAdBlockEnabled by viewModel.isAdBlockEnabled.collectAsStateWithLifecycle()
@@ -73,9 +63,6 @@ fun BrowserScreen(
     val httpsMode by viewModel.httpsMode.collectAsStateWithLifecycle()
     val enableBackgroundPlay by viewModel.enableBackgroundPlay.collectAsStateWithLifecycle()
     val profileIdentityVersion by viewModel.profileIdentityVersion.collectAsStateWithLifecycle()
-    val downloadProvider by viewModel.downloadProvider.collectAsStateWithLifecycle()
-    val isWeatherEnabled by viewModel.isWeatherOnNewTab.collectAsStateWithLifecycle()
-    val isWeatherFahrenheit by viewModel.isWeatherFahrenheit.collectAsStateWithLifecycle()
     val adBlockExceptions by viewModel.adBlockExceptions.collectAsStateWithLifecycle()
     val quickShortcuts by viewModel.quickShortcuts.collectAsStateWithLifecycle()
     val stripTrackingParams by viewModel.stripTrackingParams.collectAsStateWithLifecycle()
@@ -98,7 +85,7 @@ fun BrowserScreen(
         viewModel.onProfileUnlockResult(target.id, result.resultCode == Activity.RESULT_OK)
     }
 
-    LaunchedEffect(pendingUnlockProfile?.id) {
+    RunOnce(pendingUnlockProfile?.id) {
         val target = pendingUnlockProfile ?: return@LaunchedEffect
         val keyguard = ctx.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
         if (keyguard == null || !keyguard.isDeviceSecure) {

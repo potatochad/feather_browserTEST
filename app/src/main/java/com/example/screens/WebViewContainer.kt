@@ -703,15 +703,7 @@ fun WebViewContainer(
                                 // that API is unavailable.
                                 if (!supportsDocumentStart) {
                                     try {
-                                        if (isMediaSite(committedUrl)) {
-                                            
-                                            if (currentEnableBackgroundPlay) {
-                                                view?.evaluateJavascript(
-                                                    FingerprintScriptGenerator.generateBackgroundPlayShimScript(),
-                                                    null
-                                                )
-                                            }
-                                        }
+                                        
                                         
                                         if (currentHideCookieBanners) {
                                             view?.evaluateJavascript(
@@ -929,8 +921,8 @@ fun WebViewContainer(
 
                                 // Handle tel:, mailto:, sms:, market:, etc.
                                 try {
-                                    val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse(url)).apply {
-                                        addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                                    val intent = Intent(android.content.Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                     }
                                     context.startActivity(intent)
                                     return yes
@@ -1009,20 +1001,7 @@ fun WebViewContainer(
                                     isPrivate = isPrivate
                                 )
                             }
-
-                            override fun onGeolocationPermissionsShowPrompt(
-                                origin: Str?,
-                                callback: android.webkit.GeolocationPermissions.Callback?
-                            ) {
-                                if (callback == null) return
-                                // Never retain geolocation across sessions (`retain = false`) and block in Private Mode
-                                if (isPrivate) {
-                                    callback.invoke(origin, no, no)
-                                    return
-                                }
-                                val activity = ctx.findActivity()
-                                if (activity == null || activity.isFi
-                            }
+                            
 
                             override fun onJsBeforeUnload(
                                 view: WebView?,
@@ -1130,13 +1109,6 @@ fun WebViewContainer(
                                 customVideoCallback = null
                             }
 
-                            override fun onShowFileChooser(
-                                webView: WebView?,
-                                filePathCallback: ValueCallback<Array<Uri>>?,
-                                fileChooserParams: FileChooserParams?
-                            ): Boolean {
-                                return onShowFileChooserImpl(filePathCallback, fileChooserParams)
-                            }
                         }
 
                         // Install before the first navigation so ad-blocking, the media
@@ -1177,11 +1149,6 @@ fun WebViewContainer(
                         webView.allowBackgroundPlayback = enableBackgroundPlay
                         webView.isAddressBarEditing = isAddressBarEditing
                         webView.onDismissAddressBar = onDismissAddressBar
-                    }
-
-                    val desiredZoom = pageTextZoom.coerceIn(50, 200)
-                    if (webView.settings.textZoom != desiredZoom) {
-                        webView.settings.textZoom = desiredZoom
                     }
 
                     val desiredUserAgent = when {

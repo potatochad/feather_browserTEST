@@ -829,8 +829,7 @@ fun WebViewContainer(
                                     val memInfo = android.app.ActivityManager.MemoryInfo().also {
                                         activityManager?.getMemoryInfo(it)
                                     }
-                                    android.util.Log.e(
-                                        "FeatherWebView",
+                                    log(
                                         "onRenderProcessGone tab=$tabId didCrash=$crashedRenderer " +
                                             "rendererOutdated=$rendererPriority " +
                                             "webViewPkg=$pkgVersion " +
@@ -840,7 +839,7 @@ fun WebViewContainer(
                                             "alive=${view != null && view.javaClass.name.isNotEmpty()}",
                                     )
                                 } catch (e: Throwable) {
-                                    android.util.Log.e("FeatherWebView", "onRenderProcessGone diagnostics failed", e)
+                                    log("onRenderProcessGone diagnostics failed")
                                 }
                                 try {
                                     (view?.parent as? ViewGroup)?.removeView(view)
@@ -1011,10 +1010,6 @@ fun WebViewContainer(
                                 )
                             }
 
-                            override fun onPermissionRequest(request: PermissionRequest?) {
-                                if (request == null) return
-                            }
-
                             override fun onGeolocationPermissionsShowPrompt(
                                 origin: Str?,
                                 callback: android.webkit.GeolocationPermissions.Callback?
@@ -1026,17 +1021,7 @@ fun WebViewContainer(
                                     return
                                 }
                                 val activity = ctx.findActivity()
-                                if (activity == null || activity.isFinishing || activity.isDestroyed) {
-                                    callback.invoke(origin, no, no)
-                                    return
-                                }
-                                val profileLabel = currentProfile?.displayName ?: "Current Profile"
-                                try {
-                                    android.app.AlertDialog.Builder(activity)
-                                        .setTitle("Location Access ($profileLabel)")
-                                        .setMessage("${origin ?: "This website"} wants to know your device location for this session.")
-                                        .setPositiveButton("Allow Once") { _, _ ->
-                                            callback.invoke(origin, 
+                                if (activity == null || activity.isFi
                             }
 
                             override fun onJsBeforeUnload(

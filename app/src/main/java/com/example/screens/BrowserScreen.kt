@@ -1,186 +1,103 @@
+/*
+Usage:
+
+BrowserScreen(viewModel)
+
+BrowserScreen(
+    viewModel = viewModel,
+    modifier = Modifier.fillMaxSize()
+)
+*/
+
 package com.example.screens
- 
-import android.app.Activity
-import android.app.KeyguardManager
-import android.content.Context
-import android.widget.Toast
+
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.*
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.browser.*
 import com.example.data.model.*
-import com.example.media.MediaSessionManager
-import com.example.screens.*
-import kotlinx.coroutines.delay
-import androidx.compose.ui.platform.*
 import com.lazy.kotlin.*
-import com.lazy.kotlin.utils.*
-import com.lazy.kotlin.utils.Bool
-import com.lazy.kotlin.ui.*
-import com.lazy.kotlin.utils.log.*
-
 
 @Composable
 fun BrowserScreen(
     viewModel: BrowserViewModel,
     modifier: Modifier = Modifier
 ) {
-    val activeTabState by viewModel.activeTabState.collectAsStateWithLifecycle()
-    val currentProfile by viewModel.currentProfile.collectAsStateWithLifecycle()
-    val isPrivateMode by viewModel.isPrivateMode.collectAsStateWithLifecycle()
-    val profiles by viewModel.profiles.collectAsStateWithLifecycle()
-    val currentTabs by viewModel.currentTabs.collectAsStateWithLifecycle()
-    val activeSheet by viewModel.activeSheet.collectAsStateWithLifecycle()
-    val isFindInPageActive by viewModel.isFindInPageActive.collectAsStateWithLifecycle()
-    val findQuery by viewModel.findQuery.collectAsStateWithLifecycle()
-    val isBarsVisible by viewModel.isBarsVisible.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val focus = LocalFocusManager.current
+
+    val url by viewModel.url.collectAsStateWithLifecycle()
+    val title by viewModel.title.collectAsStateWithLifecycle()
+    val loading by viewModel.loading.collectAsStateWithLifecycle()
+    val progress by viewModel.progress.collectAsStateWithLifecycle()
+    val canBack by viewModel.canBack.collectAsStateWithLifecycle()
+    val barsVisible by viewModel.barsVisible.collectAsStateWithLifecycle()
     val toolbarPosition by viewModel.toolbarPosition.collectAsStateWithLifecycle()
-    var isAddressBarEditing by remember { mutableStateOf(false) }
-
-    // Settings
-    val useMaterialYou by viewModel.useMaterialYou.collectAsStateWithLifecycle()
-    val newTabStyle by viewModel.newTabStyle.collectAsStateWithLifecycle()
-    val isAdBlockEnabled by viewModel.isAdBlockEnabled.collectAsStateWithLifecycle()
-    val blockThirdPartyCookies by viewModel.blockThirdPartyCookies.collectAsStateWithLifecycle()
     val httpsMode by viewModel.httpsMode.collectAsStateWithLifecycle()
-    val enableBackgroundPlay by viewModel.enableBackgroundPlay.collectAsStateWithLifecycle()
-    val profileIdentityVersion by viewModel.profileIdentityVersion.collectAsStateWithLifecycle()
-    val hideCookieBanners by viewModel.hideCookieBanners.collectAsStateWithLifecycle()
-    val pageTextZoom by viewModel.pageTextZoom.collectAsStateWithLifecycle()
-    val canReopenClosedTab by viewModel.canReopenClosedTab.collectAsStateWithLifecycle()
-    val pendingUnlockProfile by viewModel.pendingUnlockProfile.collectAsStateWithLifecycle()
-    val activeMediaTabId by MediaSessionManager.activeMediaTabId.collectAsStateWithLifecycle()
 
-    var showMenuSheet by r(no)
-    var showClearDataDialog by r(no)
-    
-    val ctx = LocalContext.current
-    
+    var editing by remember { mutableStateOf(false) }
 
-    val currentUrl = activeTabState?.url ?: ""
-    val isHome = currentUrl.isBlank() || currentUrl == "about:blank"
+    val home = url.isBlank() || url == "about:blank"
 
-    val focusManager = LocalFocusManager.current
-    val dismissAddressBar: () -> Unit = {
-        if (isAddressBarEditing) {
-            isAddressBarEditing = false
-            focusManager.clearFocus(force = true)
+    val showBars = barsVisible || home || editing
+
+    fun closeAddress() {
+        editing = false
+        focus.clearFocus(force = true)
+    }
+
+    BackHandler {
+        when {
+            editing -> closeAddress()
+            canBack -> viewModel.back()
+            !home -> viewModel.go("")
+            else -> (context as? android.app.Activity)?.finish()
         }
     }
 
-    RunOnce(activeSheet) {
-        if (activeSheet != ActiveSheet.NONE) {
-            dismissAddressBar()
-        }
-    }
-
-    Box(modifier.maxS()) {
-        BackHandler(enabled = activeSheet == ActiveSheet.NONE) {
-            if (activeTabState?.canGoBack == true) {
-                viewModel.goBack()
-            } else if (!isHome) {
-                viewModel.goHome()
-            } else {
-                (ctx as? android.app.Activity)?.finish()
-            }
-        }
-
-
-
-        LazyScreen(
-            top = { 
-                TopWebBar(
-                 activeTab = activeTabState,
-                 tabCount = currentTabs.size,
-                 isEditingExternally = isAddressBarEditing,
-                 onGoHome = { dismissAddressBar(); viewModel.goHome() },
-                 onOpenTabs = { dismissAddressBar(); viewModel.openSheet(ActiveSheet.TABS) },
-                 onNavigate = {
-                         focusManager.clearFocus(force = true)
-                         viewModel.navigateTo(it)
-                 },
-                 onEditingChanged = { isAddressBarEditing = it },
-                )
-         },
-         backIcon = no,
-         scroll = no,
-         divider = yes,
-         dividerP = no,
-        ) {
-            
-                 
-            val density = LocalDensity.current
-            val statusBarTopDp = with(density) { WindowInsets.statusBars.getTop(density).toDp() }
-            val navBarBottomDp = with(density) { WindowInsets.navigationBars.getBottom(density).toDp() }
-            val areBarsVisible = isBarsVisible || isHome || isFindInPageActive || isAddressBarEditing
-
-            val effectiveTopPadding = when {
-                isFindInPageActive -> statusBarTopDp + 56.dp
-                toolbarPosition == ToolbarPosition.TOP -> if (areBarsVisible) statusBarTopDp + 56.dp else statusBarTopDp
-                else -> statusBarTopDp
-            }
-            val effectiveBottomPadding = when {
-                toolbarPosition == ToolbarPosition.BOTTOM -> if (areBarsVisible && !isFindInPageActive) navBarBottomDp + 56.dp else 0.dp
-                toolbarPosition == ToolbarPosition.TOP -> if (areBarsVisible) navBarBottomDp + 48.dp else 0.dp
-                else -> 0.dp
-            }
-
-            Box(Mod.maxS()) {
-                // Retain all open tabs in memory with View.GONE when inactive so page state,
-                // video playback, and scroll positions are never lost or refreshed on tab switch.
-                for (tab in openTabs) {
-                    val isActive = (tab.id == activeTabId && !isHome)
-                    key(tab.id) {
-                        Box(
-                            Mod.maxS()
-                                .zIndex(if (isActive) 1f else 0f)
-                                .then(
-                                    if (!isActive) Mod.pointerInput(Unit) {} else Modifier
-                                )
-                        ) {
-                                WebViewContainer(
-                                    tabId = tab.id,
-                                    initialUrl = tab.url,
-                                    isDesktopMode = tab.isDesktopMode,
-                                    isAdBlockEnabled = isAdBlockEnabled,
-                                    blockThirdPartyCookies = blockThirdPartyCookies,
-                                    enableBackgroundPlay = enableBackgroundPlay,
-                                    httpsMode = httpsMode,
-                                    viewModel = viewModel,
-                                    actions = viewModel.webViewActionEvent,
-                                    isActive = isActive,
-                                    profileIdentityVersion = profileIdentityVersion,
-                                    hideCookieBanners = hideCookieBanners,
-                                    pageTextZoom = pageTextZoom,
-                                    isAddressBarEditing = isAddressBarEditing,
-                                    onDismissAddressBar = {
-                                        if (isAddressBarEditing) {
-                                            isAddressBarEditing = false
-                                            focusManager.clearFocus(force = true)
-                                        }
-                                    }
-                            )
-                        }
-                    }
-                }
-            }
+    LazyScreen(
+        top = {
+            TopWebBar(
+                activeTab = null,
+                tabCount = 1,
+                isEditingExternally = editing,
+                onGoHome = { closeAddress(); viewModel.go("") },
+                onOpenTabs = {},
+                onNavigate = {
+                    closeAddress()
+                    viewModel.go(it)
+                },
+                onEditingChanged = { editing = it }
+            )
+        },
+        backIcon = no,
+        scroll = no,
+        divider = yes,
+        dividerP = no
+    ) {
+        Box(modifier.maxS()) {
+            WebViewContainer(
+                tabId = "main",
+                initialUrl = url,
+                isDesktopMode = false,
+                isAdBlockEnabled = false,
+                blockThirdPartyCookies = false,
+                enableBackgroundPlay = false,
+                httpsMode = httpsMode,
+                viewModel = viewModel,
+                actions = viewModel.actions,
+                isActive = true,
+                profileIdentityVersion = 0,
+                hideCookieBanners = false,
+                pageTextZoom = viewModel.pageTextZoom.value,
+                isAddressBarEditing = editing,
+                onDismissAddressBar = { closeAddress() }
+            )
         }
     }
 }

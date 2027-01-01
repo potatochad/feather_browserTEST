@@ -124,51 +124,8 @@ fun BrowserScreen(
          divider = yes,
          dividerP = no,
         ) {
-            val activeTabId = activeTabState?.id ?: ""
-            val activeTabProfileId = activeTabState?.profileId
-            val activeTabUrl = activeTabState?.url
-            val activeTabTitle = activeTabState?.title
-            val activeTabIsDesktop = activeTabState?.isDesktopMode
-            val activeTabIsPrivate = activeTabState?.isPrivate
-
-            val openTabs = remember(
-                currentTabs,
-                activeTabId,
-                activeTabUrl,
-                activeTabTitle,
-                activeTabIsDesktop,
-                activeTabIsPrivate
-            ) {
-                val map = linkedMapOf<Str, BrowserTab>()
-                currentTabs.forEach { tab ->
-                    if (tab.id == activeTabId && activeTabUrl != null) {
-                        map[tab.id] = tab.copy(
-                            url = activeTabUrl,
-                            title = activeTabTitle ?: tab.title,
-                            isDesktopMode = activeTabIsDesktop ?: tab.isDesktopMode,
-                            isPrivate = activeTabIsPrivate ?: tab.isPrivate
-                        )
-                    } else {
-                        map[tab.id] = tab
-                    }
-                }
-                if (activeTabId.isNotBlank() && !map.containsKey(activeTabId)) {
-                    map[activeTabId] = BrowserTab(
-                        id = activeTabId,
-                        profileId = activeTabProfileId ?: "default",
-                        url = activeTabUrl ?: "",
-                        title = activeTabTitle ?: "New Tab",
-                        isDesktopMode = activeTabIsDesktop ?: false,
-                        isPrivate = activeTabIsPrivate ?: false
-                    )
-                }
-                map.values.toList()
-            }
-
-            // Keep status bar and navigation bar insets cleanly separated from web content
-            // so web page elements (like YouTube's bottom navigation menu) never collide with browser toolbars.
-            // Decoupled from intermediate frame-by-frame innerPadding animations so WebView does NOT thrash layout
-            // or trigger progressive space reclamation during scroll or address bar dismiss.
+            
+                 
             val density = LocalDensity.current
             val statusBarTopDp = with(density) { WindowInsets.statusBars.getTop(density).toDp() }
             val navBarBottomDp = with(density) { WindowInsets.navigationBars.getBottom(density).toDp() }

@@ -225,28 +225,5 @@ fun BrowserScreen(
                 }
             }
         }
-
-        // Full Screen Overlay Sheets (Keeps underlying WebViews alive and unpaused)
-        AnimatedVisibility(
-            visible = activeSheet == ActiveSheet.TABS,
-            enter = fadeIn(tween(200)) + slideInVertically(tween(250)) { it / 4 },
-            exit = fadeOut(tween(150)) + slideOutVertically(tween(200)) { it / 4 }
-        ) {
-            BackHandler {
-                viewModel.dismissSheet()
-            }
-            TabsScreen(
-                tabs = currentTabs,
-                activeTabId = activeTabState?.id ?: "",
-                onSelectTab = { viewModel.selectTab(it) },
-                onCloseTab = { viewModel.closeTab(it) },
-                onNewTab = { viewModel.createNewTab() },
-                onCloseAllTabs = { viewModel.closeAllTabs() },
-                canReopenClosedTab = canReopenClosedTab,
-                onReopenClosedTab = { viewModel.reopenLastClosedTab() },
-                onDismiss = { viewModel.dismissSheet() },
-                modifier = Mod.fillMaxSize()
-            )
-        }
     }
 }

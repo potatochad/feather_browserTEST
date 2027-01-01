@@ -258,86 +258,8 @@ fun WebViewContainer(
         }
     }
 
-    // A tab can keep its WebView alive while it is hidden. Re-sync navigation
-    // controls when it becomes visible again instead of waiting for a new page
-    // callback that may never arrive.
-    LaunchedEffect(tabId, isActive, webViewRef) {
-        val webView = webViewRef ?: return@LaunchedEffect
-        if (!isActive) return@LaunchedEffect
-        viewModel.onNavigationStateChanged(
-            tabId = tabId,
-            canGoBack = webView.canGoBack(),
-            canGoForward = webView.canGoForward()
-        )
-        webView.url?.takeIf { it.isNotBlank() }?.let { viewModel.onUrlChanged(tabId, it) }
-        webView.title?.takeIf { it.isNotBlank() }?.let { viewModel.onTitleChanged(tabId, it) }
-    }
 
 
-    // Profile edits and privacy toggles should affect future navigations immediately. The
-    // factory installs these scripts before the first load; this effect replaces the
-    // handlers when the profile/settings change and also applies them to the current page.
-    LaunchedEffect(
-        tabId,
-        webViewRef,
-        isAdBlockEnabled,
-        enableBackgroundPlay,
-        hideCookieBanners,
-        activePreset,
-        effectiveCustomUserAgent,
-        effectiveWebRtcProtection,
-    ) {
-        val webView = webViewRef ?: return@LaunchedEffect
-        if (supportsDocumentStart) {
-            installDocumentStartScripts(
-                webView = webView,
-                adBlockEnabled = isAdBlockEnabled,
-                backgroundPlayEnabled = enableBackgroundPlay,
-                sendPrivacySignals = sendPrivacySignals,
-                hideCookieBanners = hideCookieBanners,
-                preset = activePreset,
-                customUserAgent = effectiveCustomUserAgent,
-                webRtcProtectionEnabled = effectiveWebRtcProtection,
-                isPrivate = isPrivate
-            )
-        }
-        val currentUrl = webView.url ?: return@LaunchedEffect
-        try {
-            if (sendPrivacySignals) {
-                webView.evaluateJavascript(FingerprintScriptGenerator.generatePrivacySignalsScript(), null)
-            }
-            val shouldSpoofNavigator = !isPrivate &&
-                (activePreset != FingerprintPreset.DEFAULT || !effectiveCustomUserAgent.isNullOrBlank())
-            
-        } catch (t: Throwable) { }
-    }
-
-
-    DisposableEffect(tabId) {
-        onDispose {
-            try {
-                uploadMessageCallback?.onReceiveValue(null)
-                uploadMessageCallback = null
-                if (MediaSessionManager.activeMediaTabId.value == tabId) {
-                    MediaSessionManager.onMediaEnded(context.applicationContext, tabId)
-                }
-                MediaSessionManager.unregisterWebView(tabId)
-                webViewRef?.let { removeDocumentStartScripts(it) }
-                webViewRef?.apply {
-                    if (this is PersistentWebView) {
-                        this.allowBackgroundPlayback = false
-                        webViewClient = object : WebViewClient() {
-                            override fun onRenderProcessGone(view: WebView?, detail: RenderProcessGoneDetail?): Boolean = true
-                        }
-                        webChromeClient = WebChromeClient()
-                        clearHistory()
-                        this.destroySafely()
-                    }
-                }
-                webViewRef = null
-            } catch (e: Throwable) { }
-        }
-    }
 
     // Key includes `effectiveDark`: `prefers-color-scheme` is resolved by Chromium once,
     // from the theme of the context the WebView is created with, so flipping the browser
@@ -1015,10 +937,3 @@ fun WebViewContainer(
         }
     }
 }
-
-private tailrec fun Context.findActivity(): Activity? = when (this) {
-    is Activity -> this
-    is ContextWrapper -> baseContext.findActivity()
-    else -> null
-}
-

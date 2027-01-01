@@ -51,41 +51,6 @@ import com.lazy.kotlin.ui.*
 import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.utils.string.*
 
-private fun isMediaSite(url: Str?): Bool {
-    if (url.isNullOrBlank()) return no
-
-    val host = try { Uri.parse(url).host?.lowercase() ?: "" }
-        catch (e: Exception) { "" }
-
-    return host.hasAny(
-        "youtube.com", "youtube-nocookie.com",
-        "youtu.be", "soundcloud.com", "spotify.com",
-        "twitch.tv", "vimeo.com", "bandcamp.com",
-        "dailymotion.com", "mixcloud.com",
-        "audiomack.com", "deezer.com"
-    )
-}
-
-
-private val MEDIA_SCRIPT_ORIGINS: Set<Str> = setOf(
-    "https://*.youtube.com", "https://youtube.com", "https://*.youtu.be", "https://youtu.be",
-    "https://*.youtube-nocookie.com", "https://youtube-nocookie.com",
-    "https://*.soundcloud.com", "https://soundcloud.com",
-    "https://*.spotify.com", "https://spotify.com",
-    "https://*.twitch.tv", "https://twitch.tv",
-    "https://*.vimeo.com", "https://vimeo.com",
-    "https://*.bandcamp.com", "https://bandcamp.com",
-    "https://*.dailymotion.com", "https://dailymotion.com",
-    "https://*.mixcloud.com", "https://mixcloud.com",
-    "https://*.audiomack.com", "https://audiomack.com",
-    "https://*.deezer.com", "https://deezer.com"
-)
-
-private val YOUTUBE_SCRIPT_ORIGINS: Set<Str> = setOf(
-    "https://*.youtube.com", "https://youtube.com",
-    "https://*.youtube-nocookie.com", "https://youtube-nocookie.com",
-    "https://*.youtu.be", "https://youtu.be"
-)
 
 private val documentStartHandlers =
     java.util.Collections.synchronizedMap(java.util.WeakHashMap<WebView, MutableList<ScriptHandler>>())
@@ -270,66 +235,7 @@ class PersistentWebView(context: Context) : WebView(context) {
     }
 }
 
-class FeatherMediaBridge(
-    private val context: Context,
-    private val tabId: Str
-) {
-    @JavascriptInterface
-    fun updateMetadata(title: Str, artist: Str, album: Str, artworkUrl: Str) {
-        try {
-            MediaSessionManager.updateMetadata(context, tabId, title, artist, album, artworkUrl)
-        } catch (e: Throwable) { }
-    }
 
-    @JavascriptInterface
-    fun updatePlaybackState(stateStr: Str) {
-        try {
-            val state = when (stateStr.trim().uppercase()) {
-                "PLAYING", "TRUE" -> BrowserPlaybackState.PLAYING
-                "BUFFERING" -> BrowserPlaybackState.BUFFERING
-                "STOPPED", "ENDED" -> BrowserPlaybackState.ENDED
-                else -> BrowserPlaybackState.PAUSED
-            }
-            MediaSessionManager.updatePlaybackState(context, tabId, state)
-        } catch (e: Throwable) { }
-    }
-
-    @JavascriptInterface
-    fun updateProgress(positionMs: Long, durationMs: Long) {
-        try {
-            MediaSessionManager.updateProgress(context, tabId, positionMs, durationMs)
-        } catch (e: Throwable) { }
-    }
-
-    @JavascriptInterface
-    fun updatePlaybackRate(rate: Double) {
-        try {
-            MediaSessionManager.updatePlaybackRate(context, tabId, rate.toFloat())
-        } catch (e: Throwable) { }
-    }
-
-    @JavascriptInterface
-    fun onMediaPlaying(title: Str, artist: Str) {
-        try {
-            MediaSessionManager.updateMetadata(context, tabId, title, artist)
-            MediaSessionManager.updatePlaybackState(context, tabId, BrowserPlaybackState.PLAYING)
-        } catch (e: Throwable) { }
-    }
-
-    @JavascriptInterface
-    fun onMediaPaused() {
-        try {
-            MediaSessionManager.updatePlaybackState(context, tabId, BrowserPlaybackState.PAUSED)
-        } catch (e: Throwable) { }
-    }
-
-    @JavascriptInterface
-    fun onMediaEnded() {
-        try {
-            MediaSessionManager.onMediaEnded(context, tabId)
-        } catch (e: Throwable) { }
-    }
-}
 
 @SuppressLint("SetJavaScriptEnabled", "ClickableViewAccessibility")
 @Composable
@@ -360,81 +266,6 @@ fun WebViewContainer(
     var customVideoCallback by r<WebChromeClient.CustomViewCallback?>(null)
     var uploadMessageCallback by r<ValueCallback<Array<Uri>>?>(null)
 
-    val fileChooserLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
-        contract = androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        val callback = uploadMessageCallback
-        uploadMessageCallback = null
-        if (result.resultCode == Activity.RESULT_OK) {
-            val intentData = result.data
-            val results: Array<Uri>? = when {
-                intentData?.clipData != null -> {
-                    val clip = intentData.clipData!!
-                    Array(clip.itemCount) { clip.getItemAt(it).uri }
-                }
-                intentData?.data != null -> {
-                    arrayOf(intentData.data!!)
-                }
-                else -> null
-            }
-            callback?.onReceiveValue(results)
-        } else {
-            callback?.onReceiveValue(null)
-        }
-    }
-
-    val currentLauncher by rememberUpdatedState(fileChooserLauncher)
-
-    val onShowFileChooserImpl = remember {
-        { filePathCallback: ValueCallback<Array<Uri>>?, fileChooserParams: WebChromeClient.FileChooserParams? ->
-            uploadMessageCallback?.onReceiveValue(null)
-            uploadMessageCallback = filePathCallback
-
-            val contentIntent = try {
-                fileChooserParams?.createIntent()?.apply {
-                    addCategory(Intent.CATEGORY_OPENABLE)
-                    if (type.isNullOrBlank()) {
-                        type = "*/*"
-                    }
-                } ?: Intent(Intent.ACTION_GET_CONTENT).apply {
-                    addCategory(Intent.CATEGORY_OPENABLE)
-                    type = "*/*"
-                }
-            } catch (e: Throwable) {
-                Intent(Intent.ACTION_GET_CONTENT).apply {
-                    addCategory(Intent.CATEGORY_OPENABLE)
-                    type = "*/*"
-                }
-            }
-
-            if (fileChooserParams?.mode == WebChromeClient.FileChooserParams.MODE_OPEN_MULTIPLE) {
-                contentIntent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
-            }
-
-            val acceptTypes = fileChooserParams?.acceptTypes?.filter { it.isNotBlank() }
-            if (!acceptTypes.isNullOrEmpty()) {
-                if (acceptTypes.size == 1) {
-                    contentIntent.type = acceptTypes[0]
-                } else {
-                    contentIntent.type = "*/*"
-                    contentIntent.putExtra(Intent.EXTRA_MIME_TYPES, acceptTypes.toTypedArray())
-                }
-            }
-
-            val chooserTitle = fileChooserParams?.title?.ifBlank { "Select File" } ?: "Select File"
-            val chooserIntent = Intent.createChooser(contentIntent, chooserTitle)
-
-            try {
-                currentLauncher.launch(chooserIntent)
-                yes
-            } catch (e: Throwable) {
-                uploadMessageCallback?.onReceiveValue(null)
-                uploadMessageCallback = null
-                no
-            }
-        }
-    }
-    
 
     val activePreset = if (isPrivate) FingerprintPreset.DEFAULT else profilePreset
     val effectiveCustomUserAgent = if (isPrivate) "" else currentProfile?.customUserAgent
@@ -449,13 +280,6 @@ fun WebViewContainer(
     val currentHttpsMode by rememberUpdatedState(httpsMode)
     // WebViewClient instances outlive recomposition. Always read the latest values instead
     // of the ones captured when the WebView was first constructed.
-    val currentAdBlockEnabled by rememberUpdatedState(isAdBlockEnabled)
-    val currentWhitelistedDomains by rememberUpdatedState(whitelistedDomains)
-    val currentBlockThirdPartyCookies by rememberUpdatedState(blockThirdPartyCookies)
-    val currentEnableBackgroundPlay by rememberUpdatedState(enableBackgroundPlay)
-    val currentStripTrackingParams by rememberUpdatedState(stripTrackingParams)
-    val currentSendPrivacySignals by rememberUpdatedState(sendPrivacySignals)
-    val currentHideCookieBanners by rememberUpdatedState(hideCookieBanners)
     val currentPresetState by rememberUpdatedState(activePreset)
     val currentCustomUserAgentState by rememberUpdatedState(effectiveCustomUserAgent)
     val currentWebRtcProtection by rememberUpdatedState(effectiveWebRtcProtection)
@@ -634,18 +458,6 @@ fun WebViewContainer(
         webView.title?.takeIf { it.isNotBlank() }?.let { viewModel.onTitleChanged(tabId, it) }
     }
 
-    // Clean up WebView memory, media players, and textures when tab is closed
-    LaunchedEffect(effectiveDark) {
-        val webView = webViewRef ?: return@LaunchedEffect
-        try {
-            val themeScript = FingerprintScriptGenerator.generateThemeScript(effectiveDark)
-            webView.evaluateJavascript(themeScript, null)
-        } catch (e: Exception) { }
-    }
-
-    val supportsDocumentStart = remember {
-        try { WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT) } catch (t: Throwable) { false }
-    }
 
     // Profile edits and privacy toggles should affect future navigations immediately. The
     // factory installs these scripts before the first load; this effect replaces the
@@ -678,18 +490,6 @@ fun WebViewContainer(
         try {
             if (sendPrivacySignals) {
                 webView.evaluateJavascript(FingerprintScriptGenerator.generatePrivacySignalsScript(), null)
-            }
-            if (hideCookieBanners) {
-                webView.evaluateJavascript(FingerprintScriptGenerator.generateCookieBannerHiderScript(), null)
-            }
-            if (isMediaSite(currentUrl)) {
-                webView.evaluateJavascript(FingerprintScriptGenerator.generateMediaSessionScript(), null)
-                if (enableBackgroundPlay) {
-                    webView.evaluateJavascript(FingerprintScriptGenerator.generateBackgroundPlayShimScript(), null)
-                }
-            }
-            if (isAdBlockEnabled && YouTubeAdBlocker.isYouTube(currentUrl)) {
-                webView.evaluateJavascript(YouTubeAdBlocker.getYouTubeAdBlockScript(), null)
             }
             val shouldSpoofNavigator = !isPrivate &&
                 (activePreset != FingerprintPreset.DEFAULT || !effectiveCustomUserAgent.isNullOrBlank())
@@ -1211,48 +1011,8 @@ fun WebViewContainer(
                                 )
                             }
 
-                            override fun onPermissionRequest(request: android.webkit.PermissionRequest?) {
+                            override fun onPermissionRequest(request: PermissionRequest?) {
                                 if (request == null) return
-                                // Deny hardware Camera/Mic/MIDI permissions by default in Private Mode
-                                // and prompt explicitly per-origin in normal profiles so permissions
-                                // never silently carry across profiles.
-                                if (isPrivate) {
-                                    request.deny()
-                                    return
-                                }
-                                val activity = ctx.findActivity()
-                                if (activity == null || activity.isFinishing || activity.isDestroyed) {
-                                    request.deny()
-                                    return
-                                }
-                                val originLabel = request.origin?.host ?: request.origin?.toString() ?: "This site"
-                                val resources = request.resources ?: emptyArray()
-                                val readable = resources.mapNotNull { res ->
-                                    when (res) {
-                                        android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE -> "Camera"
-                                        android.webkit.PermissionRequest.RESOURCE_AUDIO_CAPTURE -> "Microphone"
-                                        android.webkit.PermissionRequest.RESOURCE_PROTECTED_MEDIA_ID -> "Protected Media (DRM)"
-                                        else -> null
-                                    }
-                                }
-                                if (readable.isEmpty()) {
-                                    request.deny()
-                                    return
-                                }
-                                val profileLabel = currentProfile?.displayName ?: "Current Profile"
-                                try {
-                                    android.app.AlertDialog.Builder(activity)
-                                        .setTitle("Site Permission ($profileLabel)")
-                                        .setMessage("$originLabel wants to access: ${readable.joinToString(", ")}")
-                                        .setPositiveButton("Allow") { _, _ ->
-                                            try { request.grant(resources) } catch (_: Throwable) { request.deny() }
-                                        }
-                                        .setNegativeButton("Block") { _, _ -> request.deny() }
-                                        .setOnCancelListener { request.deny() }
-                                        .show()
-                                } catch (_: Throwable) {
-                                    request.deny()
-                                }
                             }
 
                             override fun onGeolocationPermissionsShowPrompt(
@@ -1276,18 +1036,7 @@ fun WebViewContainer(
                                         .setTitle("Location Access ($profileLabel)")
                                         .setMessage("${origin ?: "This website"} wants to know your device location for this session.")
                                         .setPositiveButton("Allow Once") { _, _ ->
-                                            callback.invoke(origin, yes, no)
-                                        }
-                                        .setNegativeButton("Block") { _, _ ->
-                                            callback.invoke(origin, no, no)
-                                        }
-                                        .setOnCancelListener {
-                                            callback.invoke(origin, no, no)
-                                        }
-                                        .show()
-                                } catch (_: Throwable) {
-                                    callback.invoke(origin, no, no)
-                                }
+                                            callback.invoke(origin, 
                             }
 
                             override fun onJsBeforeUnload(
